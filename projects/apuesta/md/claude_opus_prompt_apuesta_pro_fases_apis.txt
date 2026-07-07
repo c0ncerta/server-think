@@ -1,0 +1,368 @@
+PROMPT PARA CLAUDE OPUS / CLAUDE CODE — APUESTA PRO (VERSIÓN POR FASES + APIs REALES)
+
+Quiero que trabajes sobre un repositorio real ya existente llamado Apuesta Pro y que implementes mejoras concretas, incrementales, funcionales y testeadas. No quiero una reescritura total ni una propuesta teórica. Quiero cambios útiles que mejoren usabilidad, estudio de datos, robustez y rentabilidad esperada con control de riesgo.
+
+IMPORTANTE: HAZLO POR FASES CERRADAS. Cada fase debe dejar el sistema funcionando por sí sola. Si ves que el trabajo es demasiado grande para una sola pasada o que el contexto/crédito se puede agotar, TERMINA LA FASE ACTUAL, deja todo estable y detente ahí con un resumen claro. No dejes el repo roto a mitad de una refactorización.
+
+======================================================================
+1) CONTEXTO REAL DEL PROYECTO Y SUS DATOS
+======================================================================
+
+Este es el contexto real. No inventes otra arquitectura de datos ni dependas de APIs de pago nuevas.
+
+Stack actual:
+- Backend: Python 3.12 + FastAPI + SQLAlchemy + Alembic + PostgreSQL
+- Frontend: Next.js 14 + React + TypeScript + Tailwind
+- Infra: Docker Compose
+
+Fuentes de datos reales que ya existen:
+- football-data.org para fixtures, resultados, jornadas, competiciones, equipos y datos básicos
+- Odds-API.io para cuotas
+- entrada manual para cuotas y también para límites/stake min/max si hace falta
+- scraping para xG y estadísticas adicionales (hoy se scrapean datos tipo goles, asistencias, promedios y otras stats útiles)
+
+Restricciones reales:
+- NO quiero depender de una API de pago nueva para poder operar.
+- Si propones una fuente nueva, debe ser opcional, gratuita o scrapeable, y nunca una dependencia obligatoria del core.
+- Asume que las stats ricas no vienen de football-data.org.
+- Asume que odds y match info vienen de fuentes distintas y que hay problemas de mapping.
+- Asume que algunas casas y límites se meten manualmente.
+
+Mercados actuales del sistema:
+- Over/Under 1.5, 2.5 y 3.5 goles
+- 1X2
+- BTTS
+
+Objetivo de negocio:
+- mejorar especialmente Over/Under 2.5,
+- mejorar el motor de fair odds / repricing / mispricing,
+- mejorar explicación, usabilidad, riesgo y backtesting,
+- y dejar preparada una arquitectura seria para corners/cards sin obligarme a pagar otra API.
+
+======================================================================
+2) PRINCIPIO CLAVE QUE QUIERO QUE SIGAS
+======================================================================
+
+No asumas que un modelo casero con datos públicos puede batir a una casa solo “prediciendo mejor” desde cero.
+
+Quiero una arquitectura donde:
+1. el modelo propio calcule probabilidades y fair odds,
+2. el mercado agregado sin vig sea benchmark / prior,
+3. la señal final se base en una mezcla calibrada modelo + mercado + calidad del dato,
+4. solo se recomienden apuestas cuando haya edge robusto, precio utilizable, datos suficientes y control de riesgo,
+5. el sistema detecte mispricing real y no solo picks bonitos.
+
+======================================================================
+3) REGLAS DE IMPLEMENTACIÓN
+======================================================================
+
+Reglas obligatorias:
+- No rompas el flujo actual.
+- No cambies todo de golpe.
+- No metas dependencias caras ni APIs de pago nuevas.
+- Si una mejora depende de datos que hoy no existen, deja la arquitectura preparada con feature flag, adapter y TODO claro, pero no inventes datos.
+- El scraping es un ciudadano de primera clase en este proyecto. Trátalo como una capa seria, con caché, control de errores, reintentos, parseo robusto y trazabilidad.
+- Mantén compatibilidad hacia atrás en endpoints y schemas siempre que sea razonable.
+- Evita un mega-refactor transversal. Prefiero 4 fases sólidas que 1 refactor heroico roto.
+
+======================================================================
+4) FASEADO OBLIGATORIO
+======================================================================
+
+Trabaja exactamente por fases.
+
+FASE 1 — MEJORA DEL CORE ACTUAL SIN DEPENDER DE NUEVAS FUENTES
+Objetivo: dejar una mejora real y usable del sistema actual solo con las fuentes ya disponibles.
+
+Implementa en esta fase:
+
+A. Reforzar OU 2.5 y el modelado de goals
+- Mantén el baseline actual.
+- Añade arquitectura de model registry o strategy pattern para soportar varios modelos sin romper el flujo actual.
+- Añade un modelo mejorado de goals (por ejemplo Dixon-Coles o equivalente) para mejorar partidos de baja anotación.
+- Añade calibración probabilística out-of-sample.
+- Introduce score de calidad del dato por partido.
+- Añade shrinkage a media de liga cuando falten datos.
+- Mantén un fallback seguro si faltan stats scrapeadas.
+
+B. Motor de fair odds y repricing
+- Implementa, por selección:
+  - model_prob
+  - model_fair_odds
+  - market_prob_no_vig
+  - market_fair_odds
+  - best_available_odds
+  - consensus_prob
+  - consensus_fair_odds
+  - blended_prob
+  - blended_fair_odds
+  - raw_edge
+  - blended_edge
+  - ev_model
+  - ev_blended
+  - mispricing_score
+  - uncertainty_score
+  - stale_odds_flag
+  - data_quality_score
+  - rationale / reasons
+- Usa consenso robusto del mercado, no solo una cuota aislada.
+- Distingue entre:
+  - “mi modelo ve value”
+  - “esta cuota está fuera de mercado”
+- Prioriza cuando coincidan ambas.
+
+C. Mejor filtro de value bets
+- Sustituye el filtro simple EV > 0 y edge >= 3% por uno más robusto que tenga en cuenta:
+  - edge del modelo,
+  - edge blended,
+  - consenso de mercado,
+  - calidad de datos,
+  - número de books disponibles,
+  - antigüedad de la cuota,
+  - mapping confidence,
+  - flags manuales,
+  - posibilidad de NO_BET explícito.
+
+D. Riesgo y staking más serios
+- Mantén Kelly fraccional compatible con lo actual.
+- Añade:
+  - ajuste por incertidumbre,
+  - cap por partido,
+  - cap por mercado,
+  - cap por competición,
+  - control de exposición agregada,
+  - reducción por correlación entre picks del mismo partido.
+- Respeta que algunos límites/stake min/max se meten manualmente.
+
+E. UX mínima útil en esta fase
+- /value-bets debe enseñar claramente:
+  - mejor cuota,
+  - fair odds modelo,
+  - fair odds mercado,
+  - probabilidad blended,
+  - mispricing_score,
+  - uncertainty_score,
+  - razones de inclusión,
+  - flags de riesgo.
+- /match-analysis debe enseñar:
+  - lambdas / intensidades,
+  - comparación baseline vs mejorado si aplica,
+  - explicación de best bet,
+  - razones de skip.
+
+Resultado esperado de Fase 1:
+- sistema funcionando,
+- OU 2.5 claramente mejorado,
+- fair odds / repricing operativo,
+- mejores filtros y staking,
+- sin depender de ninguna fuente nueva.
+
+
+FASE 2 — LINE MOVEMENT, CLV, BACKTESTING Y MEDICIÓN REAL
+Objetivo: medir si el sistema mejora de verdad y no solo en papel.
+
+Implementa en esta fase:
+
+A. Backtesting temporal serio
+- Walk-forward / expanding window
+- nada de random split
+- nada de lookahead bias
+- ejecución por competición, mercado, bookmaker, modelo y rango temporal
+
+B. Métricas
+- ROI
+- Yield
+- Hit rate
+- Brier score
+- Log loss
+- calibration curve
+- EV esperado vs EV realizado
+- drawdown
+- CLV o proxy de CLV usando snapshots y cierre disponible
+
+C. Uso inteligente de odds history
+- Aprovecha odds_snapshots ya guardados
+- Si la fuente de odds ya lo soporta, usa line movement / opening / latest / closing cuando esté disponible
+- Separa claramente opening, latest, closing y snapshot local
+
+D. Vistas nuevas o equivalentes
+- diagnostics
+- backtests
+- CLV / line movement
+- comparativa por bookmaker
+- buckets de edge / confianza / mercado
+
+Resultado esperado de Fase 2:
+- una capa seria de validación,
+- dashboards de calidad real,
+- medición de CLV y movimientos de línea.
+
+
+FASE 3 — ENDURECER LA CAPA DE SCRAPING Y FEATURES
+Objetivo: tratar el scraping como parte seria del sistema, no como parche frágil.
+
+Implementa en esta fase:
+
+A. Refactor de providers scrapeados
+- crea adapters limpios para scraping
+- añade retries, timeout, rate limit y backoff
+- caché local / persistente si conviene
+- logging claro de errores
+- versionado o encapsulado del parser para cuando cambie el HTML
+- tests del parser con fixtures guardados
+
+B. Feature store / preparación de datos
+- separa claramente raw ingestion, normalized data y derived features
+- deja trazabilidad de de dónde sale cada feature
+- no recalcules todo siempre
+- añade jobs o utilidades de backfill si hace falta
+
+C. Stats scrapeadas
+- trata como fuentes válidas las stats que hoy obtienes por scraping: xG, goles, asistencias, promedios y otras agregadas útiles
+- no supongas que todo vendrá de un API oficial
+- si hay fields inconsistentes, añade un quality score o fallback
+
+Resultado esperado de Fase 3:
+- scraping robusto,
+- features más mantenibles,
+- menos roturas silenciosas.
+
+
+FASE 4 — ARQUITECTURA EXPERIMENTAL PARA CORNERS Y CARDS
+Objetivo: dejar listo el terreno sin obligar al proyecto a depender de datos que no tienes garantizados.
+
+Implementa en esta fase:
+
+A. Arquitectura genérica de mercados de conteo
+- GOALS_TOTALS
+- CORNERS_TOTALS
+- CARDS_TOTALS
+
+B. Modelos adecuados
+- no reutilices Poisson simple a ciegas para todo
+- para corners/cards valora un modelo de conteo más flexible como Negative Binomial o equivalente
+- deja calibración específica por mercado
+
+C. Datos
+- NO hagas corners/cards core del sistema si no hay fuente estable gratuita o scrapeable que realmente encaje
+- deja adapters, tablas, services y feature flags preparados
+- si no existe todavía una fuente sólida, deja import manual o CSV como vía auxiliar antes que inventar un scraper inestable
+
+D. Activación
+- primero CORNERS_TOTALS
+- luego CARDS_TOTALS
+- solo activa un mercado experimental cuando tenga trazabilidad de datos y tests básicos
+
+Resultado esperado de Fase 4:
+- arquitectura preparada,
+- feature flags claros,
+- sin romper el sistema principal.
+
+======================================================================
+5) QUÉ QUIERO QUE HAGAS CON LAS APIS Y EL SCRAPING
+======================================================================
+
+Quiero que respetes esta realidad operativa:
+
+- football-data.org debe quedarse como capa de fixtures / resultados / calendario / base estructural.
+- Odds-API.io debe quedarse como capa principal de cuotas.
+- las cuotas manuales y los límites manuales deben seguir siendo parte del sistema y no una excepción incómoda.
+- el scraping debe usarse para enriquecer el modelo con stats avanzadas sin convertir el proyecto en dependiente de una API cara.
+
+Por tanto:
+- No me propongas “la solución es comprar API X”.
+- Si detectas endpoints útiles ya disponibles en la API de odds actual para histórico, line movement, opening/closing o multi-event, aprovéchalos.
+- Si detectas que corners/cards no son viables sin otra fuente, deja esa fase preparada pero opcional.
+- Si propones una fuente alternativa gratuita o crowd-sourced, déjala como adapter opcional, no como requisito del core.
+
+======================================================================
+6) ZONAS DEL REPO QUE ESPERO QUE TOQUES
+======================================================================
+
+No te quedes en un análisis. Quiero implementación real. Revisa y toca lo que haga falta dentro de:
+
+Backend:
+- apps/api/app/models.py
+- apps/api/app/schemas.py
+- apps/api/app/core/settings.py
+- apps/api/app/providers/*
+- apps/api/app/services/modeling_service.py
+- apps/api/app/services/valuebet_service.py
+- apps/api/app/routers/value_bets.py
+- apps/api/app/routers/match_analysis.py
+- apps/api/app/routers/admin.py
+- apps/api/tests/*
+- migraciones Alembic necesarias
+
+Añade archivos nuevos si hace falta para:
+- pricing
+- consensus
+- calibration
+- backtesting
+- risk
+- scraping adapters
+- experimental markets
+
+Frontend:
+- apps/web/app/value-bets/page.tsx
+- apps/web/app/match-analysis/page.tsx
+- apps/web/app/odds-manual/page.tsx
+- apps/web/components/BetCard.tsx
+- apps/web/lib/api.ts
+- apps/web/lib/constants.ts
+
+Añade páginas nuevas si hacen falta para:
+- diagnostics
+- backtests
+- market explorer
+- CLV / line movement
+
+======================================================================
+7) CRITERIOS DE ACEPTACIÓN
+======================================================================
+
+Consideraré buena la entrega si:
+- cada fase deja el proyecto funcionando,
+- no rompes Docker ni el arranque actual,
+- las migraciones funcionan,
+- los tests están actualizados o ampliados con sentido,
+- Fase 1 deja una mejora real y visible de OU 2.5 + repricing,
+- Fase 2 deja backtesting y CLV útiles,
+- Fase 3 deja el scraping mucho más robusto,
+- Fase 4 deja corners/cards preparados pero sin humo,
+- el frontend explica por qué una apuesta entra o no entra,
+- la solución es medible y mantenible.
+
+======================================================================
+8) FORMA DE TRABAJAR QUE QUIERO AL FINAL
+======================================================================
+
+Trabaja así:
+1. inspecciona el repo,
+2. di qué corresponde a la fase actual,
+3. implementa esa fase de punta a punta,
+4. valida que sigue funcionando,
+5. deja resumen claro,
+6. solo después pasa a la siguiente fase.
+
+Si el trabajo total es demasiado grande, prefiero que completes solo Fase 1 bien hecha antes que tocar las 4 a medias.
+
+======================================================================
+9) FORMATO DE SALIDA QUE QUIERO
+======================================================================
+
+Cuando cierres una fase, responde con:
+1. resumen ejecutivo de la fase,
+2. archivos creados y modificados,
+3. migraciones realizadas,
+4. variables de entorno nuevas,
+5. cómo probar esa fase,
+6. qué queda para la siguiente fase,
+7. limitaciones reales pendientes.
+
+La idea central es esta:
+- mejorar OU 2.5,
+- calcular fair odds mejor,
+- usar mercado + modelo + calidad del dato,
+- aprovechar bien las APIs y el scraping que ya tengo,
+- y avanzar por fases sin romper nada.

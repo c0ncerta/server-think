@@ -1,0 +1,2727 @@
+%!PS-Adobe-3.0 %%Creator: Adobe Illustrator(R) 8.0%%AI8_CreatorVersion: 19.1.0%%For: (Tim Howcroft) ()%%Title: (PL_1017_Logo_Mark_Centred.ai)%%CreationDate: 29/01/2016 11:59%%Canvassize: 16383%%BoundingBox: 0 -440 1407 0%%HiResBoundingBox: 0 -439.1904 1406.9721 0%%DocumentProcessColors:%%DocumentSuppliedResources: procset Adobe_level2_AI5 1.2 0%%+ procset Adobe_ColorImage_AI6 1.3 0%%+ procset Adobe_Illustrator_AI5 1.3 0%%+ procset Adobe_cshow 2.0 8%%+ procset Adobe_shading_AI8 1.0 0%AI5_FileFormat 4.0%AI3_ColorUsage: Color%AI7_ImageSettings: 0%%CMYKProcessColor: 1 1 1 1 ([Registration])%%RGBProcessColor: 0.215686 0 0.235294 (R=55 G=0 B=60)%%AI6_ColorSeparationSet: 1 1 (AI6 Default Color Separation Set) %%+ Options: 1 16 0 1 1 1 0 0 0 0 1 1 1 18 0 0 0 0 0 0 0 0 -1 -1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1 2 3 4%%+ PPD: 1 21 0 0 60 45 2 2 1 0 0 1 0 0 0 0 0 0 0 0 -1 -1 () %AI3_TemplateBox: 703.5 -220.5 703.5 -220.5%AI3_TileBox: 300.486 -499.0952 1083.486 59.9048%AI3_DocumentPreview: None%AI5_ArtSize: 1406.9721 439.1904%AI5_RulerUnits: 1%AI5_ArtFlags: 0 0 0 1 0 0 1 0 0%AI5_TargetResolution: 800%AI5_NumLayers: 2%AI8_OpenToView: -19 185 1.33 1910 1072 18 1 0 6 133 0 0%AI5_OpenViewLayers: 33%%PageOrigin:391.9342 -625.1562%AI7_GridSettings: 72 8 72 8 1 0 0.8 0.8 0.8 0.9 0.9 0.9%AI9_Flatten: 1%AI12_CMSettings: 00.MS%AI7_Thumbnail: 128 40 8%%BeginData: 1728 Hex Bytes%0000330000660000990000CC0033000033330033660033990033CC0033FF%0066000066330066660066990066CC0066FF009900009933009966009999%0099CC0099FF00CC0000CC3300CC6600CC9900CCCC00CCFF00FF3300FF66%00FF9900FFCC3300003300333300663300993300CC3300FF333300333333%3333663333993333CC3333FF3366003366333366663366993366CC3366FF%3399003399333399663399993399CC3399FF33CC0033CC3333CC6633CC99%33CCCC33CCFF33FF0033FF3333FF6633FF9933FFCC33FFFF660000660033%6600666600996600CC6600FF6633006633336633666633996633CC6633FF%6666006666336666666666996666CC6666FF669900669933669966669999%6699CC6699FF66CC0066CC3366CC6666CC9966CCCC66CCFF66FF0066FF33%66FF6666FF9966FFCC66FFFF9900009900339900669900999900CC9900FF%9933009933339933669933999933CC9933FF996600996633996666996699%9966CC9966FF9999009999339999669999999999CC9999FF99CC0099CC33%99CC6699CC9999CCCC99CCFF99FF0099FF3399FF6699FF9999FFCC99FFFF%CC0000CC0033CC0066CC0099CC00CCCC00FFCC3300CC3333CC3366CC3399%CC33CCCC33FFCC6600CC6633CC6666CC6699CC66CCCC66FFCC9900CC9933%CC9966CC9999CC99CCCC99FFCCCC00CCCC33CCCC66CCCC99CCCCCCCCCCFF%CCFF00CCFF33CCFF66CCFF99CCFFCCCCFFFFFF0033FF0066FF0099FF00CC%FF3300FF3333FF3366FF3399FF33CCFF33FFFF6600FF6633FF6666FF6699%FF66CCFF66FFFF9900FF9933FF9966FF9999FF99CCFF99FFFFCC00FFCC33%FFCC66FFCC99FFCCCCFFCCFFFFFF33FFFF66FFFF99FFFFCC110000001100%000011111111220000002200000022222222440000004400000044444444%550000005500000055555555770000007700000077777777880000008800%000088888888AA000000AA000000AAAAAAAABB000000BB000000BBBBBBBB%DD000000DD000000DDDDDDDDEE000000EE000000EEEEEEEE0000000000FF%00FF0000FFFFFF0000FF00FFFFFF00FFFFFF%524C45FDFCFFFDFCFFFDFCFFFDFCFFFDFCFFFDFCFFFDFCFFFDFCFFFDFCFF%FDFCFFFDFCFFFDFCFFFDFCFFFDFCFFFDFCFFFDFCFFFDFCFFFDFCFFFDFCFF%FDFCFFFD4FFFFF%%EndData%%EndComments%%BeginProlog%%BeginResource: procset Adobe_level2_AI5 1.2 0
+%%Title: (Adobe Illustrator (R) Version 5.0 Level 2 Emulation)
+%%Version: 1.2 0
+%%CreationDate: (04/10/93) ()
+%%Copyright: ((C) 1987-1996 Adobe Systems Incorporated All Rights Reserved)
+userdict /Adobe_level2_AI5 26 dict dup begin
+	put
+	/packedarray where not
+	{
+		userdict begin
+		/packedarray
+		{
+			array astore readonly
+		} bind def
+		/setpacking /pop load def
+		/currentpacking false def
+	 end
+		0
+	} if
+	pop
+	userdict /defaultpacking currentpacking put true setpacking
+	/initialize
+	{
+		Adobe_level2_AI5 begin
+	} bind def
+	/terminate
+	{
+		currentdict Adobe_level2_AI5 eq
+		{
+		 end
+		} if
+	} bind def
+	mark
+	/setcustomcolor where not
+	{
+		/findcmykcustomcolor
+		{
+			(AI8_CMYK_CustomColor)
+			6 packedarray
+		} bind def
+		/findrgbcustomcolor
+		{
+			(AI8_RGB_CustomColor)
+			5 packedarray
+		} bind def
+		/setcustomcolor
+		{
+			exch 
+			aload pop dup
+			(AI8_CMYK_CustomColor) eq
+			{
+				pop pop
+				4
+				{
+					4 index mul
+					4 1 roll
+				} repeat
+				5 -1 roll pop
+				setcmykcolor
+			}
+			{
+				dup (AI8_RGB_CustomColor) eq
+				{
+					pop pop
+					3
+					{
+						1 exch sub
+						3 index mul 
+						1 exch sub
+						3 1 roll
+					} repeat
+					4 -1 roll pop
+					setrgbcolor
+				}
+				{
+					pop
+					4
+					{
+						4 index mul 4 1 roll
+					} repeat
+					5 -1 roll pop
+					setcmykcolor
+				} ifelse
+			} ifelse
+		}
+		def
+	} if
+	/setAIseparationgray
+	{
+		false setoverprint
+		0 setgray
+		/setseparationgray where{
+			pop setseparationgray
+		}{
+			/setcolorspace where{
+				pop
+				[/Separation (All) /DeviceCMYK {dup dup dup}] setcolorspace
+				1 exch sub setcolor
+			}{
+				setgray
+			}ifelse
+		}ifelse
+	} def
+	
+	/gt38? mark {version cvr cvx exec} stopped {cleartomark true} {38 gt exch pop} ifelse def
+	userdict /deviceDPI 72 0 matrix defaultmatrix dtransform dup mul exch dup mul add sqrt put
+	userdict /level2?
+	systemdict /languagelevel known dup
+	{
+		pop systemdict /languagelevel get 2 ge
+	} if
+	put
+/level2ScreenFreq
+{
+ begin
+		60
+		HalftoneType 1 eq
+		{
+			pop Frequency
+		} if
+		HalftoneType 2 eq
+		{
+			pop GrayFrequency
+		} if
+		HalftoneType 5 eq
+		{
+			pop Default level2ScreenFreq
+		} if
+ end
+} bind def
+userdict /currentScreenFreq  
+	level2? {currenthalftone level2ScreenFreq} {currentscreen pop pop} ifelse put
+level2? not
+	{
+		/setcmykcolor where not
+		{
+			/setcmykcolor
+			{
+				exch .11 mul add exch .59 mul add exch .3 mul add
+				1 exch sub setgray
+			} def
+		} if
+		/currentcmykcolor where not
+		{
+			/currentcmykcolor
+			{
+				0 0 0 1 currentgray sub
+			} def
+		} if
+		/setoverprint where not
+		{
+			/setoverprint /pop load def
+		} if
+		/selectfont where not
+		{
+			/selectfont
+			{
+				exch findfont exch
+				dup type /arraytype eq
+				{
+					makefont
+				}
+				{
+					scalefont
+				} ifelse
+				setfont
+			} bind def
+		} if
+		/cshow where not
+		{
+			/cshow
+			{
+				[
+				0 0 5 -1 roll aload pop
+				] cvx bind forall
+			} bind def
+		} if
+	} if
+	cleartomark
+	/anyColor?
+	{
+		add add add 0 ne
+	} bind def
+	/testColor
+	{
+		gsave
+		setcmykcolor currentcmykcolor
+		grestore
+	} bind def
+	/testCMYKColorThrough
+	{
+		testColor anyColor?
+	} bind def
+	userdict /composite?
+	1 0 0 0 testCMYKColorThrough
+	0 1 0 0 testCMYKColorThrough
+	0 0 1 0 testCMYKColorThrough
+	0 0 0 1 testCMYKColorThrough
+	and and and
+	put
+	composite? not
+	{
+		userdict begin
+		gsave
+		/cyan? 1 0 0 0 testCMYKColorThrough def
+		/magenta? 0 1 0 0 testCMYKColorThrough def
+		/yellow? 0 0 1 0 testCMYKColorThrough def
+		/black? 0 0 0 1 testCMYKColorThrough def
+		grestore
+		/isCMYKSep? cyan? magenta? yellow? black? or or or def
+		/customColor? isCMYKSep? not def
+	 end
+	} if
+ end defaultpacking setpacking
+%%EndResource
+%%BeginProcSet: Adobe_ColorImage_AI6 1.3 0
+userdict /Adobe_ColorImage_AI6 known not
+{
+	userdict /Adobe_ColorImage_AI6 53 dict put 
+} if
+userdict /Adobe_ColorImage_AI6 get begin
+/initialize { 
+	Adobe_ColorImage_AI6 begin
+	Adobe_ColorImage_AI6 {
+		dup type /arraytype eq {
+			dup xcheck {
+				bind
+			} if
+		} if
+		pop pop
+	} forall
+} def
+/terminate { end } def
+currentdict /Adobe_ColorImage_AI6_Vars known not {
+	/Adobe_ColorImage_AI6_Vars 41 dict def
+} if
+Adobe_ColorImage_AI6_Vars begin
+	/plateindex -1 def
+	/_newproc null def
+	/_proc1 null def
+	/_proc2 null def
+	/sourcearray 4 array def
+	/_ptispace null def
+	/_ptiname null def
+	/_pti0 0 def
+	/_pti1 0 def
+	/_ptiproc null def
+	/_ptiscale 0 def
+	/_pticomps 0 def
+	/_ptibuf 0 string def
+	/_gtigray 0 def
+	/_cticmyk null def
+	/_rtirgb null def
+	/XIEnable true def
+	/XIType 0 def
+	/XIEncoding 0 def
+	/XICompression 0 def
+	/XIChannelCount 0 def
+	/XIBitsPerPixel 0 def
+	/XIImageHeight 0 def
+	/XIImageWidth 0 def
+	/XIImageMatrix null def
+	/XIRowBytes 0 def
+	/XIFile null def
+	/XIBuffer1 null def
+	/XIBuffer2 null def
+	/XIBuffer3 null def
+	/XIDataProc null def
+	/XIColorSpace /DeviceGray def
+	/XIColorValues 0 def
+	/XIPlateList false def
+end
+/ci6colorimage /colorimage where {/colorimage get}{null} ifelse def
+/ci6image systemdict /image get def
+/ci6curtransfer systemdict /currenttransfer get def
+/ci6curoverprint /currentoverprint where {/currentoverprint get}{{_of}} ifelse def
+/ci6foureq {
+	4 index ne {
+		pop pop pop false
+	}{
+		4 index ne {
+			pop pop false
+		}{
+			4 index ne {
+				pop false
+			}{
+				4 index eq
+			} ifelse
+		} ifelse
+	} ifelse
+} def
+/ci6testplate {
+	Adobe_ColorImage_AI6_Vars begin
+		/plateindex -1 def
+		/setcmykcolor where {
+			pop
+			gsave
+			1 0 0 0 setcmykcolor systemdict /currentgray get exec 1 exch sub
+			0 1 0 0 setcmykcolor systemdict /currentgray get exec 1 exch sub
+			0 0 1 0 setcmykcolor systemdict /currentgray get exec 1 exch sub
+			0 0 0 1 setcmykcolor systemdict /currentgray get exec 1 exch sub
+			grestore
+			1 0 0 0 ci6foureq { 
+				/plateindex 0 def
+			}{
+				0 1 0 0 ci6foureq { 
+					/plateindex 1 def
+				}{
+					0 0 1 0 ci6foureq {
+						/plateindex 2 def
+					}{
+						0 0 0 1 ci6foureq { 
+							/plateindex 3 def
+						}{
+							0 0 0 0 ci6foureq {
+								/plateindex 5 def
+							} if
+						} ifelse
+					} ifelse
+				} ifelse
+			} ifelse
+			pop pop pop pop
+		} if
+		plateindex
+ end
+} def
+/ci6concatprocs {
+	/packedarray where {
+		pop dup type /packedarraytype eq 2 index type
+		/packedarraytype eq or
+	}{
+		false
+	} ifelse
+	{
+		/_proc2 exch cvlit def
+		/_proc1 exch cvlit def
+		_proc1 aload pop
+		_proc2 aload pop
+		_proc1 length
+		_proc2 length add
+		packedarray cvx
+	}{
+		/_proc2 exch cvlit def
+		/_proc1 exch cvlit def
+		/_newproc _proc1 length _proc2 length add array def
+		_newproc 0 _proc1 putinterval
+		_newproc _proc1 length _proc2 putinterval
+		_newproc cvx
+	} ifelse
+} def
+/ci6istint {
+	type /arraytype eq 
+} def
+/ci6isspot {
+	dup type /arraytype eq {
+		dup length 1 sub get /Separation eq
+	}{
+		pop false
+	} ifelse
+} def
+/ci6spotname {
+	dup ci6isspot {dup length 2 sub get}{pop ()} ifelse
+} def
+/ci6altspace {
+	aload pop pop pop ci6colormake
+} def
+/ci6numcomps {
+	dup /DeviceGray eq {
+		pop 1
+	}{
+		dup /DeviceRGB eq {
+			pop 3
+		}{
+			/DeviceCMYK eq {
+				4
+			}{
+				1
+			} ifelse
+		} ifelse
+	} ifelse
+} def
+/ci6marksplate {
+	dup /DeviceGray eq {
+		pop plateindex 3 eq
+	}{
+		dup /DeviceRGB eq {
+			pop plateindex 5 ne
+		}{
+			dup /DeviceCMYK eq {
+				pop plateindex 5 ne
+			}{
+				dup ci6isspot {
+					/findcmykcustomcolor where {
+						pop
+						dup length 2 sub get
+						0.1 0.1 0.1 0.1 5 -1 roll
+						findcmykcustomcolor 1 setcustomcolor
+						systemdict /currentgray get exec
+						1 ne
+					}{
+						pop plateindex 5 ne
+					} ifelse
+				}{
+					pop plateindex 5 ne
+				} ifelse
+			} ifelse
+		} ifelse
+	} ifelse
+} def
+/ci6colormake {
+	dup ci6numcomps
+	exch 1 index 2 add 1 roll
+	dup 1 eq {pop}{array astore} ifelse
+	exch
+} def
+/ci6colorexpand {
+	dup ci6spotname exch
+	dup ci6istint {
+		ci6altspace
+		exch 4 1 roll
+	}{
+		1 3 1 roll
+	} ifelse
+} def
+/ci6colortint {
+	dup /DeviceGray eq {
+		3 1 roll 1 exch sub mul 1 exch sub exch
+	}{
+		dup /DeviceRGB eq {
+			3 1 roll {1 exch sub 1 index mul 1 exch sub exch} forall pop 3 array astore exch
+		}{
+			dup /DeviceCMYK eq {
+				3 1 roll {1 index mul exch} forall pop 4 array astore exch
+			}{
+				3 1 roll mul exch
+			} ifelse
+		} ifelse
+	} ifelse
+} def
+/ci6colortocmyk {
+	dup /DeviceGray eq {
+		pop 1 exch sub 0 0 0 4 -1 roll 4 array astore
+	}{
+		dup /DeviceRGB eq {
+			pop aload pop _rgbtocmyk 4 array astore
+		}{
+			dup /DeviceCMYK eq {
+				pop
+			}{
+				ci6altspace ci6colortint ci6colortocmyk
+			} ifelse
+		} ifelse
+	} ifelse
+} def
+/ci6makeimagedict {
+	7 dict begin
+		/ImageType 1 def
+		/Decode exch def
+		/DataSource exch def
+		/ImageMatrix exch def
+		/BitsPerComponent exch def
+		/Height exch def
+		/Width exch def
+	currentdict end
+} def
+/ci6stringinvert {
+	0 1 2 index length 1 sub {
+		dup 2 index exch get 255 exch sub 2 index 3 1 roll put
+	} for
+} def
+/ci6stringknockout {
+	0 1 2 index length 1 sub {
+		255 2 index 3 1 roll put
+	} for
+} def
+/ci6stringapply {
+	0 1 4 index length 1 sub {
+		dup
+		4 index exch get
+		3 index 3 1 roll
+		3 index exec
+	} for
+	pop exch pop
+} def
+/ci6walkrgbstring {
+	0 3 index
+	dup length 1 sub 0 3 3 -1 roll {
+		3 getinterval {} forall
+		5 index exec
+		3 index
+	} for
+	
+	 5 {pop} repeat
+} def
+/ci6walkcmykstring
+{
+	0 3 index
+	dup length 1 sub 0 4 3 -1 roll {
+		4 getinterval {} forall
+		
+		6 index exec
+		
+		3 index
+		
+	} for
+	
+	5 { pop } repeat
+	
+} def
+/ci6putrgbtograystr
+{
+	.11 mul exch
+	
+	.59 mul add exch
+	
+	.3 mul add
+	
+	cvi 3 copy put
+	
+	pop 1 add
+} def
+/ci6putcmyktograystr
+{
+	exch .11 mul add
+	
+	exch .59 mul add
+	
+	exch .3 mul add
+	
+	dup 255 gt { pop 255 } if
+	
+	255 exch sub cvi 3 copy put
+	
+	pop 1 add
+} def
+/ci6rgbtograyproc {	
+	Adobe_ColorImage_AI6_Vars begin 
+		sourcearray 0 get exec
+		XIBuffer3
+		dup 3 1 roll 
+		
+		/ci6putrgbtograystr load exch
+		ci6walkrgbstring
+ end
+} def
+/ci6cmyktograyproc {	
+	Adobe_ColorImage_AI6_Vars begin
+		sourcearray 0 get exec
+		XIBuffer3
+		dup 3 1 roll 
+		
+		/ci6putcmyktograystr load exch
+		ci6walkcmykstring
+ end
+} def
+/ci6separatecmykproc {	
+	Adobe_ColorImage_AI6_Vars begin
+		sourcearray 0 get exec
+		
+		XIBuffer3
+		
+		0 2 index
+		
+		plateindex 4 2 index length 1 sub {
+			get 255 exch sub
+			
+			3 copy put pop 1 add
+			
+			2 index
+		} for
+		pop pop exch pop
+ end
+} def
+	
+/ci6compositeimage {
+	dup 1 eq {
+		pop pop image
+	}{
+		/ci6colorimage load null ne {
+			ci6colorimage
+		}{
+			3 1 roll pop
+			sourcearray 0 3 -1 roll put
+			3 eq {/ci6rgbtograyproc}{/ci6cmyktograyproc} ifelse load
+			image
+		} ifelse
+	} ifelse
+} def
+/ci6knockoutimage {
+	gsave
+	0 ci6curtransfer exec 1 ci6curtransfer exec
+	eq {
+		0 ci6curtransfer exec 0.5 lt
+	}{
+		0 ci6curtransfer exec 1 ci6curtransfer exec gt
+	} ifelse
+	{{pop 0}}{{pop 1}} ifelse
+	systemdict /settransfer get exec
+	ci6compositeimage
+	grestore
+} def
+/ci6drawimage {
+	ci6testplate -1 eq {
+		pop ci6compositeimage
+	}{
+		dup type /arraytype eq {
+			dup length plateindex gt {plateindex get}{pop false} ifelse
+		}{
+			{
+				true
+			}{
+				dup 1 eq {plateindex 3 eq}{plateindex 3 le} ifelse
+			} ifelse
+		} ifelse
+		{
+			dup 1 eq {
+				pop pop ci6image
+			}{
+				dup 3 eq {
+					ci6compositeimage
+				}{
+					pop pop
+					sourcearray 0 3 -1 roll put
+					/ci6separatecmykproc load
+					ci6image
+				} ifelse
+			} ifelse
+		}{
+			ci6curoverprint {
+				7 {pop} repeat
+			}{
+				ci6knockoutimage
+			} ifelse
+		} ifelse
+	} ifelse
+} def
+/ci6proctintimage {
+	/_ptispace exch store /_ptiname exch store /_pti1 exch store /_pti0 exch store /_ptiproc exch store
+	/_pticomps _ptispace ci6numcomps store
+	/_ptiscale _pti1 _pti0 sub store
+	level2? {
+		_ptiname length 0 gt version cvr 2012 ge and {
+			[/Separation _ptiname _ptispace {_ptiproc}] setcolorspace
+			[_pti0 _pti1] ci6makeimagedict ci6image
+		}{
+			[/Indexed _ptispace 255 {255 div _ptiscale mul _pti0 add _ptiproc}] setcolorspace
+			[0 255] ci6makeimagedict ci6image
+		} ifelse
+	}{
+		_pticomps 1 eq {
+			{
+				dup
+				{
+					255 div _ptiscale mul _pti0 add _ptiproc 255 mul cvi put
+				} ci6stringapply
+			} ci6concatprocs ci6image
+		}{
+			{
+				dup length _pticomps mul dup _ptibuf length ne {/_ptibuf exch string store}{pop} ifelse
+				_ptibuf {
+					exch _pticomps mul exch 255 div _ptiscale mul _pti0 add _ptiproc
+					_pticomps 2 add -2 roll
+					_pticomps 1 sub -1 0 {
+						1 index add 2 index exch
+						5 -1 roll
+						255 mul cvi put
+					} for
+					pop pop
+				} ci6stringapply
+			} ci6concatprocs false _pticomps
+			/ci6colorimage load null eq {7 {pop} repeat}{ci6colorimage} ifelse
+		} ifelse
+	} ifelse
+} def
+/ci6graytintimage {
+	/_gtigray 5 -1 roll store
+	{1 _gtigray sub mul 1 exch sub} 4 1 roll
+	/DeviceGray ci6proctintimage
+} def
+/ci6cmyktintimage {
+	/_cticmyk 5 -1 roll store
+	{_cticmyk {1 index mul exch} forall pop} 4 1 roll
+	/DeviceCMYK ci6proctintimage
+} def
+/ci6rgbtintimage {
+	/_rtirgb 5 -1 roll store
+	{_rtirgb {1 exch sub 1 index mul 1 exch sub exch} forall pop} 4 1 roll
+	/DeviceRGB ci6proctintimage
+} def
+/ci6tintimage {
+	ci6testplate -1 eq {
+		ci6colorexpand
+		3 -1 roll 5 -1 roll {0}{0 exch} ifelse 4 2 roll
+		dup /DeviceGray eq {
+			pop ci6graytintimage
+		}{
+			dup /DeviceRGB eq {
+				pop ci6rgbtintimage
+			}{
+				pop ci6cmyktintimage
+			} ifelse
+		} ifelse
+	}{
+		dup ci6marksplate {
+			plateindex 5 lt {
+				ci6colortocmyk plateindex get
+				dup 0 eq ci6curoverprint and {
+					7 {pop} repeat
+				}{
+					1 exch sub
+					exch {1 0}{0 1} ifelse () ci6graytintimage
+				} ifelse
+			}{
+				pop exch {0}{0 exch} ifelse 0 3 1 roll () ci6graytintimage
+			} ifelse
+		}{
+			ci6curoverprint {
+				8 {pop} repeat
+			}{
+				pop pop pop
+				{pop 1} 0 1 () /DeviceGray ci6proctintimage
+			} ifelse
+		} ifelse
+	} ifelse
+} def
+/XINullImage {
+} def
+/XIImageMask {
+	XIImageWidth XIImageHeight false
+	[XIImageWidth 0 0 XIImageHeight neg 0 0]
+	/XIDataProc load
+	imagemask
+} def
+/XIImageTint {
+	XIImageWidth XIImageHeight XIBitsPerPixel
+	[XIImageWidth 0 0 XIImageHeight neg 0 0]
+	/XIDataProc load
+	XIType 3 eq XIColorValues XIColorSpace ci6tintimage
+} def
+/XIImage {
+	XIImageWidth XIImageHeight XIBitsPerPixel
+	[XIImageWidth 0 0 XIImageHeight neg 0 0]
+	/XIDataProc load
+	false XIChannelCount XIPlateList ci6drawimage
+} def
+/XG {
+	pop pop
+} def
+/XF {
+	13 {pop} repeat
+} def
+/Xh {
+	Adobe_ColorImage_AI6_Vars begin
+		gsave
+		/XIType exch def
+		/XIImageHeight exch def
+		/XIImageWidth exch def
+		/XIImageMatrix exch def
+		0 0 moveto
+		XIImageMatrix concat
+		XIImageWidth XIImageHeight scale
+		
+		/_lp /null ddef
+		_fc
+		/_lp /imagemask ddef
+ end
+} def
+/XH {
+	Adobe_ColorImage_AI6_Vars begin
+		grestore
+ end
+} def
+/XIEnable {
+	Adobe_ColorImage_AI6_Vars /XIEnable 3 -1 roll put
+} def
+/XC {
+	Adobe_ColorImage_AI6_Vars begin
+		ci6colormake
+		/XIColorSpace exch def
+		/XIColorValues exch def
+ end
+} def
+/XIPlates {
+	Adobe_ColorImage_AI6_Vars begin
+		/XIPlateList exch def
+ end
+} def
+/XI
+{
+	Adobe_ColorImage_AI6_Vars begin
+		gsave
+		/XIType exch def
+		cvi dup
+		256 idiv /XICompression exch store
+		256 mod /XIEncoding exch store
+		pop pop
+		/XIChannelCount exch def
+		/XIBitsPerPixel exch def
+		/XIImageHeight exch def
+		/XIImageWidth exch def
+		pop pop pop pop
+		/XIImageMatrix exch def
+		XIBitsPerPixel 1 eq {
+			XIImageWidth 8 div ceiling cvi
+		}{
+			XIImageWidth XIChannelCount mul
+		} ifelse
+		/XIRowBytes exch def
+		XIEnable {
+			/XIBuffer3 XIImageWidth string def
+			XICompression 0 eq {
+				/XIBuffer1 XIRowBytes string def
+				XIEncoding 0 eq {
+					{currentfile XIBuffer1 readhexstring pop}
+				}{
+					{currentfile XIBuffer1 readstring pop}
+				} ifelse
+			}{
+				/XIBuffer1 256 string def
+				/XIBuffer2 XIRowBytes string def
+				{currentfile XIBuffer1 readline pop (%) anchorsearch {pop} if}
+				/ASCII85Decode filter /DCTDecode filter
+				/XIFile exch def
+				{XIFile XIBuffer2 readstring pop}
+			} ifelse
+			/XIDataProc exch def
+			
+			XIType 1 ne {
+				0 setgray
+			} if
+			XIType 1 eq {
+				XIImageMask
+			}{
+				XIType 2 eq XIType 3 eq or {
+					XIImageTint
+				}{
+					XIImage
+				} ifelse
+			} ifelse
+		}{
+			XINullImage
+		} ifelse
+		/XIPlateList false def
+		grestore
+ end
+} def
+end
+%%EndProcSet
+%%BeginResource: procset Adobe_Illustrator_AI5 1.3 0
+%%Title: (Adobe Illustrator (R) Version 8.0 Full Prolog)
+%%Version: 1.3 0
+%%CreationDate: (3/7/1994) ()
+%%Copyright: ((C) 1987-1998 Adobe Systems Incorporated All Rights Reserved)
+currentpacking true setpacking
+userdict /Adobe_Illustrator_AI5_vars 112 dict dup begin
+put
+/_?cmyk false def
+/_eo false def
+/_lp /none def
+/_pf
+{
+} def
+/_ps
+{
+} def
+/_psf
+{
+} def
+/_pss
+{
+} def
+/_pjsf
+{
+} def
+/_pjss
+{
+} def
+/_pola 0 def
+/_doClip 0 def
+/cf currentflat def
+/_lineorientation 0 def
+/_charorientation 0 def
+/_yokoorientation 0 def
+/_tm matrix def
+/_renderStart
+[
+/e0 /r0 /a0 /o0 /e1 /r1 /a1 /i0
+] def
+/_renderEnd
+[
+null null null null /i1 /i1 /i1 /i1
+] def
+/_render -1 def
+/_shift [0 0] def
+/_ax 0 def
+/_ay 0 def
+/_cx 0 def
+/_cy 0 def
+/_leading
+[
+0 0
+] def
+/_ctm matrix def
+/_mtx matrix def
+/_sp 16#020 def
+/_hyphen (-) def
+/_fontSize 0 def
+/_fontAscent 0 def
+/_fontDescent 0 def
+/_fontHeight 0 def
+/_fontRotateAdjust 0 def
+/Ss 256 string def
+Ss 0 (fonts/) putinterval
+/_cnt 0 def
+/_scale [1 1] def
+/_nativeEncoding 0 def
+/_useNativeEncoding 0 def
+/_tempEncode 0 def
+/_pntr 0 def
+/_tDict 2 dict def
+/_hfname 100 string def
+/_hffound false def
+/Tx
+{
+} def
+/Tj
+{
+} def
+/CRender
+{
+} def
+/_AI3_savepage
+{
+} def
+/_gf null def
+/_cf 4 array def
+/_rgbf 3 array def
+/_if null def
+/_of false def
+/_fc
+{
+} def
+/_gs null def
+/_cs 4 array def
+/_rgbs 3 array def
+/_is null def
+/_os false def
+/_sc
+{
+} def
+/_pd 1 dict def
+/_ed 15 dict def
+/_pm matrix def
+/_fm null def
+/_fd null def
+/_fdd null def
+/_sm null def
+/_sd null def
+/_sdd null def
+/_i null def
+/_lobyte 0 def
+/_hibyte 0 def
+/_cproc null def
+/_cscript 0 def
+/_hvax 0 def
+/_hvay 0 def
+/_hvwb 0 def
+/_hvcx 0 def
+/_hvcy 0 def
+/_bitfont null def
+/_bitlobyte 0 def
+/_bithibyte 0 def
+/_bitkey null def
+/_bitdata null def
+/_bitindex 0 def
+/discardSave null def
+/buffer 256 string def
+/beginString null def
+/endString null def
+/endStringLength null def
+/layerCnt 1 def
+/layerCount 1 def
+/perCent (%) 0 get def
+/perCentSeen? false def
+/newBuff null def
+/newBuffButFirst null def
+/newBuffLast null def
+/clipForward? false def
+end
+userdict /Adobe_Illustrator_AI5 known not {
+	userdict /Adobe_Illustrator_AI5 100 dict put
+} if
+userdict /Adobe_Illustrator_AI5 get begin
+/initialize
+{
+	Adobe_Illustrator_AI5 dup begin
+	Adobe_Illustrator_AI5_vars begin
+	/_aicmykps where {pop /_?cmyk _aicmykps def}if
+	discardDict
+	{
+		bind pop pop
+	} forall
+	dup /nc get begin
+	{
+		dup xcheck 1 index type /operatortype ne and
+		{
+			bind
+		} if
+		pop pop
+	} forall
+ end
+	newpath
+} def
+/terminate
+{
+ end
+ end
+} def
+/_
+null def
+/ddef
+{
+	Adobe_Illustrator_AI5_vars 3 1 roll put
+} def
+/xput
+{
+	dup load dup length exch maxlength eq
+	{
+		dup dup load dup
+		length 2 mul dict copy def
+	} if
+	load begin
+	def
+ end
+} def
+/npop
+{
+	{
+		pop
+	} repeat
+} def
+/hswj
+{
+	dup stringwidth 3 2 roll
+	{
+		_hvwb eq { exch _hvcx add exch _hvcy add } if
+		exch _hvax add exch _hvay add
+	} cforall
+} def
+/vswj
+{
+	0 0 3 -1 roll
+	{
+		dup 255 le
+		_charorientation 1 eq
+		and
+		{
+			dup cstring stringwidth 5 2 roll
+			_hvwb eq { exch _hvcy sub exch _hvcx sub } if
+			exch _hvay sub exch _hvax sub
+			4 -1 roll sub exch
+			3 -1 roll sub exch
+		}
+		{
+			_hvwb eq { exch _hvcy sub exch _hvcx sub } if
+			exch _hvay sub exch _hvax sub
+			_fontHeight sub
+		} ifelse
+	} cforall
+} def
+/swj
+{
+	6 1 roll
+	/_hvay exch ddef
+	/_hvax exch ddef
+	/_hvwb exch ddef
+	/_hvcy exch ddef
+	/_hvcx exch ddef
+	_lineorientation 0 eq { hswj } { vswj } ifelse
+} def
+/sw
+{
+	0 0 0 6 3 roll swj
+} def
+/vjss
+{
+	4 1 roll
+	{
+		dup cstring
+		dup length 1 eq
+		_charorientation 1 eq
+		and
+		{
+			-90 rotate
+			currentpoint
+			_fontRotateAdjust add
+			moveto
+			gsave
+			false charpath currentpoint
+			5 index setmatrix stroke
+			grestore
+			_fontRotateAdjust sub
+			moveto
+			_sp eq
+			{
+				5 index 5 index rmoveto
+			} if
+			2 copy rmoveto
+			90 rotate
+		}
+		{
+			currentpoint
+			_fontHeight sub
+			5 index sub
+			3 index _sp eq
+			{
+				9 index sub
+			} if
+	
+			currentpoint
+			exch 4 index stringwidth pop 2 div sub
+			exch _fontAscent sub
+			moveto
+	
+			gsave
+			2 index false charpath
+			6 index setmatrix stroke
+			grestore
+	
+			moveto pop pop
+		} ifelse
+	} cforall
+	6 npop
+} def
+/hjss
+{
+	4 1 roll
+	{
+		dup cstring
+		gsave
+		false charpath currentpoint
+		5 index setmatrix stroke
+		grestore
+		moveto
+		_sp eq
+		{
+			5 index 5 index rmoveto
+		} if
+		2 copy rmoveto
+	} cforall
+	6 npop
+} def
+/jss
+{
+	_lineorientation 0 eq { hjss } { vjss } ifelse
+} def
+/ss
+{
+	0 0 0 7 3 roll jss
+} def
+/vjsp
+{
+	4 1 roll
+	{
+		dup cstring
+		dup length 1 eq
+		_charorientation 1 eq
+		and
+		{
+			-90 rotate
+			currentpoint
+			_fontRotateAdjust add
+			moveto
+			false charpath
+            currentpoint
+			_fontRotateAdjust sub
+			moveto
+			_sp eq
+			{
+				5 index 5 index rmoveto
+			} if
+			2 copy rmoveto
+			90 rotate
+		}
+		{
+			currentpoint
+			_fontHeight sub
+			5 index sub
+			3 index _sp eq
+			{
+				9 index sub
+			} if
+	
+			currentpoint
+			exch 4 index stringwidth pop 2 div sub
+			exch _fontAscent sub
+			moveto
+	
+			2 index false charpath
+	
+			moveto pop pop
+		} ifelse
+	} cforall
+	6 npop
+} def
+/hjsp
+{
+    4 1 roll
+    {
+        dup cstring
+        false charpath
+        _sp eq
+        {
+            5 index 5 index rmoveto
+        } if
+        2 copy rmoveto
+    } cforall
+    6 npop
+} def
+/jsp
+{
+	matrix currentmatrix
+    _lineorientation 0 eq {hjsp} {vjsp} ifelse
+} def
+/sp
+{
+    matrix currentmatrix
+    0 0 0 7 3 roll
+    _lineorientation 0 eq {hjsp} {vjsp} ifelse
+} def
+/pl
+{
+	transform
+	0.25 sub round 0.25 add exch
+	0.25 sub round 0.25 add exch
+	itransform
+} def
+/setstrokeadjust where
+{
+	pop true setstrokeadjust
+	/c
+	{
+		curveto
+	} def
+	/C
+	/c load def
+	/v
+	{
+		currentpoint 6 2 roll curveto
+	} def
+	/V
+	/v load def
+	/y
+	{
+		2 copy curveto
+	} def
+	/Y
+	/y load def
+	/l
+	{
+		lineto
+	} def
+	/L
+	/l load def
+	/m
+	{
+		moveto
+	} def
+}
+{
+	/c
+	{
+		pl curveto
+	} def
+	/C
+	/c load def
+	/v
+	{
+		currentpoint 6 2 roll pl curveto
+	} def
+	/V
+	/v load def
+	/y
+	{
+		pl 2 copy curveto
+	} def
+	/Y
+	/y load def
+	/l
+	{
+		pl lineto
+	} def
+	/L
+	/l load def
+	/m
+	{
+		pl moveto
+	} def
+} ifelse
+/d
+{
+	setdash
+} def
+/cf
+{
+} def
+/i
+{
+	dup 0 eq
+	{
+		pop cf
+	} if
+	setflat
+} def
+/j
+{
+	setlinejoin
+} def
+/J
+{
+	setlinecap
+} def
+/M
+{
+	setmiterlimit
+} def
+/w
+{
+	setlinewidth
+} def
+/XR
+{
+	0 ne
+	/_eo exch ddef
+} def
+/H
+{
+} def
+/h
+{
+	closepath
+} def
+/N
+{
+	_pola 0 eq
+	{
+		_doClip 1 eq
+		{
+			_eo {eoclip} {clip} ifelse /_doClip 0 ddef
+		} if
+		newpath
+	}
+	{
+		/CRender
+		{
+			N
+		} ddef
+	} ifelse
+} def
+/n
+{
+	N
+} def
+/F
+{
+	_pola 0 eq
+	{
+		_doClip 1 eq
+		{
+			gsave _pf grestore _eo {eoclip} {clip} ifelse newpath /_lp /none ddef _fc
+			/_doClip 0 ddef
+		}
+		{
+			_pf
+		} ifelse
+	}
+	{
+		/CRender
+		{
+			F
+		} ddef
+	} ifelse
+} def
+/f
+{
+	closepath
+	F
+} def
+/S
+{
+	_pola 0 eq
+	{
+		_doClip 1 eq
+		{
+			gsave _ps grestore _eo {eoclip} {clip} ifelse newpath /_lp /none ddef _sc
+			/_doClip 0 ddef
+		}
+		{
+			_ps
+		} ifelse
+	}
+	{
+		/CRender
+		{
+			S
+		} ddef
+	} ifelse
+} def
+/s
+{
+	closepath
+	S
+} def
+/B
+{
+	_pola 0 eq
+	{
+		_doClip 1 eq
+		gsave F grestore
+		{
+			gsave S grestore _eo {eoclip} {clip} ifelse newpath /_lp /none ddef _sc
+			/_doClip 0 ddef
+		}
+		{
+			S
+		} ifelse
+	}
+	{
+		/CRender
+		{
+			B
+		} ddef
+	} ifelse
+} def
+/b
+{
+	closepath
+	B
+} def
+/W
+{
+	/_doClip 1 ddef
+} def
+/*
+{
+	count 0 ne
+	{
+		dup type /stringtype eq
+		{
+			pop
+		} if
+	} if
+	newpath
+} def
+/u
+{
+} def
+/U
+{
+} def
+/q
+{
+	_pola 0 eq
+	{
+		gsave
+	} if
+} def
+/Q
+{
+	_pola 0 eq
+	{
+		grestore
+	} if
+} def
+/*u
+{
+	_pola 1 add /_pola exch ddef
+} def
+/*U
+{
+	_pola 1 sub /_pola exch ddef
+	_pola 0 eq
+	{
+		CRender
+	} if
+} def
+/D
+{
+	pop
+} def
+/*w
+{
+} def
+/*W
+{
+} def
+/`
+{
+	/_i save ddef
+	clipForward?
+	{
+		nulldevice
+	} if
+	6 1 roll 4 npop
+	concat pop
+	userdict begin
+	/showpage
+	{
+	} def
+	0 setgray
+	0 setlinecap
+	1 setlinewidth
+	0 setlinejoin
+	10 setmiterlimit
+	[] 0 setdash
+	/setstrokeadjust where {pop false setstrokeadjust} if
+	newpath
+	0 setgray
+	false setoverprint
+} def
+/~
+{
+ end
+	_i restore
+} def
+/_rgbtocmyk
+{
+	3
+	{
+		1 exch sub 3 1 roll
+	} repeat
+	3 copy 1 4 1 roll
+	3
+	{
+		3 index 2 copy gt
+		{
+			exch
+		} if
+		pop 4 1 roll
+	} repeat
+	pop pop pop
+	4 1 roll
+	3
+	{
+		3 index sub
+		3 1 roll
+	} repeat
+	4 -1 roll
+} def
+/setrgbfill
+{
+	_rgbf astore pop
+	/_fc
+	{
+		_lp /fill ne
+		{
+			_of setoverprint
+			_rgbf aload pop setrgbcolor
+			/_lp /fill ddef
+		} if
+	} ddef
+	/_pf
+	{
+		_fc
+		_eo {eofill} {fill} ifelse
+	} ddef
+	/_psf
+	{
+		_fc
+		hvashow
+	} ddef
+	/_pjsf
+	{
+		_fc
+		hvawidthshow
+	} ddef
+	/_lp /none ddef
+} def
+/setrgbstroke
+{
+	_rgbs astore pop
+	/_sc
+	{
+		_lp /stroke ne
+		{
+			_os setoverprint
+			_rgbs aload pop setrgbcolor
+			/_lp /stroke ddef
+		} if
+	} ddef
+	/_ps
+	{
+		_sc
+		stroke
+	} ddef
+	/_pss
+	{
+		_sc
+		ss
+	} ddef
+	/_pjss
+	{
+		_sc
+		jss
+	} ddef
+	/_lp /none ddef
+} def
+/O
+{
+	0 ne
+	/_of exch ddef
+	/_lp /none ddef
+} def
+/R
+{
+	0 ne
+	/_os exch ddef
+	/_lp /none ddef
+} def
+/g
+{
+	/_gf exch ddef
+	/_fc
+	{
+		_lp /fill ne
+		{
+			_of setoverprint
+			_gf setgray
+			/_lp /fill ddef
+		} if
+	} ddef
+	/_pf
+	{
+		_fc
+		_eo {eofill} {fill} ifelse
+	} ddef
+	/_psf
+	{
+		_fc
+		hvashow
+	} ddef
+	/_pjsf
+	{
+		_fc
+		hvawidthshow
+	} ddef
+	/_lp /none ddef
+} def
+/G
+{
+	/_gs exch ddef
+	/_sc
+	{
+		_lp /stroke ne
+		{
+			_os setoverprint
+			_gs setgray
+			/_lp /stroke ddef
+		} if
+	} ddef
+	/_ps
+	{
+		_sc
+		stroke
+	} ddef
+	/_pss
+	{
+		_sc
+		ss
+	} ddef
+	/_pjss
+	{
+		_sc
+		jss
+	} ddef
+	/_lp /none ddef
+} def
+/k
+{
+	_cf astore pop
+	/_fc
+	{
+		_lp /fill ne
+		{
+			_of setoverprint
+			_cf aload pop setcmykcolor
+			/_lp /fill ddef
+		} if
+	} ddef
+	/_pf
+	{
+		_fc
+		_eo {eofill} {fill} ifelse
+	} ddef
+	/_psf
+	{
+		_fc
+		hvashow
+	} ddef
+	/_pjsf
+	{
+		_fc
+		hvawidthshow
+	} ddef
+	/_lp /none ddef
+} def
+/K
+{
+	_cs astore pop
+	/_sc
+	{
+		_lp /stroke ne
+		{
+			_os setoverprint
+			_cs aload pop setcmykcolor
+			/_lp /stroke ddef
+		} if
+	} ddef
+	/_ps
+	{
+		_sc
+		stroke
+	} ddef
+	/_pss
+	{
+		_sc
+		ss
+	} ddef
+	/_pjss
+	{
+		_sc
+		jss
+	} ddef
+	/_lp /none ddef
+} def
+/Xa
+{
+	_?cmyk {
+		3 npop k
+	}{
+		setrgbfill 4 npop
+	} ifelse
+} def
+/XA
+{
+	_?cmyk {
+		3 npop K
+	}{
+		setrgbstroke 4 npop
+	} ifelse
+} def
+/Xs
+{
+	/_gf exch ddef
+	5 npop
+	/_fc
+	{
+		_lp /fill ne
+		{
+			_of setoverprint
+			_gf setAIseparationgray
+			/_lp /fill ddef
+		} if
+	} ddef
+	/_pf
+	{
+		_fc
+		_eo {eofill} {fill} ifelse
+	} ddef
+	/_psf
+	{
+		_fc
+		hvashow
+	} ddef
+	/_pjsf
+	{
+		_fc
+		hvawidthshow
+	} ddef
+	/_lp /none ddef
+} def
+/XS
+{
+	/_gs exch ddef
+	5 npop
+	/_sc
+	{
+		_lp /stroke ne
+		{
+			_os setoverprint
+			_gs setAIseparationgray
+			/_lp /stroke ddef
+		} if
+	} ddef
+	/_ps
+	{
+		_sc
+		stroke
+	} ddef
+	/_pss
+	{
+		_sc
+		ss
+	} ddef
+	/_pjss
+	{
+		_sc
+		jss
+	} ddef
+	/_lp /none ddef
+} def
+/Xx
+{
+	exch
+	/_gf exch ddef
+	0 eq {
+		findcmykcustomcolor
+	}{
+		_?cmyk {true}{/findrgbcustomcolor where{pop false}{true}ifelse}ifelse
+		{
+			4 1 roll 3 npop
+			findcmykcustomcolor
+		}{
+			8 -4 roll 4 npop
+			findrgbcustomcolor
+		} ifelse
+	} ifelse
+	/_if exch ddef
+	/_fc
+	{
+		_lp /fill ne
+		{
+			_of setoverprint
+			_if _gf 1 exch sub setcustomcolor
+			/_lp /fill ddef
+		} if
+	} ddef
+	/_pf
+	{
+		_fc
+		_eo {eofill} {fill} ifelse
+	} ddef
+	/_psf
+	{
+		_fc
+		hvashow
+	} ddef
+	/_pjsf
+	{
+		_fc
+		hvawidthshow
+	} ddef
+	/_lp /none ddef
+} def
+/XX
+{
+	exch
+	/_gs exch ddef
+	0 eq {
+		findcmykcustomcolor
+	}{
+		_?cmyk {true}{/findrgbcustomcolor where{pop false}{true}ifelse}ifelse
+		{
+			4 1 roll 3 npop
+			findcmykcustomcolor
+		}{
+			8 -4 roll 4 npop
+			findrgbcustomcolor
+		} ifelse
+	} ifelse
+	/_is exch ddef
+	/_sc
+	{
+		_lp /stroke ne
+		{
+			_os setoverprint
+			_is _gs 1 exch sub setcustomcolor
+			/_lp /stroke ddef
+		} if
+	} ddef
+	/_ps
+	{
+		_sc
+		stroke
+	} ddef
+	/_pss
+	{
+		_sc
+		ss
+	} ddef
+	/_pjss
+	{
+		_sc
+		jss
+	} ddef
+	/_lp /none ddef
+} def
+/x
+{
+	/_gf exch ddef
+	findcmykcustomcolor
+	/_if exch ddef
+	/_fc
+	{
+		_lp /fill ne
+		{
+			_of setoverprint
+			_if _gf 1 exch sub setcustomcolor
+			/_lp /fill ddef
+		} if
+	} ddef
+	/_pf
+	{
+		_fc
+		_eo {eofill} {fill} ifelse
+	} ddef
+	/_psf
+	{
+		_fc
+		hvashow
+	} ddef
+	/_pjsf
+	{
+		_fc
+		hvawidthshow
+	} ddef
+	/_lp /none ddef
+} def
+/X
+{
+	/_gs exch ddef
+	findcmykcustomcolor
+	/_is exch ddef
+	/_sc
+	{
+		_lp /stroke ne
+		{
+			_os setoverprint
+			_is _gs 1 exch sub setcustomcolor
+			/_lp /stroke ddef
+		} if
+	} ddef
+	/_ps
+	{
+		_sc
+		stroke
+	} ddef
+	/_pss
+	{
+		_sc
+		ss
+	} ddef
+	/_pjss
+	{
+		_sc
+		jss
+	} ddef
+	/_lp /none ddef
+} def
+/XK
+{
+	3 -1 roll pop
+	0 eq
+	{
+		1 exch sub
+		3 {dup 3 1 roll mul 5 1 roll} repeat
+		mul 4 1 roll
+		K
+	}
+	{
+		1 exch sub 4 1 roll
+		3 {1 exch sub 3 index mul 1 exch sub 3 1 roll} repeat
+		4 -1 roll pop
+		XA
+	} ifelse
+} def
+/Xk
+{
+	3 -1 roll pop
+	0 eq
+	{
+		1 exch sub
+		3 {dup 3 1 roll mul 5 1 roll} repeat
+		mul 4 1 roll
+		k
+	}
+	{
+		1 exch sub 4 1 roll
+		3 {1 exch sub 3 index mul 1 exch sub 3 1 roll} repeat
+		4 -1 roll pop
+		Xa
+	} ifelse
+} def
+/A
+{
+	pop
+} def
+/annotatepage
+{
+userdict /annotatepage 2 copy known {get exec} {pop pop} ifelse
+} def
+/XT {
+	pop pop
+} def
+/Xt {
+	pop
+} def
+/discard
+{
+	save /discardSave exch store
+	discardDict begin
+	/endString exch store
+	gt38?
+	{
+		2 add
+	} if
+	load
+	stopped
+	pop
+ end
+	discardSave restore
+} bind def
+userdict /discardDict 7 dict dup begin
+put
+/pre38Initialize
+{
+	/endStringLength endString length store
+	/newBuff buffer 0 endStringLength getinterval store
+	/newBuffButFirst newBuff 1 endStringLength 1 sub getinterval store
+	/newBuffLast newBuff endStringLength 1 sub 1 getinterval store
+} def
+/shiftBuffer
+{
+	newBuff 0 newBuffButFirst putinterval
+	newBuffLast 0
+	currentfile read not
+	{
+	stop
+	} if
+	put
+} def
+0
+{
+	pre38Initialize
+	mark
+	currentfile newBuff readstring exch pop
+	{
+		{
+			newBuff endString eq
+			{
+				cleartomark stop
+			} if
+			shiftBuffer
+		} loop
+	}
+	{
+	stop
+	} ifelse
+} def
+1
+{
+	pre38Initialize
+	/beginString exch store
+	mark
+	currentfile newBuff readstring exch pop
+	{
+		{
+			newBuff beginString eq
+			{
+				/layerCount dup load 1 add store
+			}
+			{
+				newBuff endString eq
+				{
+					/layerCount dup load 1 sub store
+					layerCount 0 eq
+					{
+						cleartomark stop
+					} if
+				} if
+			} ifelse
+			shiftBuffer
+		} loop
+	} if
+} def
+2
+{
+	mark
+	{
+		currentfile buffer {readline} stopped {
+			% assume error was due to overfilling the buffer
+		}{
+			not
+			{
+				stop
+			} if
+			endString eq {
+				cleartomark stop
+			} if
+		}ifelse
+	} loop
+} def
+3
+{
+	/beginString exch store
+	/layerCnt 1 store
+	mark
+	{
+		currentfile buffer {readline} stopped {
+			% assume error was due to overfilling the buffer
+		}{
+			not
+			{
+				stop
+			} if
+			dup beginString eq
+			{
+				pop /layerCnt dup load 1 add store
+			}
+			{
+				endString eq
+				{
+					layerCnt 1 eq
+					{
+						cleartomark stop
+					}
+					{
+						/layerCnt dup load 1 sub store
+					} ifelse
+				} if
+			} ifelse
+		}ifelse
+	} loop
+} def
+end
+userdict /clipRenderOff 15 dict dup begin
+put
+{
+	/n /N /s /S /f /F /b /B
+}
+{
+	{
+		_doClip 1 eq
+		{
+			/_doClip 0 ddef _eo {eoclip} {clip} ifelse
+		} if
+		newpath
+	} def
+} forall
+/Tr /pop load def
+/Bb {} def
+/BB /pop load def
+/Bg {12 npop} def
+/Bm {6 npop} def
+/Bc /Bm load def
+/Bh {4 npop} def
+end
+/Lb
+{
+	6 npop
+	7 2 roll
+	5 npop
+	0 eq
+	{
+		0 eq
+		{
+			(%AI5_BeginLayer) 1 (%AI5_EndLayer--) discard
+		}
+		{
+			
+			/clipForward? true def
+			
+			/Tx /pop load def
+			/Tj /pop load def
+			
+			currentdict end clipRenderOff begin begin
+		} ifelse
+	}
+	{
+		0 eq
+		{
+			save /discardSave exch store
+		} if
+	} ifelse
+} bind def
+/LB
+{
+	discardSave dup null ne
+	{
+		restore
+	}
+	{
+		pop
+		clipForward?
+		{
+			currentdict
+		 end
+		 end
+		 begin
+					
+			/clipForward? false ddef
+		} if
+	} ifelse
+} bind def
+/Pb
+{
+	pop pop
+	0 (%AI5_EndPalette) discard
+} bind def
+/Np
+{
+	0 (%AI5_End_NonPrinting--) discard
+} bind def
+/Ln /pop load def
+/Ap
+/pop load def
+/Ar
+{
+	72 exch div
+	0 dtransform dup mul exch dup mul add sqrt
+	dup 1 lt
+	{
+		pop 1
+	} if
+	setflat
+} def
+/Mb
+{
+	q
+} def
+/Md
+{
+} def
+/MB
+{
+	Q
+} def
+/nc 4 dict def
+nc begin
+/setgray
+{
+	pop
+} bind def
+/setcmykcolor
+{
+	4 npop
+} bind def
+/setrgbcolor
+{
+	3 npop
+} bind def
+/setcustomcolor
+{
+	2 npop
+} bind def
+currentdict readonly pop
+end
+/XP
+{
+	4 npop
+} bind def
+/XD
+{
+	pop
+} bind def
+end
+setpacking
+%%EndResource
+%%BeginResource: procset Adobe_cshow 2.0 8
+%%Title: (Writing System Operators)
+%%Version: 2.0 8
+%%CreationDate: (1/23/89) ()
+%%Copyright: ((C) 1992-1996 Adobe Systems Incorporated All Rights Reserved)
+currentpacking true setpacking
+userdict /Adobe_cshow 14 dict dup begin put
+/initialize
+{
+	Adobe_cshow begin
+	Adobe_cshow
+	{
+		dup xcheck
+		{
+			bind
+		} if
+		pop pop
+	} forall
+ end
+	Adobe_cshow begin
+} def
+/terminate
+{
+currentdict Adobe_cshow eq
+	{
+ end
+	} if
+} def
+/cforall
+{
+	/_lobyte 0 ddef
+	/_hibyte 0 ddef
+	/_cproc exch ddef
+	/_cscript currentfont /FontScript known { currentfont /FontScript get } { -1 } ifelse ddef
+	{
+		/_lobyte exch ddef
+		_hibyte 0 eq
+		_cscript 1 eq
+		_lobyte 129 ge _lobyte 159 le and
+		_lobyte 224 ge _lobyte 252 le and or and
+		_cscript 2 eq
+		_lobyte 161 ge _lobyte 254 le and and
+		_cscript 3 eq
+		_lobyte 161 ge _lobyte 254 le and and
+    	_cscript 25 eq
+		_lobyte 161 ge _lobyte 254 le and and
+    	_cscript -1 eq
+		or or or or and
+		{
+			/_hibyte _lobyte ddef
+		}
+		{
+			_hibyte 256 mul _lobyte add
+			_cproc
+			/_hibyte 0 ddef
+		} ifelse
+	} forall
+} def
+/cstring
+{
+	dup 256 lt
+	{
+		(s) dup 0 4 3 roll put
+	}
+	{
+		dup 256 idiv exch 256 mod
+		(hl) dup dup 0 6 5 roll put 1 4 3 roll put
+	} ifelse
+} def
+/clength
+{
+	0 exch
+	{ 256 lt { 1 } { 2 } ifelse add } cforall
+} def
+/hawidthshow
+{
+	{
+		dup cstring
+		show
+		_hvax _hvay rmoveto
+		_hvwb eq { _hvcx _hvcy rmoveto } if
+	} cforall
+} def
+/vawidthshow
+{
+	{
+		dup 255 le
+		_charorientation 1 eq
+		and
+		{
+			-90 rotate
+			0 _fontRotateAdjust rmoveto
+			cstring
+			_hvcx _hvcy _hvwb _hvax _hvay 6 -1 roll awidthshow
+			0 _fontRotateAdjust neg rmoveto
+			90 rotate
+		}
+		{
+			currentpoint
+			_fontHeight sub
+			exch _hvay sub exch _hvax sub
+			2 index _hvwb eq { exch _hvcy sub exch _hvcx sub } if
+			3 2 roll
+			cstring
+			dup stringwidth pop 2 div neg _fontAscent neg rmoveto
+			show
+			moveto
+		} ifelse
+	} cforall
+} def
+/hvawidthshow
+{
+	6 1 roll
+	/_hvay exch ddef
+	/_hvax exch ddef
+	/_hvwb exch ddef
+	/_hvcy exch ddef
+	/_hvcx exch ddef
+	_lineorientation 0 eq { hawidthshow } { vawidthshow } ifelse
+} def
+/hvwidthshow
+{
+	0 0 3 -1 roll hvawidthshow
+} def
+/hvashow
+{
+	0 0 0 6 -3 roll hvawidthshow
+} def
+/hvshow
+{
+	0 0 0 0 0 6 -1 roll hvawidthshow
+} def
+currentdict readonly pop end
+setpacking
+%%EndResource
+%%BeginResource: procset Adobe_shading_AI8 1.0 0
+%%Title: (Adobe Illustrator 8 Shading Procset)
+%%Version: 1.0 0
+%%CreationDate: (12/17/97) ()
+%%Copyright: ((C) 1987-1997 Adobe Systems Incorporated All Rights Reserved)
+userdict /defaultpacking currentpacking put true setpacking
+userdict /Adobe_shading_AI8 10 dict dup begin put
+/initialize {
+	Adobe_shading_AI8 begin
+	Adobe_shading_AI8 bdprocs
+	Mesh /initialize get exec
+} def
+/terminate {
+	currentdict Adobe_shading_AI8 eq {
+	 end
+	} if
+} def
+/bdprocs {
+	{
+		dup xcheck 1 index type /arraytype eq and {
+			bind
+		} if
+		pop pop
+	} forall
+} def
+/X! {pop} def
+/X# {pop pop} def
+/Mesh 40 dict def
+Mesh begin
+/initialize {
+	Mesh bdprocs
+	Mesh begin
+		/emulate? /AI8MeshEmulation where {
+			pop AI8MeshEmulation
+		}{
+			systemdict /shfill known not
+		} ifelse def
+ end
+} def
+/bd {
+	shadingdict begin
+} def
+/paint {
+	emulate? {
+	 end
+	}{
+		/_lp /none ddef _fc /_lp /none ddef
+		
+		/AIColorSpace AIColorSpace tocolorspace store
+		/ColorSpace AIColorSpace topsspace store
+		
+		version_ge_3010.106 not systemdict /setsmoothness known and {
+			0.0001 setsmoothness
+		} if
+		
+		composite? {
+			/DataSource getdatasrc def
+			Matrix concat
+			currentdict end
+			shfill
+		}{
+			AIColorSpace makesmarks AIPlateList markingplate and not isoverprint and {
+			 end
+			}{
+				/ColorSpace /DeviceGray store
+				/Decode [0 1 0 1 0 1] store
+				/DataSource getplatesrc def
+				Matrix concat
+				currentdict end
+				shfill
+			} ifelse
+		} ifelse
+	} ifelse
+} def
+/shadingdict 12 dict def
+shadingdict begin
+	/ShadingType 6 def
+	/BitsPerCoordinate 16 def
+	/BitsPerComponent 8 def
+	/BitsPerFlag 8 def
+end
+/datafile null def
+/databuf 256 string def
+/dataptr 0 def
+/srcspace null def
+/srcchannels 0 def
+/dstchannels 0 def
+/dstplate 0 def
+/srctodstcolor null def
+/getplatesrc {
+	/srcspace AIColorSpace store
+	/srcchannels AIColorSpace getnchannels store
+	/dstchannels 1 store
+	/dstplate getplateindex store
+	/srctodstcolor srcspace makesmarks {
+		dstplate 4 eq {
+			{1 exch sub}
+		}{
+			{srcspace tocmyk 3 dstplate sub index 1 exch sub 5 1 roll 4 {pop} repeat}
+		} ifelse
+	}{
+		{srcchannels {pop} repeat 1}
+	} ifelse store
+	/datafile getdatasrc store
+	/rdpatch168 load DataLength () /SubFileDecode filter
+} def
+/getdatasrc {
+	/rdcmntline load /ASCII85Decode filter
+} def
+/rdpatch168 {
+	/dataptr 0 store
+	49 rdcount
+	4 {
+		dup {pop srcchannels getint8} if
+		dup {pop srctodstcolor dstchannels putint8 true} if
+	} repeat
+	{databuf 0 dataptr getinterval}{()} ifelse
+} def
+/rdpatch3216 {
+	/dataptr 0 store
+	97 rdcount
+	4 {
+		dup {pop srcchannels getint16} if
+		dup {pop srctodstcolor dstchannels putint16 true} if
+	} repeat
+	{databuf 0 dataptr getinterval}{()} ifelse
+} def
+/rdcount {
+	dup 0 gt {
+		datafile databuf dataptr 4 -1 roll getinterval readstring
+		exch length dataptr add /dataptr exch store
+	}{
+		true
+	} ifelse
+} def
+/getint8 {
+	mark true 3 -1 roll
+	{
+		dup {pop datafile read} if
+		dup {pop 255 div true} if
+	} repeat
+	{
+		counttomark 1 add -1 roll pop true
+	}{
+		cleartomark false
+	} ifelse
+} def
+/putint8 {
+	dup dataptr add /dataptr exch store
+	dataptr exch
+	{
+		1 sub exch
+		255 mul cvi
+		databuf 2 index
+		3 -1 roll put
+	} repeat
+	pop
+} def 
+/getint16 {
+	mark true 3 -1 roll
+	{
+		dup {pop datafile read} if
+		dup {pop 256 mul datafile read} if
+		dup {pop add 65535 div true} if
+	} repeat
+	{
+		counttomark 1 add -1 roll pop true
+	}{
+		cleartomark false
+	} ifelse
+} def
+/putint16 {
+	dup 2 mul dataptr add /dataptr exch store
+	dataptr exch
+	{
+		2 sub exch
+		65535 mul cvi dup
+		256 idiv databuf 3 index 3 -1 roll put
+		256 mod databuf 2 index 1 add 3 -1 roll put
+	} repeat
+	pop
+} def 
+/srcbuf 256 string def
+/rdcmntline {
+	currentfile srcbuf readline pop
+	(%) anchorsearch {pop} if
+} def
+/getplateindex {
+	0 [cyan? magenta? yellow? black? customColor?] {{exit} if 1 add} forall
+} def
+/aicsarray 4 array def
+/aicsaltvals 4 array def
+/aicsaltcolr aicsaltvals def
+/tocolorspace {
+	dup type /arraytype eq {
+		mark exch aload pop
+		aicsarray 0 3 -1 roll put
+		aicsarray 1 3 -1 roll put
+		dup aicsarray 2 3 -1 roll put
+		gettintxform aicsarray 3 3 -1 roll put
+		counttomark aicsaltvals 0 3 -1 roll getinterval /aicsaltcolr exch store
+		aicsaltcolr astore pop pop
+		aicsarray
+	} if
+} def
+/subtintxform {aicsaltcolr {1 index mul exch} forall pop} def
+/addtintxform {aicsaltcolr {1 sub 1 index mul 1 add exch} forall pop} def
+/gettintxform {
+	/DeviceRGB eq {/addtintxform}{/subtintxform} ifelse load
+} def
+/getnchannels {
+	dup type /arraytype eq {0 get} if
+	colorspacedict exch get begin Channels end
+} def
+/makesmarks {
+	composite? {
+		pop true
+	}{
+		dup dup type /arraytype eq {0 get} if
+		colorspacedict exch get begin MarksPlate end
+	} ifelse
+} def
+/markingplate {
+	composite? {
+		pop true
+	}{
+		dup type /arraytype eq {
+			dup length getplateindex gt {getplateindex get}{pop false} ifelse
+		} if
+	} ifelse
+} def
+/tocmyk {
+	dup dup type /arraytype eq {0 get} if
+	colorspacedict exch get begin ToCMYK end
+} def
+/topsspace {
+	dup dup type /arraytype eq {0 get} if
+	colorspacedict exch get begin ToPSSpace end
+} def
+/colorspacedict 5 dict dup begin
+	/DeviceGray 4 dict dup begin
+		/Channels 1 def
+		/MarksPlate {pop black?} def
+		/ToCMYK {pop 1 exch sub 0 0 0 4 -1 roll} def
+		/ToPSSpace {} def
+ end def
+	/DeviceRGB 4 dict dup begin
+		/Channels 3 def
+		/MarksPlate {pop isCMYKSep?} def
+		/ToCMYK {pop _rgbtocmyk} def
+		/ToPSSpace {} def
+ end def
+	/DeviceCMYK 4 dict dup begin
+		/Channels 4 def
+		/MarksPlate {pop isCMYKSep?} def
+		/ToCMYK {pop} def
+		/ToPSSpace {} def
+ end def
+	/Separation 4 dict dup begin
+		/Channels 1 def
+		/MarksPlate {
+			/findcmykcustomcolor where {
+				pop dup 1 exch ToCMYK 5 -1 roll 1 get
+				findcmykcustomcolor 1 setcustomcolor
+				systemdict /currentgray get exec
+				1 ne
+			}{
+				pop false
+			} ifelse
+		} def
+		/ToCMYK {
+			dup 2 get mark exch 4 2 roll
+			3 get exec
+			counttomark -1 roll tocmyk
+			5 -1 roll pop
+		} def
+		/ToPSSpace {} def
+ end def
+	/Process 4 dict dup begin
+		/Channels 1 def
+		/MarksPlate {
+			isCMYKSep? {
+				1 exch ToCMYK 4 array astore getplateindex get 0 ne 
+			}{
+				pop false
+			} ifelse
+		} def
+		/ToCMYK {
+			dup 2 get mark exch 4 2 roll
+			3 get exec
+			counttomark -1 roll tocmyk
+			5 -1 roll pop
+		} def
+		/ToPSSpace {
+			4 array copy dup 0 /Separation put
+		} def
+ end def
+end def
+/isoverprint {
+	/currentoverprint where {pop currentoverprint}{_of} ifelse
+} def
+/version_ge_3010.106 {
+   version {cvr} stopped {
+      pop
+      false
+   }{
+      3010.106 ge
+   } ifelse
+} def
+end
+end
+defaultpacking setpacking
+%%EndResource
+%%EndProlog%%BeginSetupuserdict /_useSmoothShade false putuserdict /_aicmykps false putuserdict /_forceToCMYK false putAdobe_level2_AI5 /initialize get exec
+Adobe_cshow /initialize get exec
+Adobe_ColorImage_AI6 /initialize get exec
+Adobe_shading_AI8 /initialize get exec
+Adobe_Illustrator_AI5 /initialize get exec
+%AI5_Begin_NonPrintingNp%AI8_PluginGroupInfo(Adobe PatternOnPath Brush Tool) (Adobe Pattern Brush Plugin) (ArtOnPathBrushTool.aip)%AI8_PluginGroupInfo(Adobe PatternOnPath Brush Tool) (Adobe Pattern Brush Plugin) (ArtOnPathBrushTool.aip)%AI8_PluginGroupInfo(Adobe ArtOnPath Brush Tool) (Adobe Art Brush Plugin) (ArtOnPathBrushTool.aip)%AI8_PluginGroupInfo(Adobe ArtOnPath Brush Tool) (Adobe Art Brush Plugin) (ArtOnPathBrushTool.aip)%AI8_PluginGroupInfo(Adobe Calligraphic Brush Tool) (Adobe Calligraphic Brush Plugin) (CalligraphicBrushTool.aip)%AI8_PluginGroupInfo(Adobe Flare Plugin) (Flare) (Flare.aip)%AI8_PluginGroupInfo(Adobe Scatter Brush Tool) (Adobe Scatter Brush Plugin) (ScatterBrushTool.aip)%AI8_PluginGroupInfo(Adobe Scatter Brush Tool) (Adobe Scatter Brush Plugin) (ScatterBrushTool.aip)%AI8_PluginGroupInfo(Adobe Vectorized Object) (Image Tracing) (Vectorize.aip)%AI8_PluginGroupInfo(Adobe Perspective Plugin Group) (Adobe Perspective Plugin Group) (Perspective.aip)%AI8_PluginGroupInfo(Adobe Pattern Editor Plugin Group) (Adobe Pattern Editor Plugin Group) (SwatchLibs.aip)%AI8_PluginGroupInfo(Adobe Line Plugin Group) (Line artwork) (IdeaFileFormat.aip)%AI8_PluginGroupInfo(Adobe Sketch Plugin Group) (Sketch artwork) (IdeaFileFormat.aip)%AI8_PluginGroupInfo(Adobe Path Blends) (Adobe Blends Plugin) (LiveBlends.aip)%AI8_PluginGroupInfo(Adobe Symbolism) (Adobe Symbolism) (ParticleSystem.aip)%AI8_PluginGroupInfo(Adobe Deform Plugin) (Adobe Envelope Plugin) (Deform.aip)%AI8_PluginGroupInfo(Adobe Planar Group) (Adobe Live Paint Plugin) (PlanetX.aip)%AI8_PluginGroupInfo(Pathfinder Suite) (Adobe Compound Shape) (PathfinderS.aip)%AI5_End_NonPrinting--%AI5_Begin_NonPrintingNp%AI8_BeginBrushPattern(Unnamed 6)0 Auu0 J 0 j 1 w 4 M []0 d0 XR-3620.5657 4089.3438 m-3519.2473 4089.3438 L-3519.2473 4081.627 L-3620.5657 4081.627 L-3620.5657 4089.3438 Lnu0 O0.743221 0.648188 0.629023 0.813504 0.113725 0.113725 0.105882 Xa-3519.3657 4083.0508 m-3519.2161 4083.0875 -3519.2698 4082.6685 -3519.2473 4082.5933 C-3519.4976 4082.6861 -3519.3594 4083.1597 -3519.3657 4083.0508 Cf-3521.835 4084.002 m-3521.7913 4083.8311 L-3522.1553 4084.2501 L-3521.835 4084.002 Lf-3524.1441 4083.9942 m-3523.9258 4084.7081 -3523.3074 4083.879 -3522.896 4084.1329 C-3522.8282 4084.2955 L-3522.6426 4083.7212 L-3523.1426 4083.8121 -3523.792 4084.1934 -3524.1441 4083.9942 Cf-3525.3753 4082.4502 m-3525.2993 4082.7281 -3525.6416 4082.6895 -3525.0882 4082.5372 C-3525.116 4082.5069 -3525.124 4082.4893 -3525.1402 4082.4668 C-3525.19 4082.4712 -3525.2586 4082.4703 -3525.3753 4082.4502 Cf-3525.1402 4082.4668 m-3524.897 4082.4468 -3525.2993 4082.2334 -3525.1402 4082.4668 C-3525.1402 4082.4668 Lf-3526.2632 4082.626 m-3525.9429 4082.378 L-3526.0098 4082.2139 -3526.2949 4082.1768 -3526.189 4082.0577 C-3526.5176 4082.1934 -3526.45 4082.3565 -3526.2632 4082.626 Cf-3526.5669 4083.147 m-3526.4009 4083.042 L-3526.43 4082.9732 -3526.4739 4082.9493 -3526.5669 4083.147 Cf-3526.0489 4082.8204 m-3526.4009 4083.042 L-3526.3545 4083.1573 -3526.3496 4083.3887 -3526.2393 4082.962 C-3526.2681 4083.1734 -3526.1985 4082.9703 -3526.0489 4082.8204 Cf-3525.8496 4082.9292 m-3525.6699 4083.0845 -3525.4378 4083.1822 -3525.7593 4083.4292 C-3525.1465 4083.3311 -3525.2368 4082.8292 -3525.8496 4082.9292 Cf-3524.262 4084.7325 m-3524.0218 4084.9415 L-3523.814 4084.7022 L-3523.9178 4084.8209 -3524.2769 4084.5088 -3524.262 4084.7325 Cf-3528.2586 4082.2564 m-3528.2786 4082.4083 -3528.1509 4082.6612 -3528.127 4082.8555 C-3527.8904 4082.6812 L-3528.012 4082.5772 -3528.2425 4082.4815 -3528.2586 4082.2564 Cf-3528.127 4082.8555 m-3528.481 4083.1163 L-3528.1648 4083.147 -3528.107 4083.023 -3528.127 4082.8555 Cf-3526.624 4083.9395 m-3526.0425 4083.3917 L-3526.7361 4083.9468 L-3526.624 4083.9395 Lf-3529.6106 4082.2374 m-3529.4099 4081.8858 L-3529.7674 4082.417 L-3529.6106 4082.2374 Lf-3530.5074 4082.2989 m-3530.3589 4082.0079 -3530.711 4081.8062 -3530.554 4081.627 C-3530.7976 4081.6792 -3531.0056 4081.9292 -3531.1929 4082.1539 C-3530.9939 4082.0284 -3530.7818 4082.0606 -3530.5074 4082.2989 Cf-3531.5074 4082.4815 m-3531.408 4082.4117 -3531.305 4082.2867 -3531.1929 4082.1539 C-3531.2986 4082.2212 -3531.4026 4082.3179 -3531.5074 4082.4815 Cf-3529.084 4083.0411 m-3529.1114 4082.9493 -3529.1641 4082.709 -3529.3626 4082.6075 C-3529.2234 4083.0347 L-3529.1809 4083.0372 -3529.1328 4083.0391 -3529.084 4083.0411 Cf-3529.2185 4083.0484 m-3529.2234 4083.0347 L-3529.3745 4083.0254 -3529.4793 4083.0157 -3529.5242 4083.0108 c-3529.4856 4083.0147 -3529.3936 4083.0254 -3529.2185 4083.0484 Cf-3529.0489 4083.043 m-3529.0618 4083.042 -3529.0713 4083.0411 -3529.084 4083.0411 C-3529.0706 4083.0831 -3529.0625 4083.0972 -3529.0489 4083.043 Cf-3527.552 4083.5528 m-3527.76 4083.7916 -3528.1936 4084.0479 -3527.774 4084.4122 C-3527.6248 4084.1197 -3527.865 4083.9122 -3527.552 4083.5528 cf-3528.876 4083.5772 m-3528.5 4083.6749 L-3528.5074 4083.5621 -3528.5752 4083.3975 -3528.4722 4083.2789 C-3528.876 4083.5772 Lf-3529.0601 4083.7129 m-3528.876 4083.5772 L-3529.0154 4083.5411 L-3529.0601 4083.7129 Lf-3530.8633 4082.8814 m-3531.0257 4083.0674 -3531.2034 4083.0831 -3531.4041 4083.1128 C-3531.189 4083.1968 -3530.9666 4083.2422 -3530.7554 4083.2413 C-3530.7256 4083.107 -3530.6328 4082.8663 -3530.8633 4082.8814 Cf-3530.064 4083.0001 m-3530.0752 4083.0098 -3530.0896 4083.0147 -3530.1001 4083.0245 C-3530.0779 4083.0606 -3530.0601 4083.0723 -3530.064 4083.0001 Cf-3533.3799 4083.1099 m-3533.3689 4083.1334 -3533.3594 4083.1626 -3533.3482 4083.1876 C-3533.3457 4083.1626 -3533.344 4083.1387 -3533.3408 4083.1138 C-3533.3799 4083.1099 Lf-3530.7193 4083.3209 m-3530.5576 4083.4034 -3530.461 4083.2989 -3530.3689 4083.167 C-3530.4898 4083.21 -3530.6179 4083.2378 -3530.7554 4083.2413 C-3530.7688 4083.3018 -3530.7713 4083.3418 -3530.7193 4083.3209 Cf-3532.0586 4082.6812 m-3531.9744 4082.7706 -3531.8789 4082.8462 -3531.7786 4082.9161 C-3531.8609 4082.7808 -3532.0288 4082.5699 -3532.0586 4082.6812 Cf-3530.1546 4082.9063 m-3530.1465 4082.8995 -3530.1392 4082.8917 -3530.1304 4082.8873 C-3530.1834 4082.7955 -3530.1768 4082.8404 -3530.1546 4082.9063 Cf-3530.1546 4082.9063 m-3530.2378 4082.9678 -3530.3032 4083.0733 -3530.3689 4083.167 C-3530.2705 4083.1334 -3530.1792 4083.0875 -3530.1001 4083.0245 C-3530.1201 4082.9942 -3530.1402 4082.9483 -3530.1546 4082.9063 Cf-3533.9785 4085.8531 m-3533.95 4085.4571 -3533.5249 4085.0909 -3533.158 4085.5157 C-3532.7969 4085.2188 -3533.033 4083.9161 -3533.3482 4083.1876 C-3533.3594 4083.3604 -3533.3594 4083.5201 -3533.731 4083.754 C-3533.6009 4083.9703 -3532.9065 4084.2598 -3533.22 4084.6182 C-3533.7122 4084.8223 -3533.6233 4084.4781 -3533.8626 4084.2686 C-3533.6592 4084.7623 -3534.4888 4084.9869 -3534.3816 4085.7125 C-3533.95 4085.4571 L-3533.9419 4085.5699 -3534.0984 4085.7501 -3533.9785 4085.8531 Cf-3532.6402 4083.2281 m-3532.4873 4083.1792 L-3532.6616 4083.1099 -3532.7864 4082.9517 -3533.0161 4082.6417 C-3533.2705 4082.835 -3533.3233 4082.982 -3533.3408 4083.1138 C-3532.5879 4083.169 L-3532.6402 4083.2281 Lf-3531.8008 4083.1773 m-3531.9202 4083.6084 -3532.2874 4083.7916 -3532.0625 4084.2579 C-3531.6138 4084.2281 -3531.7481 4083.898 -3531.48 4083.711 C-3532.2041 4083.8179 -3531.272 4083.4712 -3531.7952 4083.2266 C-3531.6529 4083.1534 -3531.5249 4083.1309 -3531.4041 4083.1128 C-3531.5345 4083.0606 -3531.6602 4082.9957 -3531.7786 4082.9161 C-3531.772 4082.9258 -3531.7674 4082.9332 -3531.762 4082.9429 C-3531.7586 4082.9415 L-3531.7586 4082.9444 -3531.7593 4082.9454 -3531.7593 4082.9483 C-3531.7281 4083.002 -3531.7178 4083.0347 -3531.753 4083.0035 C-3531.7554 4083.0088 -3531.7642 4083.0108 -3531.7681 4083.0123 C-3531.773 4083.0723 -3531.7864 4083.1246 -3531.8008 4083.1749 C-3532.0105 4083.086 -3531.8338 4083.063 -3531.7681 4083.0123 C-3531.7657 4082.9913 -3531.76 4082.9712 -3531.7593 4082.9483 C-3531.76 4082.9459 -3531.761 4082.9444 -3531.762 4082.9429 C-3532.4873 4083.1792 L-3532.3338 4083.2388 -3532.1416 4083.2266 -3531.8008 4083.1773 Cf-3528.1609 4085.3389 m-3528.1834 4085.3008 -3528.1824 4085.2701 -3528.1841 4085.2388 C-3528.231 4085.2916 -3528.2488 4085.3277 -3528.1609 4085.3389 Cf-3528.4593 4085.0787 m-3528.4065 4085.0186 -3528.3626 4084.8462 -3528.1912 4084.8907 C-3528.0425 4085.0201 -3528.1919 4085.0972 -3528.1841 4085.2388 C-3528.0808 4085.1246 -3527.8225 4084.9297 -3528.1465 4084.7203 C-3528.1978 4084.7789 L-3528.4898 4084.6309 -3528.865 4084.0933 -3528.814 4084.0342 C-3528.7288 4084.4219 -3528.6536 4084.6983 -3528.4593 4085.0787 Cf-3530.1509 4084.2378 m-3530.7549 4084.4493 L-3530.4473 4084.8223 L-3530.4629 4084.5982 L-3530.1194 4084.6861 -3530.1936 4084.4102 -3530.1509 4084.2378 Cf-3533.449 4082.8956 m-3533.3689 4082.4405 L-3533.7178 4083.0831 L-3533.449 4082.8956 Lf-3534.2339 4082.9502 m-3534.2049 4082.5542 L-3534.4121 4082.793 L-3534.2339 4082.9502 Lf-3578.5274 4087.8604 m-3578.7049 4087.9727 L-3578.6209 4087.938 -3578.5669 4087.9004 -3578.5274 4087.8604 Cf-3577.2425 4087.8873 m-3577.211 4087.6924 L-3577.2705 4087.7999 -3577.2949 4087.879 -3577.2425 4087.8873 Cf-3553.5113 4082.9947 m-3553.7698 4082.6251 -3554.0586 4082.0518 -3554.0274 4082.4971 C-3553.948 4082.9307 L-3553.7674 4082.8531 -3553.6289 4082.9014 -3553.5113 4082.9947 Cf-3566.7136 4085.585 m-3566.689 4085.627 -3566.6634 4085.6724 -3566.638 4085.7168 C-3566.5752 4085.5684 -3566.5161 4085.4307 -3566.4634 4085.3018 C-3566.5386 4085.3907 -3566.624 4085.4854 -3566.7136 4085.585 Cf-3566.896 4087.3804 m-3567.2368 4087.1006 L-3567.1602 4087.1983 -3567.0506 4087.2916 -3566.896 4087.3804 Cf-3585.5449 4088.3204 m-3585.752 4088.7623 L-3585.428 4088.7598 -3585.5706 4088.5372 -3585.5449 4088.3204 Cf-3542.273 4083.1099 m-3542.4961 4082.9405 -3542.6736 4082.8692 -3542.8296 4082.8482 C-3542.5608 4083.0972 -3542.344 4083.4712 -3542.273 4083.1099 Cf-3578.0218 4083.2564 m-3578.1304 4083.335 -3578.1768 4083.4234 -3578.1736 4083.5201 C-3578.0618 4083.4459 -3577.9986 4083.3628 -3578.0218 4083.2564 Cf-3543.4739 4082.8497 m-3543.4346 4082.8931 -3543.396 4082.9151 -3543.356 4082.9517 C-3543.1929 4082.879 -3543.0288 4082.8204 -3542.8296 4082.8482 C-3543.0281 4082.6626 -3543.2554 4082.5484 -3543.4739 4082.8497 Cf-3610.9954 4087.961 m-3611.0139 4087.9415 -3611.0362 4087.9322 -3611.053 4087.9092 C-3611.0586 4087.9678 -3611.033 4087.9712 -3610.9954 4087.961 Cf-3618.4099 4083.5831 m-3618.3369 4083.5562 -3618.2178 4083.5557 -3618.1055 4083.5499 C-3618.1602 4083.5201 -3618.252 4083.523 -3618.4099 4083.5831 cf-3537.3921 4082.7608 m-3537.2256 4082.7325 -3537.3657 4082.7129 -3537.3921 4082.7608 C-3537.3921 4082.7608 Lf-3536.5825 4084.4766 m-3536.6179 4084.5254 -3536.6448 4084.5875 -3536.649 4084.6876 C-3536.6353 4084.5831 -3536.6121 4084.5167 -3536.5825 4084.4766 cf-3545.1321 4085.5499 m-3545.137 4085.5499 -3545.1409 4085.5484 -3545.1465 4085.5484 C-3545.097 4085.6334 -3545.1055 4085.6172 -3545.1321 4085.5499 Cf-3537.1416 4082.9581 m-3537.2041 4082.9048 -3537.2761 4082.8604 -3537.3545 4082.8292 C-3537.3201 4082.8628 -3537.2554 4082.9048 -3537.1416 4082.9581 Cf-3537.1753 4082.753 m-3537.1179 4082.7725 -3537.0728 4082.7833 -3537.0298 4082.795 C-3537.0088 4082.7227 -3537.0274 4082.6773 -3537.1753 4082.753 Cf-3537.624 4082.7842 m-3537.5288 4082.7774 -3537.44 4082.7979 -3537.3545 4082.8292 C-3537.3872 4082.7999 -3537.4009 4082.7754 -3537.3921 4082.7608 C-3537.4409 4082.7676 -3537.5098 4082.7764 -3537.624 4082.7842 cf-3597.3589 4086.7999 m-3597.3699 4086.7862 -3597.3826 4086.7774 -3597.3946 4086.7588 C-3597.5625 4086.939 -3597.4888 4086.9102 -3597.3589 4086.7999 Cf-3557.844 4087.5001 m-3557.8362 4087.4957 -3557.8321 4087.4844 -3557.825 4087.4791 C-3557.8328 4087.4747 -3557.8426 4087.4688 -3557.8496 4087.4639 C-3557.844 4087.5001 Lf-3558.4419 4087.8233 m-3558.1873 4087.2833 -3558.0425 4087.3497 -3557.8496 4087.4639 C-3558.0474 4086.2129 L-3558.4419 4087.8233 Lf*u-3581.604 4087.9854 m-3581.1841 4088.3751 L-3581.6909 4089.0167 -3582.0576 4088.7955 -3581.6634 4089.3438 C-3581.604 4087.9854 -3580.0313 4089.2046 -3579.9729 4087.8477 C-3579.6961 4088.1334 L-3579.7754 4088.1202 -3579.7881 4088.2002 -3579.8665 4088.1866 C-3579.3282 4088.837 -3579.4666 4087.2046 -3578.773 4087.398 C-3578.5313 4087.502 -3578.3626 4087.6993 -3578.5274 4087.8604 C-3577.9888 4087.5245 L-3577.8321 4087.5508 -3577.8704 4087.7867 -3578.0264 4087.7608 C-3577.2049 4087.6524 L-3577.211 4087.6924 L-3577.0938 4087.4791 -3576.8282 4087.15 -3576.6985 4087.0098 C-3576.4898 4087.2046 -3576.8032 4087.1539 -3576.7498 4087.3233 C-3576.2949 4086.9942 L-3576.1096 4087.3462 -3576.4866 4087.6876 -3576.8008 4087.6373 C-3576.376 4088.9932 -3576.4234 4087.2955 -3575.5066 4088.0875 C-3575.9361 4088.2598 L-3575.6592 4089.0303 -3575.324 4088.751 -3574.8384 4089.2315 C-3574.9536 4088.9805 -3575.8106 4088.021 -3575.3169 4087.6827 C-3575.1778 4087.7852 -3574.9944 4087.834 -3574.7281 4087.5606 C-3574.7256 4088.0435 -3574.4656 4087.9249 -3574.1402 4087.8975 C-3574.1624 4088.5372 L-3573.8106 4088.3526 -3573.8384 4088.0269 -3573.6314 4087.7388 C-3573.2393 4087.8018 -3573.158 4088.2974 -3573.0657 4088.7149 C-3572.4378 4088.8165 -3573.4993 4087.9205 -3572.7561 4087.7999 C-3572.2339 4088.0445 -3571.8672 4087.7833 -3571.2425 4087.4004 C-3570.877 4087.6207 -3571.3064 4087.7916 -3571.1753 4087.9747 C-3570.8513 4087.4644 L-3570.772 4087.4766 -3570.7976 4087.6334 -3570.8106 4087.7125 C-3570.5376 4087.5147 -3570.7881 4087.0733 -3570.3589 4086.8995 C-3570.2432 4086.1949 -3569.4778 4087.9292 -3568.9466 4087.129 C-3568.8157 4087.3106 -3569.0098 4087.521 -3568.9698 4087.7686 C-3568.241 4087.2437 -3568.345 4087.3873 -3567.7466 4086.6807 C-3567.2368 4087.1006 L-3567.6114 4086.6202 -3567.1328 4086.0518 -3566.7136 4085.585 C-3566.8465 4085.3531 -3566.96 4085.15 -3567.0362 4085.0533 C-3566.3672 4084.71 L-3566.2864 4084.815 -3566.3538 4085.0347 -3566.4634 4085.3018 C-3566.4178 4085.2491 -3566.3745 4085.1968 -3566.3408 4085.1485 C-3566.1016 4085.3848 -3566.2256 4085.754 -3566.397 4086.1114 C-3566.4785 4085.9854 -3566.5594 4085.8506 -3566.638 4085.7168 C-3566.8032 4086.1055 -3566.9578 4086.5357 -3566.9234 4086.9102 C-3566.8799 4086.8365 -3566.7962 4086.773 -3566.7041 4086.7374 C-3566.7473 4086.8428 -3566.7749 4086.9371 -3566.7549 4087.001 c-3566.7322 4087.0684 -3566.6624 4086.9268 -3566.553 4086.7637 C-3566.4009 4087.4766 L-3566.364 4087.1934 L-3565.4888 4087.6397 L-3564.8626 4086.9219 -3564.3179 4085.8653 -3563.324 4085.5709 C-3563.5706 4086.0938 -3563.377 4086.4249 -3563.3904 4087.0445 C-3563.6616 4086.3887 -3564.1602 4087.3233 -3564.6753 4087.19 c-3564.4065 4087.2588 -3564.4656 4087.5542 -3564.534 4087.6573 C-3563.6153 4087.0606 L-3563.636 4087.5674 -3563.4202 4087.4405 -3563.1802 4087.65 C-3563.3616 4086.6485 -3562.4954 4086.983 -3562.1216 4086.6758 C-3562.0984 4087.0123 -3562.188 4087.3555 -3562.6441 4087.2745 C-3562.1409 4088.0284 -3561.9939 4086.0982 -3561.5 4086.7388 C-3561.6114 4086.7471 -3561.6714 4086.6954 -3561.7154 4086.8663 C-3561.4553 4086.5674 -3560.8194 4086.8042 -3560.969 4087.0972 C-3561.0801 4087.1041 L-3560.3408 4087.2227 -3558.8296 4087.1114 -3558.7193 4086.2608 C-3558.7119 4086.3707 -3558.8162 4087.2862 -3558.8609 4087.4581 C-3557.5418 4084.5962 L-3557.658 4085.3267 -3557.2119 4087.0665 -3557.825 4087.4791 C-3557.649 4087.5831 -3557.4312 4087.7046 -3557.0601 4087.4468 C-3557.1802 4087.3428 -3557.3594 4086.3907 -3557.1953 4086.3238 C-3556.7449 4087.1373 -3556.8826 4086.7588 -3556.3274 4087.4522 C-3556.5074 4087.2955 -3556.3074 4086.15 -3556.023 4086.1866 C-3556.0674 4086.358 -3555.9993 4087.3174 -3556.1033 4087.4366 C-3555.3953 4086.3121 L-3555.572 4086.5147 -3555.4265 4087.2652 -3555.2681 4087.5831 C-3555.3416 4087.3628 -3554.656 4087.6036 -3554.4673 4087.4922 C-3554.7674 4087.2315 L-3553.968 4087.4014 -3553.9778 4085.65 -3553.1848 4085.709 C-3553.2808 4085.9415 -3553.4219 4087.1387 -3553.0186 4087.2803 C-3552.8338 4086.7042 -3552.2002 4084.5098 -3551.4986 4084.0665 C-3551.364 4084.3956 L-3550.8257 4084.0206 L-3551.1609 4084.8873 -3552.1016 4086.711 -3552.6153 4087.4205 C-3552.3162 4087.6812 -3552.532 4087.8086 -3552.084 4087.7789 C-3551.9258 4088.0875 -3552.3282 4088.2471 -3552.46 4088.2652 C-3551.417 4088.4644 L-3551.4634 4087.7916 -3550.6194 4087.7901 -3550.6592 4087.23 C-3551.792 4087.9268 L-3551.8379 4087.2559 -3551.137 4086.0186 -3550.398 4086.1373 C-3550.21 4086.4048 -3550.5386 4087.334 -3550.5232 4087.5582 C-3550.4273 4087.3267 -3549.8218 4087.1163 -3549.7539 4087.2803 C-3550.0674 4087.6397 L-3549.656 4087.8926 -3549.396 4086.7486 -3548.9016 4087.3902 C-3548.731 4087.4332 -3548.3921 4088.2559 -3548.3626 4087.858 C-3548.6409 4087.0909 -3548.6953 4084.7178 -3548.5098 4084.1417 C-3548.45 4084.1934 -3547.6138 4084.8751 -3547.419 4085.254 C-3547.138 4085.8555 -3547.8408 4086.6876 -3547.6016 4087.2042 C-3547.5913 4087.0206 -3547.4361 4086.794 -3547.3714 4086.7212 C-3547.1922 4086.878 -3547.4456 4087.2901 -3547.0562 4087.2071 C-3546.9912 4086.5254 -3546.2642 4087.2647 -3546.8721 4086.6309 C-3546.4912 4086.4361 -3546.4673 4086.771 -3546.02 4086.7413 C-3546.1624 4086.3008 -3545.6184 4085.2422 -3545.2368 4085.0479 C-3545.2593 4085.2212 -3545.1736 4085.4468 -3545.1321 4085.5499 C-3544.3513 4085.6114 -3543.9322 4085.9209 -3543.2041 4085.9268 C-3543.137 4086.0918 -3542.7857 4086.2916 -3542.9353 4086.585 C-3542.8306 4086.4644 -3542.7344 4086.2334 -3542.5098 4086.2168 C-3542.0752 4086.8062 -3543.0105 4086.3086 -3542.6792 4087.0167 C-3542.6509 4086.6207 -3542.0984 4086.4703 -3541.7786 4086.2227 C-3541.877 4085.6109 -3542.5176 4086.1055 -3542.8379 4086.3526 C-3542.8394 4085.5088 -3542.2818 4084.6251 -3541.5208 4084.2349 C-3540.916 4084.0254 -3541.2586 4084.7803 -3541.1536 4084.6602 C-3540.0176 4084.8077 -3540.1858 4083.1866 -3539.2425 4083.7955 C-3538.8682 4084.3331 -3539.2256 4084.8653 -3539.1426 4085.253 C-3539.6353 4085.4566 -3539.899 4084.9117 -3540.2329 4084.9332 C-3539.8218 4085.1876 L-3539.9785 4085.3663 -3540.3074 4085.502 -3540.4866 4085.3462 C-3540.1729 4085.8292 -3538.5674 4085.439 -3537.6909 4085.8848 C-3537.5352 4085.7046 -3537.2664 4085.5181 -3537.3936 4085.3018 C-3537.6709 4085.377 L-3537.9258 4084.9434 -3537.149 4084.7774 -3537.5 4084.5752 C-3537.128 4084.2701 -3536.711 4083.7911 -3536.1873 4084.0362 C-3536.0889 4084.6495 L-3536.1001 4084.4703 -3536.4312 4084.2842 -3536.5784 4084.4712 c-3536.3601 4084.1993 -3535.7754 4085.3008 -3535.5362 4084.4981 C-3535.9033 4084.0733 L-3535.5298 4083.7652 -3535.0681 4083.1143 -3534.604 4083.3077 C-3534.8152 4082.7022 -3534.711 4083.377 -3535.0408 4082.6685 C-3534.7549 4083.5499 -3536.2281 4082.6314 -3535.7688 4083.5577 C-3536.1072 4082.7354 -3536.3545 4083.209 -3536.7969 4082.5079 C-3536.7832 4082.71 -3536.6402 4082.8946 -3537.0298 4082.795 C-3537.0474 4082.8541 -3537.0889 4082.9292 -3537.1153 4082.9732 C-3537.1272 4082.9678 -3537.1314 4082.9644 -3537.1416 4082.9581 C-3537.1338 4082.9659 -3537.128 4082.9747 -3537.1201 4082.982 C-3537.137 4083.0123 -3537.1385 4083.0186 -3537.1121 4082.9903 C-3537.0193 4083.0787 -3536.9441 4083.1851 -3536.9136 4083.2979 C-3537.107 4083.7623 -3537.7266 4083.7476 -3537.9361 4083.9878 C-3538.1673 4083.8917 -3537.8394 4083.7559 -3537.9656 4083.5401 C-3538.2786 4083.8995 L-3538.3096 4083.4502 -3538.8928 4083.1534 -3538.3482 4082.8902 C-3538.8384 4082.8702 L-3539.127 4082.6182 -3539.524 4082.5181 -3539.7688 4082.7071 C-3540 4082.6099 -3540.3528 4083.2042 -3540.1514 4082.8526 C-3540.9202 4083.1309 L-3540.9273 4083.0186 L-3541.6858 4082.962 -3542.4888 4083.7623 -3543.356 4082.9517 C-3543.6114 4083.065 -3543.8753 4083.2037 -3544.3025 4083.0762 C-3544.3858 4082.6876 L-3544.7136 4082.8233 -3545.3704 4082.2989 -3545.5113 4082.7037 C-3545.865 4081.6583 -3547.1026 4082.4756 -3547.6792 4082.2901 C-3547.701 4082.7974 L-3548.0979 4082.7686 -3548.4785 4082.9126 -3548.9712 4083.1163 C-3548.9409 4083.5645 L-3549.3657 4083.9327 -3550.033 4083.2457 -3550.7049 4083.2916 C-3550.6592 4083.1202 -3550.4888 4083.1651 -3550.3682 4083.2686 C-3551.1709 4082.2559 -3552.0618 4084.0054 -3552.7898 4083.2676 C-3552.9712 4083.4307 -3553.1026 4083.3751 -3553.2298 4083.2623 C-3553.2129 4083.2613 -3553.1978 4083.253 -3553.1848 4083.2388 C-3553.2034 4083.2334 -3553.231 4083.2325 -3553.2593 4083.2334 C-3553.3394 4083.1563 -3553.4219 4083.0665 -3553.5113 4082.9947 C-3553.4353 4083.1036 -3553.3626 4083.1934 -3553.2993 4083.2349 C-3553.4392 4083.2442 -3553.6514 4083.2999 -3553.8594 4083.4122 C-3553.948 4082.9307 L-3553.9649 4082.9371 -3553.9785 4082.9361 -3553.9961 4082.9444 C-3554.2002 4082.7667 -3554.1602 4083.1724 -3554.0513 4083.5347 C-3554.156 4083.6138 -3554.252 4083.709 -3554.3264 4083.8252 C-3554.4922 4083.0479 -3554.8721 4084.087 -3555.0984 4083.2579 C-3555.2386 4083.6622 -3556.1441 4083.5621 -3556.2549 4084.4126 C-3556.262 4084.3018 -3556.3233 4084.2491 -3556.211 4084.2422 C-3556.4429 4084.1451 -3556.6746 4084.0484 -3556.8826 4084.2881 C-3556.981 4083.6758 L-3557.4873 4084.4991 L-3557.7949 4084.126 -3557.9224 4083.9092 -3557.617 4083.438 C-3558.3545 4084.1626 -3558.2154 4083.711 -3558.8426 4084.4292 C-3558.812 4084.0333 L-3559.0362 4084.0484 -3559.3946 4084.5787 -3559.5298 4084.2515 C-3560.0313 4083.4991 -3562.0113 4084.1475 -3563.2986 4083.4483 C-3563.0489 4084.6138 -3563.897 4082.9258 -3563.948 4083.8292 C-3564.023 4083.5538 -3564.2024 4083.398 -3563.9939 4083.1583 C-3564.6509 4083.4292 -3564.981 4082.7212 -3565.4346 4083.483 C-3565.5098 4083.2061 -3565.294 4083.0787 -3565.3609 4082.9151 C-3565.4136 4082.9747 -3565.5696 4083.1548 -3565.638 4082.9903 c-3565.7049 4082.8262 -3565.5418 4082.7588 -3565.4378 4082.6387 C-3566.1089 4082.6851 -3566.1768 4083.5347 -3566.2256 4084.3321 C-3566.5657 4083.9546 -3566.7354 4084.0079 -3566.981 4084.5308 C-3567.0994 4084.2701 -3567.2969 4083.9971 -3566.8799 4083.9034 C-3567.1145 4083.8653 -3568.313 4083.521 -3568.3369 4084.1602 C-3568.4104 4083.9981 -3568.6648 4084.1128 -3568.7266 4084.1866 C-3569.253 4084.1485 -3569.2993 4084.0909 -3569.8162 4084.1514 C-3569.6729 4084.2559 L-3569.877 4085.0269 -3570.1026 4084.4278 -3570.5193 4084.5206 C-3570.5074 4084.4415 L-3571.4629 4083.8853 -3570.9199 4084.7081 -3571.8626 4084.0733 C-3571.8113 4084.5528 L-3571.8992 4085.5845 -3572.6465 4083.9444 -3573.1936 4084.3389 C-3572.9961 4084.6128 L-3573.2949 4084.9659 -3573.8313 4083.21 -3574.1314 4083.0811 C-3574.1968 4082.9913 -3574.0281 4082.9371 -3573.9368 4082.8707 C-3574.7224 4082.2623 -3574.0386 4083.4991 -3574.624 4083.6451 C-3574.732 4083.3062 -3574.4849 4082.7833 -3574.8789 4082.7203 C-3575.0752 4082.4459 -3576.0218 4083.8204 -3576.5594 4083.1705 C-3576.4409 4083.4317 -3576.3233 4083.6924 -3576.5952 4083.8887 C-3577.012 4083.982 -3577.722 4082.9014 -3578.0984 4083.7247 C-3578.1514 4083.6534 -3578.1714 4083.585 -3578.1736 4083.5201 C-3578.4922 4083.7325 -3579.209 4083.8731 -3579.4009 4084.3194 C-3579.6953 4082.6626 -3581.3816 4085.1251 -3581.3745 4083.5972 C-3582.3545 4083.6792 L-3582.3289 4083.523 L-3582.9553 4083.4219 -3583.1768 4083.7881 -3583.397 4084.1548 C-3583.5418 4084.0508 -3583.4361 4083.9083 -3583.4241 4083.8282 C-3584.3394 4083.5201 -3584.4304 4083.585 -3585.1978 4084.3462 C-3585.2776 4083.8506 L-3585.4856 4084.1387 -3586.6009 4083.0733 -3587.4986 4083.6514 C-3587.4898 4083.5953 -3587.4712 4083.4991 -3587.3999 4083.4292 C-3588.4099 4084.0108 -3589.8179 4082.0542 -3590.188 4083.8594 C-3590.8545 4084.3042 L-3589.9922 4084.4444 -3590.9829 4085.0875 -3590.6282 4085.3873 C-3590.9673 4085.4932 -3591.5049 4084.8428 -3591.0882 4084.7501 C-3591.023 4084.8404 L-3590.8699 4083.8995 -3592.0945 4084.5069 -3592.0713 4083.8663 C-3593.7681 4083.9126 -3595.4219 4083.3917 -3597.0113 4083.3516 C-3596.8282 4084.0831 L-3597.3826 4084.0411 L-3597.5281 4083.8707 -3597.5779 4083.4688 -3597.1824 4083.4991 C-3597.3904 4083.0845 -3597.8457 4083.8462 -3597.857 4084.0054 C-3598.6314 4083.709 -3597.5545 4083.1524 -3597.792 4083.1348 C-3598.1145 4083.1895 L-3598.0418 4083.275 L-3598.3032 4083.5738 -3598.3264 4083.8907 -3598.8018 4083.8545 C-3599.1026 4083.7081 -3598.9561 4083.4034 -3599.0745 4083.3751 C-3599.0738 4083.3233 -3599.1138 4083.2989 -3599.2561 4083.3541 C-3599.9546 4083.2916 L-3599.6753 4083.8692 L-3599.9849 4084.1539 -3600.3321 4083.8389 -3600.0098 4084.4932 c-3600.4829 4083.4844 -3602.6153 4084.1309 -3602.9058 4083.8179 C-3603.3394 4084.2388 -3603.7674 4084.2315 -3604.2976 4084.1807 C-3604.1658 4084.3008 -3604.0869 4084.9502 -3604.5442 4084.8707 C-3604.377 4083.5308 -3605.3816 4084.2891 -3605.7512 4083.3252 C-3605.4209 4083.9644 -3607.0513 4083.483 -3606.533 4084.3907 C-3606.9146 4084.2823 -3606.5562 4083.8892 -3606.8457 4083.5738 C-3607.7539 4084.0928 -3608.8472 4083.2364 -3609.9698 4083.4117 C-3609.9873 4083.5875 -3609.7993 4083.8565 -3610.0401 4084.1182 C-3610.6328 4083.2388 L-3610.8545 4083.3252 -3610.8369 4084.254 -3611.242 4083.6436 C-3611.1848 4083.7916 -3611.0994 4084.0147 -3611.2481 4084.0709 C-3613.4473 4083.2139 -3615.742 4084.773 -3617.9754 4083.1626 C-3617.6729 4083.5035 -3617.8745 4083.5372 -3618.1055 4083.5499 C-3617.9553 4083.6314 -3618.1089 4083.9844 -3618.0794 4084.2227 C-3619.0144 4083.5606 L-3619.1848 4084.2222 -3620.0169 4083.6055 -3620.1145 4084.2378 C-3619.8184 4084.1241 L-3620.2122 4084.8707 -3619.2674 4085.7833 -3619.325 4086.7413 C-3618.8841 4085.8926 -3618.1624 4087.9981 -3617.439 4086.7833 C-3617.2793 4086.9786 -3617.5752 4087.0918 -3617.4898 4087.314 C-3617.3064 4086.9034 -3617.085 4086.8179 -3616.6746 4087.002 C-3616.721 4087.1036 L-3615.5681 4087.0035 -3615.0738 4087.4083 -3613.7786 4087.6778 C-3613.8745 4087.2042 L-3613.5962 4087.2676 -3613.5376 4087.4161 -3613.4073 4087.5347 C-3613.0879 4086.8165 -3614.189 4087.4942 -3613.898 4086.7022 C-3613.5288 4087.6661 -3611.9353 4086.7168 -3611.6858 4087.8121 C-3611.2576 4087.8179 -3611.8113 4087.2637 -3611.3833 4087.2701 C-3611.2698 4087.5665 L-3611.1616 4087.1846 L-3610.8809 4087.2476 -3610.7393 4087.6182 -3610.7288 4087.8692 C-3610.7969 4087.8394 -3610.9224 4087.9395 -3610.9954 4087.961 C-3610.6314 4088.3101 -3609.969 4087.8418 -3609.844 4087.9556 C-3610.2554 4087.773 L-3609.0869 4087.4957 -3607.6602 4087.8848 -3606.5313 4087.2823 C-3606.617 4087.0586 L-3605.7549 4086.6451 -3605.9265 4087.3042 -3604.98 4087.1128 C-3605.0144 4087.1661 L-3604.825 4086.9434 -3604.572 4086.8311 -3604.313 4086.8565 C-3604.552 4087.1182 -3603.8633 4087.3653 -3604.1768 4087.6548 C-3603.242 4087.211 -3603.7144 4087.3062 -3603.097 4086.4756 C-3602.9546 4086.8462 L-3602.7442 4086.5108 -3602.7266 4086.334 -3602.2539 4086.2378 C-3602.6416 4086.5562 -3601.9522 4086.8028 -3602.3865 4087.2237 C-3601.3946 4088.0347 -3600.9136 4086.4048 -3600.4585 4087.5909 C-3600.003 4086.5645 -3601.3169 4087.021 -3601.0618 4086.8013 C-3601.2754 4086.4659 -3600.6858 4086.0342 -3600.3745 4086.1373 C-3600.0576 4086.1602 -3599.8357 4087.4502 -3599.0386 4087.4307 C-3599.1179 4087.4258 -3599.1233 4087.5035 -3599.2024 4087.4991 C-3598.9041 4087.7608 -3598.6179 4087.1446 -3598.252 4087.5699 C-3598.0469 4086.9493 -3597.7769 4087.6055 -3597.7178 4086.814 C-3598.449 4086.9971 L-3598.0345 4086.7901 -3597.6458 4085.8638 -3596.9629 4086.313 C-3597.0161 4086.4727 -3597.2193 4086.6827 -3597.3589 4086.7999 C-3597.1592 4087.0333 -3596.9744 4086.6451 -3596.7674 4086.8848 C-3596.8264 4087.6773 -3597.656 4087.0572 -3598.1001 4087.6612 C-3597.8858 4087.9957 -3597.26 4087.0875 -3597.4832 4087.9454 c-3597.1624 4086.8545 -3596.6978 4088.0831 -3596.158 4087.2501 C-3596.1936 4087.7247 L-3596.1082 4087.65 -3595.9312 4087.4258 -3595.774 4087.438 C-3596.0586 4088.0533 L-3595.6216 4087.5284 -3595.2161 4088.5123 -3594.7969 4088.2266 C-3595.6746 4088.2413 -3594.9939 4087.6548 -3595.365 4087.3086 C-3594.2825 4086.6734 -3594.7425 4088.5499 -3593.5305 4088.3223 C-3593.6946 4088.3892 -3594.1465 4088.0372 -3593.8899 4087.8174 C-3593.6592 4087.9151 -3593.3545 4088.0972 -3593.2129 4088.3462 C-3592.4099 4088.2476 -3593.3362 4087.858 -3592.9944 4087.5665 C-3592.721 4088.1446 -3592.6001 4087.3311 -3592.2481 4087.146 C-3592.2456 4087.6285 L-3591.3306 4087.938 -3592.003 4086.6231 -3591.1792 4086.9971 C-3591.5274 4087.6661 L-3591.0979 4087.4932 L-3591.1865 4088.042 L-3590.7193 4087.6348 -3590.5738 4087.7403 -3590.116 4087.8941 C-3590.2224 4087.5542 -3590.0562 4087.0186 -3589.6509 4087.0035 C-3589.3745 4087.2901 -3589.8057 4087.462 -3589.2312 4087.3931 C-3589.3609 4087.6949 -3589.503 4088.0738 -3589.753 4087.6294 C-3589.7786 4087.7867 -3589.8809 4087.9322 -3589.9073 4088.0875 C-3589.6096 4088.417 -3589.1592 4088.1626 -3588.9512 4088.1583 C-3589.0313 4088.1402 -3589.127 4088.1143 -3589.1761 4088.0455 C-3588.3433 4087.377 L-3588.2122 4087.5582 -3588.3162 4087.7037 -3588.4192 4087.8462 C-3588.2505 4087.794 -3588.1338 4087.5723 -3587.8858 4087.5308 C-3587.95 4087.9229 -3587.9346 4088.3277 -3588.2857 4088.5123 C-3587.4922 4088.0772 L-3587.4392 4088.2476 -3587.085 4088.5455 -3587.188 4088.69 C-3586.7481 4088.9205 -3586.1089 4087.9292 -3585.5257 4088.2334 C-3585.4954 4088.1573 -3585.4346 4088.0845 -3585.3106 4088.0284 C-3584.7625 4088.1172 -3584.2769 4088.5982 -3583.6272 4088.0606 C-3583.2586 4088.7637 L-3582.7498 4088.6041 -3583.7576 4087.878 -3582.9104 4087.6128 C-3582.3106 4087.3887 -3582.6865 4088.2125 -3582.4761 4088.4083 C-3582.1778 4088.0538 -3581.6592 4087.3326 -3581.1082 4087.9048 C-3581.2906 4088.0372 -3581.4336 4087.9332 -3581.604 4087.9854 Cf1 D-3575.3289 4087.6739 m-3575.4505 4087.775 -3575.6929 4088.0875 -3575.7818 4087.8028 C-3575.6433 4087.2501 -3575.5362 4087.5147 -3575.3289 4087.6739 Cf-3565.7898 4086.5123 m-3565.8802 4086.6719 -3566.02 4086.5928 -3566.1778 4086.4102 C-3566.0633 4086.3707 -3565.9336 4086.3887 -3565.7898 4086.5123 Cf-3539.2168 4083.1534 m-3539.222 4083.1612 -3539.2256 4083.167 -3539.2298 4083.1768 C-3539.501 4082.9888 -3539.4048 4083.063 -3539.2168 4083.1534 Cf0 D-3538.6536 4083.3628 m-3538.597 4083.2955 -3538.6009 4083.2286 -3538.6248 4083.1612 C-3538.6641 4083.2833 -3538.7906 4083.2916 -3538.9346 4083.2574 C-3538.8946 4083.3838 -3538.8218 4083.4712 -3538.6536 4083.3628 Cf1 D-3599.137 4083.5528 m-3599.0274 4083.6792 L-3599.2749 4083.8179 -3599.2056 4083.6924 -3599.137 4083.5528 Cf*U0 D-3566.8714 4087.1724 m-3566.9058 4087.0909 -3566.9153 4087.001 -3566.9234 4086.9102 C-3566.9712 4086.9913 -3566.9722 4087.085 -3566.8714 4087.1724 Cf-3585.5066 4088.2388 m-3585.513 4088.2349 -3585.5193 4088.2364 -3585.5257 4088.2334 C-3585.5362 4088.2623 -3585.5418 4088.2916 -3585.5449 4088.3204 C-3585.5066 4088.2388 Lf-3547.378 4087.4532 m-3547.4939 4087.3838 -3547.5586 4087.2955 -3547.6016 4087.2042 C-3547.6079 4087.3223 -3547.5552 4087.4219 -3547.378 4087.4532 Cf-3535.669 4082.543 m-3536.0298 4082.6685 L-3535.8553 4082.6446 -3535.793 4082.7501 -3535.7049 4082.8267 C-3535.7129 4082.7139 -3535.7818 4082.5508 -3535.669 4082.543 Cf-3532.5376 4085.5284 m-3532.4849 4085.4693 -3532.4258 4085.522 -3532.3738 4085.462 C-3532.3882 4085.2378 L-3532.6128 4085.2525 -3532.7698 4085.4332 -3532.5376 4085.5284 Cf-3535.335 4084.146 m-3535.3064 4084.5518 -3535.0801 4084.4141 -3534.8274 4084.3389 C-3534.8426 4084.3404 -3534.857 4084.3438 -3534.8721 4084.3389 C-3534.7976 4083.771 -3535.0669 4083.959 -3535.335 4084.146 Cf-3534.7688 4084.3252 m-3534.6909 4084.3062 -3534.6114 4084.2955 -3534.5352 4084.315 C-3534.5056 4084.0875 -3534.6299 4084.2676 -3534.7688 4084.3252 Cf-3537.9392 4083.0938 m-3537.8194 4083.1983 -3537.864 4082.5752 -3537.7962 4082.7403 C-3537.6624 4082.2237 -3538.5952 4083.3653 -3537.9392 4083.0938 Cf-3535.1304 4085.483 m-3535.221 4084.982 L-3535.3626 4085.3858 L-3535.1304 4085.483 Lf-3537.1258 4085.1153 m-3536.722 4085.254 L-3536.7281 4085.17 -3536.6768 4085.1207 -3536.6138 4085.0831 C-3536.8626 4085.0665 -3537.1353 4084.9668 -3537.1258 4085.1153 Cf-3536.6138 4085.0831 m-3536.4842 4085.0928 -3536.3609 4085.0821 -3536.2888 4085.0001 C-3536.3589 4085.0054 -3536.5098 4085.022 -3536.6138 4085.0831 Cf-3535.6824 4085.6334 m-3535.8018 4085.5289 L-3536.0869 4085.4922 L-3535.6824 4085.6334 Lf-3541.4666 4085.0186 m-3541.9073 4085.1622 L-3541.9522 4085.334 -3541.8321 4085.439 -3541.668 4085.3707 C-3541.5625 4085.251 -3541.399 4085.1846 -3541.4666 4085.0186 Cf-3540.1338 4086.3907 m-3540.253 4086.2867 -3540.261 4086.1749 -3540.3282 4086.0098 C-3540.3416 4086.6309 L-3540.1338 4086.3907 Lf-3541.419 4086.5357 m-3541.4629 4086.7081 -3542.0586 4087.0303 -3541.5 4086.9913 C-3541.4553 4086.8204 -3541.0139 4086.6773 -3541.419 4086.5357 Cf-3548.0594 4085.7501 m-3547.9473 4085.7422 L-3547.9634 4084.7237 L-3548.0594 4085.7501 Lf-3553.9121 4088.1866 m-3553.3899 4088.4307 -3553.7881 4087.5582 -3553.3162 4087.8628 C-3553.1936 4087.6221 -3553.7019 4087.6143 -3553.5762 4087.4063 C-3553.8914 4087.6602 -3554.0569 4087.5167 -3553.9121 4088.1866 Cf-3553.5762 4087.4063 m-3553.5257 4087.3663 -3553.4722 4087.3174 -3553.4153 4087.2515 C-3553.5066 4087.315 -3553.5496 4087.3638 -3553.5762 4087.4063 Cf-3619.6402 4083.0362 m-3619.9761 4082.8238 L-3619.7593 4083.1661 L-3619.6402 4083.0362 Lf-3620.2849 4083.7916 m-3620.364 4083.1426 L-3620.5657 4083.73 L-3620.4898 4083.7012 -3620.3426 4083.6451 -3620.2849 4083.7916 Cf-3574.396 4088.9815 m-3574.3704 4088.8252 L-3574.4224 4088.6563 -3574.501 4088.6436 -3574.6585 4088.6172 C-3574.396 4088.9815 Lf-3578.9505 4088.4957 m-3578.8721 4088.5088 L-3579.0186 4087.9219 L-3578.9505 4088.4957 Lf-3582.773 4089.2442 m-3582.617 4089.2686 -3582.4336 4089.1377 -3582.2769 4089.1626 C-3582.617 4089.2686 -3582.8152 4088.5123 -3582.773 4089.2442 CfUUU%AI8_EndBrushPattern%AI8_BeginBrushPattern(Unnamed Brush Pat 1)0 Au0 J 0 j 1 w 10 M []0 d0 XR-7492.8157 7956.6651 m-7413.2342 7956.6651 L-7413.2342 7939.086 L-7492.8157 7939.086 L-7492.8157 7956.6651 Ln0 R0.118257 0.73254 0.96936 0.021149 0.835294 0.360784 0.105882 XA1 J 1 j 0.25 w 4 M-7428.8982 7942.0274 m-7477.1502 7942.0274 LSuu0.302831 0.557732 0.971374 0.29099 0.580392 0.384314 0.101961 XA0.5 w-7413.948 7944.4727 m-7492.1013 7944.4727 lSu0 O0.302831 0.557732 0.971374 0.29099 0.580392 0.384314 0.101961 Xa0 J 0 j 1 w 10 M-7413.9856 7943.7208 m-7413.5706 7943.7208 -7413.2342 7944.0577 -7413.2342 7944.4727 c-7413.2342 7944.8877 -7413.5706 7945.2247 -7413.9856 7945.2247 c-7414.4011 7945.2247 -7414.7376 7944.8877 -7414.7376 7944.4727 c-7414.7376 7944.0577 -7414.4011 7943.7208 -7413.9856 7943.7208 cfUu-7492.0642 7943.7208 m-7492.4788 7943.7208 -7492.8157 7944.0577 -7492.8157 7944.4727 c-7492.8157 7944.8877 -7492.4788 7945.2247 -7492.0642 7945.2247 c-7491.6492 7945.2247 -7491.3118 7944.8877 -7491.3118 7944.4727 c-7491.3118 7944.0577 -7491.6492 7943.7208 -7492.0642 7943.7208 cfUUUuu0 R0.118257 0.73254 0.96936 0.021149 0.835294 0.360784 0.105882 XA0.5 w 4 M-7421.3899 7940.8516 m-7421.802 7941.293 l-7428.6536 7948.6329 -7413.9724 7961.8438 -7417.1536 7954.0157 c-7420.0091 7946.9883 -7428.8982 7946.92 Y-7477.1502 7946.92 L-7486.0403 7946.9883 -7488.8953 7954.0157 v-7492.076 7961.8438 -7477.3938 7948.6329 -7484.2464 7941.293 C-7484.6585 7940.8516 lSu0 O0.118257 0.73254 0.96936 0.021149 0.835294 0.360784 0.105882 Xa1 w 10 M-7419.7434 7939.086 m-7420.8264 7939.629 -7422.3142 7940.168 -7423.4666 7940.2872 c-7421.6062 7941.0831 l-7420.6848 7942.8838 l-7420.6458 7941.7247 -7420.2102 7940.2032 -7419.7434 7939.086 cfUu-7486.3054 7939.086 m-7485.2224 7939.629 -7483.7351 7940.168 -7482.5823 7940.2872 c-7484.4431 7941.0831 l-7485.364 7942.8829 l-7485.4026 7941.7247 -7485.8386 7940.2032 -7486.3054 7939.086 cfUUUU%AI8_EndBrushPattern%AI5_End_NonPrinting--%AI5_Begin_NonPrintingNp%AI8_BeginPluginObject(Adobe Brush Manager Order)(Adobe Brush Manager Order)( Adobe Calligraphic Brush Tool/ 5 pt. Round/ Adobe Calligraphi) -(c Brush Tool/ 15 pt. Round/ Adobe Calligraphic Brush Tool/ 3 p) -(t. Oval/ Adobe Calligraphic Brush Tool/ 5 pt. Oval/ Adobe Call) -(igraphic Brush Tool/ 5 pt. Flat/ Adobe Calligraphic Brush Tool) -(/ Touch Calligraphic Brush/ Adobe ArtOnPath Brush Tool/ Charco) -(al - Feather/ Adobe ArtOnPath Brush Tool/ Divider/) .%AI8_EndPluginObject%AI5_End_NonPrinting--%AI5_Begin_NonPrintingNp%AI8_BeginPluginObject(Adobe Calligraphic Brush Tool)(15 pt. Round)(1 15 15 100 100 0 0 1 0 1 0) .%AI8_EndPluginObject%AI8_BeginPluginObject(Adobe Calligraphic Brush Tool)(3 pt. Oval)(1 3 3 26 74 15 15 0 1 0 0) .%AI8_EndPluginObject%AI8_BeginPluginObject(Adobe Calligraphic Brush Tool)(5 pt. Flat)(1 5 5 0 0 90 90 0 0 0 0) .%AI8_EndPluginObject%AI8_BeginPluginObject(Adobe Calligraphic Brush Tool)(5 pt. Oval)(1 5 5 10 90 -65 35 0 1 1 0) .%AI8_EndPluginObject%AI8_BeginPluginObject(Adobe Calligraphic Brush Tool)(5 pt. Round)(1 5 5 100 100 0 0 0 0 0 0) .%AI8_EndPluginObject%AI8_BeginPluginObject(Adobe Calligraphic Brush Tool)(Touch Calligraphic Brush)(1 0 24 100 100 0 0 2 0 0 0) .%AI8_EndPluginObject%AI5_End_NonPrinting--%AI5_Begin_NonPrintingNp%AI8_BeginPluginObject(Adobe ArtOnPath Brush Tool)(Charcoal - Feather)(1 / Unnamed 6/ / / / / 0 1 /  1 1 1 0 1 0 0 0) .%AI8_EndPluginObject%AI8_BeginPluginObject(Adobe ArtOnPath Brush Tool)(Divider)(1 / Unnamed Brush Pat 1/ / / / / 5 0.85098 0.396078 0.168627 /) -(  1 0 1 0 1 0 0 0) .%AI8_EndPluginObject%AI5_End_NonPrinting--%AI5_BeginPalette0 0 Pb1 1 1 1 ([Registration]) 0 Xs([Registration])Pc0 0 0 0 1 1 1 Xa(White)Pc0.845945 1 0.371466 0.527611 0.215686 0 0.235294 (R=55 G=0 B=60) 0 1 Xk(R=55 G=0 B=60)PcPB%AI5_EndPalette%%EndSetup%AI5_BeginLayer1 1 0 1 0 0 1 2 79 255 79 0 50 Lb(Exclusion Area) Ln1 A0 A*u0 J 0 j 1 w 10 M []0 d0 XR570.3889 -266.2321 m570.3889 -195.8832 L587.1886 -195.8832 L589.2886 -206.1205 l592.4409 -199.5581 598.7385 -195.098 607.1383 -195.098 c608.9758 -195.098 610.8133 -195.3583 612.6508 -195.8832 C612.6508 -214.5205 l610.2883 -213.9954 608.1906 -213.733 605.8259 -213.733 c596.376 -213.733 589.8136 -219.508 589.8136 -230.7952 C589.8136 -266.2321 l570.3889 -266.2321 Ln1 D813.478 -266.2321 m813.478 -230.7952 L813.478 -219.508 820.0404 -213.733 829.4903 -213.733 c831.855 -213.733 833.9527 -213.9954 836.3152 -214.5205 c836.3152 -195.8832 L834.4777 -195.3583 832.6402 -195.098 830.8027 -195.098 c822.4029 -195.098 816.1053 -199.5581 812.953 -206.1205 c810.853 -195.8832 L794.0533 -195.8832 L794.0533 -266.2321 L813.478 -266.2321 ln1300.1522 -245.8235 m1319.8394 -245.8235 L1319.8394 -200.6742 L1406.9721 -200.6742 L1406.9721 -179.9371 L1300.1522 -179.9371 L1300.1522 -245.8235 ln106.8199 -179.9371 m87.1327 -179.9371 L87.1327 -225.0864 L0 -225.0864 L0 -245.8235 L106.8199 -245.8235 L106.8199 -179.9371 ln670.4068 -332.3705 m670.4068 -352.0577 L715.5561 -352.0577 L715.5561 -439.1904 L736.2933 -439.1904 L736.2933 -332.3705 L670.4068 -332.3705 ln748.3545 -106.8199 m748.3545 -87.1327 L703.2052 -87.1327 L703.2052 0 L682.4681 0 L682.4681 -106.8199 L748.3545 -106.8199 ln*ULB%AI5_EndLayer--%AI5_BeginLayer1 1 0 1 0 0 1 0 79 128 255 0 50 Lb(Logo) Ln1 A0 A*uuu0 D0 O0 0 0 0 1 1 1 Xa0 J 0 j 1 w 10 M []0 d0 XR106.8223 -266.3043 m106.8223 -159.4707 L140.6843 -159.4707 l162.7362 -159.4707 179.2735 -172.5933 179.2735 -195.1702 c179.2735 -218.0051 162.9964 -231.3924 140.6843 -231.3924 C127.5618 -231.3924 L127.5618 -266.3043 l106.8223 -266.3043 Lf1 D127.5618 -211.4427 m139.6343 -211.4427 l150.1364 -211.4427 157.7488 -205.6678 157.7488 -195.1702 c157.7488 -184.6681 150.1364 -179.1557 139.6343 -179.1557 C127.5618 -179.1557 l127.5618 -211.4427 Lf0 D421.5549 -195.9554 m440.9795 -195.9554 L440.9795 -266.3043 L421.5549 -266.3043 l421.5549 -195.9554 Lf431.5297 -186.5055 m424.7048 -186.5055 419.4549 -181.2556 419.4549 -174.6932 c419.4549 -167.8684 424.7048 -162.6185 431.5297 -162.6185 c438.3546 -162.6185 443.6045 -167.8684 443.6045 -174.6932 c443.6045 -181.2556 438.3546 -186.5055 431.5297 -186.5055 CF392.4178 -224.83 m392.4178 -217.2176 388.2202 -212.4926 381.6578 -212.4926 c374.0431 -212.4926 370.108 -217.2176 370.108 -225.0925 C370.108 -266.3043 L350.6833 -266.3043 L350.6833 -224.83 l350.6833 -217.2176 346.481 -212.4926 339.9186 -212.4926 c332.3085 -212.4926 328.3711 -217.2176 328.3711 -225.0925 C328.3711 -266.3043 L308.9464 -266.3043 L308.9464 -195.9554 L326.0063 -195.9554 L328.1086 -205.1451 l332.3085 -194.118 345.431 -194.118 v353.5684 -194.118 360.3956 -197.5304 365.1182 -204.6177 C365.6455 -205.4053 L366.1682 -204.6177 l372.9954 -194.9055 381.3953 -194.118 386.6429 -194.118 c401.6052 -194.118 411.8448 -205.4053 411.8448 -221.4176 C411.8448 -266.3043 L392.4178 -266.3043 l392.4178 -224.83 Lf528.1281 -266.3043 m528.1281 -195.9554 L544.9279 -195.9554 L547.0279 -206.1927 l550.1801 -199.6303 556.4777 -195.1702 564.8776 -195.1702 c566.7151 -195.1702 568.5525 -195.4305 570.39 -195.9554 C570.39 -214.5927 l568.0275 -214.0676 565.9298 -213.8051 563.5651 -213.8051 c554.1153 -213.8051 547.5529 -219.5801 547.5529 -230.8673 C547.5529 -266.3043 l528.1281 -266.3043 Lf185.8359 -266.3043 m185.8359 -195.9554 L202.6356 -195.9554 L204.7333 -206.1927 l207.8832 -199.6303 214.1831 -195.1702 222.5853 -195.1702 c224.4205 -195.1702 226.2579 -195.4305 228.0954 -195.9554 C228.0954 -214.5927 l225.7352 -214.0676 223.6353 -213.8051 221.2705 -213.8051 c211.8229 -213.8051 205.2606 -219.5801 205.2606 -230.8673 C205.2606 -266.3043 l185.8359 -266.3043 Lf486.3913 -268.1418 m464.6042 -268.1418 448.5919 -253.1795 448.5919 -231.3924 c448.5919 -211.7052 463.0315 -194.118 485.8663 -194.118 c502.9286 -194.118 520.5158 -206.9803 520.5158 -230.8673 c520.5158 -232.7049 520.5158 -235.0673 519.9908 -237.6923 C468.5416 -237.6923 l470.3814 -245.5671 477.4665 -250.8171 486.1311 -250.8171 c494.0037 -250.8171 500.0411 -247.9296 505.0285 -242.6797 C516.8408 -254.7545 l509.2284 -263.4168 498.2037 -268.1418 486.3913 -268.1418 CF1 D485.3413 -211.1801 m477.204 -211.1801 470.3814 -215.9051 468.8041 -223.5197 C501.3536 -223.5197 l499.7786 -216.1677 493.2162 -211.1801 485.3413 -211.1801 CF0 D267.2073 -268.1418 m245.4201 -268.1418 229.4079 -253.1795 229.4079 -231.3924 c229.4079 -211.7052 243.8452 -194.118 266.6823 -194.118 c283.7445 -194.118 301.3317 -206.9803 301.3317 -230.8673 c301.3317 -232.7049 301.3317 -235.0673 300.809 -237.6923 C249.3576 -237.6923 l251.195 -245.5671 258.2847 -250.8171 266.9448 -250.8171 c274.8219 -250.8171 280.8593 -247.9296 285.8445 -242.6797 C297.6568 -254.7545 l290.0467 -263.4168 279.0219 -268.1418 267.2073 -268.1418 CF1 D266.1573 -211.1801 m258.0222 -211.1801 251.195 -215.9051 249.6201 -223.5197 C282.1718 -223.5197 l280.5946 -216.1677 274.0322 -211.1801 266.1573 -211.1801 CFUU0 D1187.0082 -268.1277 m1171.521 -268.1277 1152.6213 -259.7278 1152.6213 -233.4783 C1152.6213 -195.9413 L1172.046 -195.9413 L1172.046 -232.1658 l1172.046 -244.2405 1177.5584 -249.4905 1187.0082 -249.4905 c1195.6706 -249.4905 1201.9705 -243.4531 1201.9705 -232.1658 C1201.9705 -195.9413 L1221.3952 -195.9413 L1221.3952 -233.4783 l1221.3952 -259.7278 1202.233 -268.1277 1187.0082 -268.1277 CF1 D1019.7984 -268.1277 m1029.5107 -268.1277 1037.3856 -263.6652 1041.5855 -257.3653 c1043.6855 -266.2902 L1060.7477 -266.2902 L1060.7477 -195.9413 L1043.6855 -195.9413 L1041.5855 -205.1288 L1037.3856 -198.5664 1030.2982 -194.8913 1019.7984 -194.8913 c1001.1612 -194.8913 984.8864 -211.4285 984.8864 -231.1157 c984.8864 -251.0655 1001.1612 -268.1277 1019.7984 -268.1277 cF0 D1023.7336 -212.4786 m1033.9732 -212.4786 1041.848 -220.3535 1041.848 -231.1157 c1041.848 -241.3532 1033.9732 -249.4905 1023.7336 -249.4905 c1013.236 -249.4905 1005.3611 -241.3532 1005.3611 -231.1157 c1005.3611 -220.3535 1013.236 -212.4786 1023.7336 -212.4786 cF1 D902.2002 -266.2902 m902.2002 -246.6031 L857.0509 -246.6031 L857.0509 -159.4703 L836.3138 -159.4703 L836.3138 -266.2902 L902.2002 -266.2902 lf944.1996 -268.1277 m956.0119 -268.1277 967.0367 -263.4028 974.6491 -254.7404 c962.8368 -242.6657 L957.8494 -247.9156 951.812 -250.8029 943.9348 -250.8029 c935.2748 -250.8029 928.1873 -245.553 926.3499 -237.6781 c977.799 -237.6781 L978.324 -235.0532 978.324 -232.6907 978.324 -230.8532 c978.324 -206.9662 960.7369 -194.1039 943.6746 -194.1039 c920.8375 -194.1039 906.4002 -211.6911 906.4002 -231.3783 c906.4002 -253.1655 922.4124 -268.1277 944.1996 -268.1277 cF0 D943.1519 -211.1661 m951.0245 -211.1661 957.5869 -216.1535 959.1619 -223.5034 c926.6124 -223.5034 L928.1873 -215.891 935.0122 -211.1661 943.1519 -211.1661 cF1 D1266.0195 -268.1277 m1277.8318 -268.1277 1288.8567 -263.4028 1296.4667 -254.7404 c1284.6567 -242.6657 L1279.6693 -247.9156 1273.6319 -250.8029 1265.757 -250.8029 c1257.0947 -250.8029 1250.0072 -245.553 1248.1675 -237.6781 c1299.619 -237.6781 L1300.1439 -235.0532 1300.1439 -232.6907 1300.1439 -230.8532 c1300.1439 -206.9662 1282.5544 -194.1039 1265.4945 -194.1039 c1242.6551 -194.1039 1228.2178 -211.6911 1228.2178 -231.3783 c1228.2178 -253.1655 1244.23 -268.1277 1266.0195 -268.1277 cF0 D1264.9673 -211.1661 m1272.8444 -211.1661 1279.4068 -216.1535 1280.9818 -223.5034 c1248.4323 -223.5034 L1250.0072 -215.891 1256.8321 -211.1661 1264.9673 -211.1661 cF1106.6845 -212.4786 m1116.9219 -212.4786 1125.0592 -220.3535 1125.0592 -231.1157 c1125.0592 -241.3532 1116.9219 -249.4905 1106.6845 -249.4905 c1096.4472 -249.4905 1088.3098 -241.3532 1088.3098 -231.1157 c1088.3098 -220.3535 1096.4472 -212.4786 1106.6845 -212.4786 cF1 D1124.0093 -204.8661 m1119.8093 -198.8288 1112.4594 -194.8913 1104.3221 -194.8913 c1084.3723 -194.8913 1068.0976 -210.6411 1068.0976 -231.1157 c1068.0976 -251.8529 1083.8474 -268.1277 1103.7971 -268.1277 c1111.4094 -268.1277 1118.2343 -265.7653 1124.0093 -259.7278 c1124.0093 -264.7153 L1124.0093 -275.215 1117.7093 -282.3025 1103.272 -282.3025 c1094.0847 -282.3025 1086.9973 -277.8401 1081.7474 -272.8526 c1070.9874 -287.8149 L1079.3849 -295.9523 1089.8848 -300.9397 1104.5846 -300.9397 c1115.3469 -300.9397 1124.2717 -297.2648 1130.8341 -292.2774 c1139.4965 -285.4525 1143.1714 -276.2651 1143.1714 -263.1403 c1143.1714 -195.9413 L1126.1069 -195.9413 L1124.0093 -204.8661 lF0 D650.9603 -125.3232 m660.7588 -129.8093 667.0482 -135.485 668.1934 -136.3424 C667.6696 -133.8073 665.7433 -121.6281 664.6308 -114.0553 C670.3415 -118.024 683.5978 -127.2206 687.9536 -130.2114 C689.7288 -124.735 695.8866 -106.8472 Y707.0034 -124.8593 708.9047 -127.788 V711.2288 -125.3564 724.5265 -110.5674 727.9627 -106.8212 C728.5449 -115.3313 729.3319 -127.5105 729.5177 -129.3376 C730.2006 -128.4306 735.2876 -121.2963 743.8221 -114.716 C740.1209 -121.9987 738.3614 -132.0568 737.5692 -140.1386 C729.1765 -137.7918 720.3294 -136.5331 711.1877 -136.5331 c693.6533 -136.5331 677.1998 -141.1537 662.971 -149.2375 C660.3831 -141.4437 656.3358 -131.7356 650.9603 -125.3232 Cf1 D753.1322 -226.6873 m753.1164 -214.1609 L747.524 -212.3589 741.5397 -207.7227 V729.5366 -209.5387 714.9943 -221.6176 Y719.9136 -230.9384 725.2783 -240.9893 V734.7313 -242.2908 748.6425 -230.3791 753.1322 -226.6873 Cf765.208 -249.4159 m764.2455 -244.2343 760.1381 -239.3893 V750.7762 -239.6214 L738.1412 -250.4796 730.4358 -250.7296 V734.6819 -258.6316 736.8153 -262.7534 V741.0648 -261.8332 748.5215 -258.4777 751.5269 -254.9886 C753.5121 -261.3951 753.1322 -268.9525 V757.3502 -266.4906 763.1736 -259.873 765.208 -249.4159 Cf769.055 -208.2267 m764.3325 -212.2035 760.3245 -214.4095 Y760.3652 -226.9951 L763.7515 -230.7611 767.0895 -233.8885 769.5832 -239.5757 C774.3137 -231.0655 773.4176 -218.5248 769.055 -208.2267 Cf770.0889 -197.011 m770.8259 -191.2938 L771.0738 -188.1416 770.266 -182.922 765.8548 -177.499 C760.3812 -171.3637 746.6273 -161.4763 740.0673 -159.106 C739.5253 -165.4346 737.2704 -168.4818 V724.2012 -159.0438 717.7768 -156.6798 Y703.4197 -158.7269 694.1944 -164.2672 689.1836 -168.617 C693.5496 -172.3358 L684.8974 -174.9996 679.2802 -182.4378 Y679.3363 -182.5656 687.0069 -183.6612 Y686.2227 -192.6701 697.5033 -198.3182 v707.155 -203.1508 721.0528 -197.1556 734.1323 -202.4025 C725.5268 -192.4745 719.5974 -188.0343 Y716.173 -187.3227 713.7666 -187.3391 v710.7636 -187.3593 706.2934 -187.9556 701.3717 -186.0406 c699.0296 -185.1292 696.2955 -183.5073 694.1482 -182.162 C700.1834 -175.962 709.0012 -174.5903 V716.955 -176.8273 723.2582 -181.4938 V727.4492 -177.4141 731.8222 -177.539 Y727.4943 -181.5916 728.8015 -186.4862 V735.1062 -192.1023 741.9315 -200.1382 Y748.8879 -196.3212 764.0114 -197.197 767.1184 -200.8011 C763.1829 -195.7057 757.5075 -191.4388 753.1164 -187.7934 C752.5826 -185.8829 747.7921 -179.2063 746.9854 -178.5968 C751.5422 -180.0053 755.602 -183.6508 V756.7778 -181.988 758.9575 -180.2894 761.9402 -179.5437 C765.0056 -182.1121 765.5442 -186.0535 765.4613 -186.7163 C764.0751 -188.3565 762.7272 -189.0362 Y770.0889 -197.011 L770.826 -191.2938 LF777.429 -201.6788 m788.6555 -222.4332 791.3896 -247.2887 783.5912 -272.0607 C783.1203 -271.5355 777.1805 -264.8947 774.7228 -262.1748 C773.1622 -286.3947 766.037 -305.2021 745.2282 -321.0926 C743.2527 -313.4872 742.0912 -308.726 V707.7922 -333.8687 678.2965 -322.3698 670.0136 -318.2352 C676.4328 -288.7974 671.4617 -271.8957 667.1664 -259.0062 C658.0398 -274.0084 648.682 -285.6565 639.3539 -293.5258 C632.9774 -278.6241 632.48 -250.9341 637.6442 -234.5736 C635.9316 -235.0318 625.8519 -238.2164 620.2642 -239.9146 C622.5134 -224.8979 632.4386 -204.7858 642.9162 -194.7683 C641.0904 -194.4445 635.7112 -193.6836 631.4599 -192.9746 C634.0786 -187.6472 641.6758 -177.7476 653.333 -168.4518 C652.9969 -174.9969 655.4199 -182.8086 662.8227 -186.5569 C658.1279 -178.331 657.5644 -168.1693 662.4551 -162.8975 c667.368 -157.6017 675.6078 -159.4177 680.8688 -163.5396 C679.894 -160.6798 677.7756 -157.37 674.6531 -155.1865 C689.1758 -148.4294 706.7925 -144.512 726.7765 -147.5931 C729.8535 -150.2834 733.1458 -154.0612 734.9676 -156.4004 C735.0511 -154.7205 734.8061 -151.498 734.2794 -149.052 C742.4503 -150.9885 750.9796 -154.1084 759.8231 -158.6788 C744.0813 -142.9784 712.1833 -138.2558 685.5672 -145.8782 c679.3296 -147.6646 673.4051 -150.0312 667.8331 -152.8145 C661.9624 -152.8851 658.1841 -156.475 656.0183 -159.6563 C638.9845 -170.9594 626.4933 -185.8255 620.4774 -198.2831 C621.8138 -198.5742 625.8519 -199.069 629.5768 -199.7171 C621.9711 -210.5812 612.0156 -231.1326 612.6712 -249.5849 C614.4038 -249.0642 623.6977 -246.2116 628.2627 -244.7347 C625.8223 -261.0136 626.5354 -288.3624 637.0975 -304.0005 C650.3967 -294.5763 658.1058 -284.6836 664.5138 -275.7502 C666.1634 -283.7904 667.7749 -298.0768 662.1011 -321.7591 C666.701 -325.3084 700.0441 -342.8188 737.7551 -319.9391 C740.9067 -332.3717 L744.9836 -329.7236 L767.937 -314.8107 776.7472 -294.6739 779.8191 -278.2775 C780.8755 -279.4509 785.0514 -284.0127 786.5457 -285.5376 C792.301 -269.8243 803.8173 -232.044 777.429 -201.6788 Cf*ULB%AI5_EndLayer--%%PageTrailergsave annotatepage grestore showpage%%TrailerAdobe_Illustrator_AI5 /terminate get exec
+Adobe_shading_AI8 /terminate get exec
+Adobe_ColorImage_AI6 /terminate get exec
+Adobe_cshow /terminate get exec
+Adobe_level2_AI5 /terminate get exec
+%%EOF

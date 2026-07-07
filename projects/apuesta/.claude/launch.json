@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "/Users/mzzo/git/apuesta/apps/api/venv/bin/uvicorn",
+      "runtimeArgs": ["app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--app-dir", "/Users/mzzo/git/apuesta/apps/api"],
+      "port": 8000
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "/Users/mzzo/.nvm/versions/node/v24.14.0/bin/npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "/Users/mzzo/git/apuesta/apps/web"],
+      "port": 3000,
+      "autoPort": true
+    }
+  ]
+}

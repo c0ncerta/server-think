@@ -1,0 +1,104 @@
+{
+  "name": "YouTube Shorts Global Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f3b7d6d5-c65e-4f50-b5cd-820d4838a201",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nconst data = item.json || {};\nconst workflow = data.workflow || {};\nconst execution = data.execution || {};\nreturn [{ json: {\n  workflow_name: workflow.name || data.workflowName || 'unknown-workflow',\n  workflow_id: workflow.id || data.workflowId || '',\n  execution_id: execution.id || data.executionId || '',\n  error_message: data.error?.message || data.message || 'Unknown workflow error',\n  node_name: data.lastNodeExecuted || data.node?.name || 'unknown-node',\n  timestamp: new Date().toISOString(),\n  discord_bot_token: $env.DISCORD_BOT_TOKEN || '',\n  discord_channel_id: $env.DISCORD_CHANNEL_ID || ''\n} }];"
+      },
+      "id": "0ff9f3c2-cd5a-4ef9-84cb-8a8191444202",
+      "name": "Format Error Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://discord.com/api/v10/channels/' + $json.discord_channel_id + '/messages' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bot ' + $json.discord_bot_token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ embeds: [{ title: '🔥 Error Crítico en n8n', color: 15548997, fields: [ { name: 'Workflow', value: $json.workflow_name || 'unknown', inline: true }, { name: 'Nodo', value: $json.node_name || 'unknown', inline: true }, { name: 'Execution ID', value: $json.execution_id || 'n/a', inline: false }, { name: 'Error', value: ($json.error_message || 'unknown').substring(0, 500), inline: false } ], timestamp: $json.timestamp || new Date().toISOString(), footer: { text: 'MoneyPrinter · Error Handler' } }] }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "0b8d33ba-0b9f-4929-9fb4-9f61c3b4d203",
+      "name": "Discord Error Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        700,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Format Error Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Error Context": {
+      "main": [
+        [
+          {
+            "node": "Discord Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all"
+  },
+  "versionId": "v3-error-discord-2026",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "ytGlobalErrorHandlerV3",
+  "tags": []
+}

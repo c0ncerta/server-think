@@ -1,0 +1,24 @@
+ M web/.env.example
+ M web/app/(auth)/login/login-form.tsx
+ M web/app/admin/pkgs/pkg-manager-table.tsx
+ M web/app/admin/sources/find/finder.tsx
+ M web/app/admin/users/page.tsx
+ M web/app/api/admin/pkgs/route.ts
+ M web/app/api/pkg/[id]/route.ts
+ M web/app/layout.tsx
+ M web/app/upload/upload-wizard.tsx
+ M web/db/schema/users.ts
+ M web/lib/auth.ts
+ M web/lib/email.ts
+ M web/lib/ip.ts
+ M web/middleware.ts
+?? web/app/admin/users/users-manager.tsx
+?? web/app/api/admin/banned-ips/
+?? web/app/api/admin/users/
+?? web/app/api/auth/device-check/
+?? web/app/api/auth/verify-device/
+?? web/app/banned/
+?? web/app/verify-device/
+?? web/components/ui/auth-gate-modal.tsx
+?? web/db/migrations/add_sanctions_and_devices.sql
+?? web/lib/owner.ts

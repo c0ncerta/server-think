@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+apps/api/venv/
+.codex-api-venv/
+.codex-api-py312/
+
+# Node
+node_modules/
+.next/
+*.tsbuildinfo
+
+# Env
+.env
+
+# Local
+.DS_Store
+backups/
+*.sql.gz
+*.sql.gz.enc
+*.log

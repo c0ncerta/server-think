@@ -1,0 +1,138 @@
+{
+  "localDate": "2026-04-21",
+  "fetchedAt": "2026-04-21T17:26:01.740Z",
+  "matches": [
+    {
+      "id": "14083258",
+      "homeTeam": "Athletic Club",
+      "homeTeamId": 2825,
+      "awayTeam": "Osasuna",
+      "awayTeamId": 2820,
+      "utcDate": "2026-04-21T17:00:00Z",
+      "competition": "La Liga",
+      "status": "LIVE",
+      "broadcasters": [
+        {
+          "name": "Movistar+",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        },
+        {
+          "name": "DAZN",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        },
+        {
+          "name": "RTVE Play",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        },
+        {
+          "name": "Teledeporte",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        },
+        {
+          "name": "M+ LaLiga TV 2",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        },
+        {
+          "name": "LaLiga TV (Bar)",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        }
+      ],
+      "resolvedBroadcaster": null
+    },
+    {
+      "id": "14083270",
+      "homeTeam": "Mallorca",
+      "homeTeamId": 2826,
+      "awayTeam": "Valencia",
+      "awayTeamId": 2828,
+      "utcDate": "2026-04-21T17:00:00Z",
+      "competition": "La Liga",
+      "status": "LIVE",
+      "broadcasters": [
+        {
+          "name": "LaLiga TV (Bar)",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        },
+        {
+          "name": "M+ LaLiga TV",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        },
+        {
+          "name": "Movistar+",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        }
+      ],
+      "resolvedBroadcaster": null
+    },
+    {
+      "id": "14083318",
+      "homeTeam": "Girona FC",
+      "homeTeamId": 24264,
+      "awayTeam": "Real Betis",
+      "awayTeamId": 2816,
+      "utcDate": "2026-04-21T19:30:00Z",
+      "competition": "La Liga",
+      "status": "SCHEDULED",
+      "broadcasters": [
+        {
+          "name": "LaLiga TV (Bar)",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        },
+        {
+          "name": "M+ LaLiga TV",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        },
+        {
+          "name": "Movistar+",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        }
+      ],
+      "resolvedBroadcaster": null
+    },
+    {
+      "id": "14083295",
+      "homeTeam": "Real Madrid",
+      "homeTeamId": 2829,
+      "awayTeam": "Deportivo Alavés",
+      "awayTeamId": 2885,
+      "utcDate": "2026-04-21T19:30:00Z",
+      "competition": "La Liga",
+      "status": "SCHEDULED",
+      "broadcasters": [
+        {
+          "name": "DAZN LaLiga",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        },
+        {
+          "name": "DAZN LaLiga 2",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        },
+        {
+          "name": "LaLiga TV (Bar)",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        },
+        {
+          "name": "Movistar+",
+          "countryCode": "ES",
+          "countryName": "Spain"
+        }
+      ],
+      "resolvedBroadcaster": null
+    }
+  ]
+}

@@ -1,0 +1,818 @@
+{
+  "name": "YouTube Shorts Submit Scheduler",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1f8e4bb1-539f-4ff3-bf4c-0da5765d1001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {
+              "mode": "everyDay",
+              "hour": 10,
+              "minute": 0
+            },
+            {
+              "mode": "everyDay",
+              "hour": 15,
+              "minute": 0
+            },
+            {
+              "mode": "everyDay",
+              "hour": 20,
+              "minute": 0
+            }
+          ]
+        }
+      },
+      "id": "67ccf9f8-c73f-4758-a34a-57726f421002",
+      "name": "Cron",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        180,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-1",
+              "name": "channel",
+              "value": "={{ $env.DEFAULT_CHANNEL || $env.YOUTUBE_CHANNEL_LABEL || \"smoker-shorts\" }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-2",
+              "name": "moneyprinter_base_url",
+              "value": "={{ $env.N8N_MONEYPRINTER_BASE_URL || \"http://localhost:8080\" }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-3",
+              "name": "moneyprinter_api_key",
+              "value": "={{ $env.N8N_MONEYPRINTER_API_KEY }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-4",
+              "name": "completion_webhook_url",
+              "value": "={{ $env.N8N_COMPLETION_WEBHOOK_URL }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-5",
+              "name": "voice",
+              "value": "Male 3",
+              "type": "string"
+            },
+            {
+              "id": "cfg-6",
+              "name": "threads",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "cfg-7",
+              "name": "subtitle_style",
+              "value": "hormozi",
+              "type": "string"
+            },
+            {
+              "id": "cfg-8",
+              "name": "stock_provider",
+              "value": "pexels",
+              "type": "string"
+            },
+            {
+              "id": "cfg-9",
+              "name": "min_duration_seconds",
+              "value": 15,
+              "type": "number"
+            },
+            {
+              "id": "cfg-10",
+              "name": "batch_size",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "cfg-11",
+              "name": "discord_bot_token",
+              "value": "={{ $env.DISCORD_BOT_TOKEN }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-12",
+              "name": "discord_channel_id",
+              "value": "={{ $env.DISCORD_CHANNEL_ID }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "2ec114a2-efad-4950-bb4c-1c51d64aa003",
+      "name": "Init Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        420,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are a YouTube Shorts growth strategist and comedy writer for an English-language smoker humor channel. You produce batches of content ideas optimized for click-through rate, watch-time retention, and replay value. Every script MUST open with a hook in the first 3 seconds and end with a loop-friendly punchline that makes the viewer want to watch again. Return ONLY valid JSON."
+            },
+            {
+              "content": "Generate exactly 3 unique YouTube Shorts content packages for smoker humor. Each must have a completely different comedic angle (e.g. relatable moments, exaggerated scenarios, smoker vs non-smoker contrast). Return ONLY valid JSON with this exact structure:\n{\"items\":[\n  {\n    \"videoSubject\":\"short searchable smoker topic\",\n    \"title_variants\":[\"hook title 1\",\"hook title 2\",\"hook title 3\"],\n    \"best_title\":\"the single best CTR title from the variants\",\n    \"description\":\"2-3 sentence YouTube description intro that makes people click\",\n    \"cta\":\"short punchy CTA to subscribe or comment\",\n    \"hashtags\":[\"#shorts\",\"#smokerhumor\",\"#funny\",\"#relatable\",\"#comedy\"],\n    \"tags_csv\":\"20 comma-separated SEO tags mixing high-volume and niche smoker humor terms\",\n    \"customPrompt\":\"detailed prompt for the video generator preserving comedic angle and pacing, describe visuals\",\n    \"script\":\"English voiceover script: MUST start with an attention-grabbing hook in the first 3 seconds, build comedic tension, deliver a punchline, and end with a loop-friendly callback. Minimum 20 seconds spoken length.\",\n    \"category\":\"23\"\n  }\n]}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "maxTokens": 3000,
+          "textFormat": {
+            "textOptions": {
+              "type": "json_object"
+            }
+          },
+          "temperature": 0.95
+        }
+      },
+      "id": "7a4f5aa4-8bf2-4577-bdb0-8d4a5f090004",
+      "name": "Generate SEO Content Batch",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        680,
+        420
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_ME",
+          "name": "OpenAI account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst config = $('Init Config').first().json;\nconst item = $input.first();\nconst raw = item.json.message || item.json.text || item.json.output || item.json;\nlet content = raw;\nif (typeof raw === 'string') {\n  content = JSON.parse(raw);\n}\n\n// Support both {items:[...]} and direct array [...]\nlet ideas = [];\nif (Array.isArray(content.items)) {\n  ideas = content.items;\n} else if (Array.isArray(content)) {\n  ideas = content;\n} else {\n  // Single item fallback\n  ideas = [content];\n}\n\nconst results = [];\nfor (const idea of ideas) {\n  // Normalize fields\n  if (!idea.best_title && Array.isArray(idea.title_variants) && idea.title_variants.length > 0) {\n    idea.best_title = idea.title_variants[0];\n  }\n  if (!idea.best_title || !idea.description || !idea.script || !idea.customPrompt) {\n    continue; // Skip malformed ideas silently\n  }\n  idea.title_variants = Array.isArray(idea.title_variants) ? idea.title_variants : [idea.best_title];\n  idea.hashtags = Array.isArray(idea.hashtags) ? idea.hashtags : ['#shorts'];\n  idea.tags_csv = String(idea.tags_csv || '').trim();\n  idea.tags = idea.tags_csv ? idea.tags_csv.split(',').map(t => t.trim()).filter(Boolean) : [];\n  idea.finalDescription = [idea.description, idea.cta || '', idea.hashtags.join(' ')].filter(Boolean).join('\\n\\n');\n  idea.created_at = new Date().toISOString();\n  idea.channel = config.channel;\n  const hashSource = `${idea.best_title}::${idea.script}`;\n  idea.content_hash = crypto.createHash('sha256').update(hashSource).digest('hex');\n  \n  results.push({ json: { ...config, ...idea } });\n}\n\nif (results.length === 0) {\n  throw new Error('No valid content ideas parsed from OpenAI response.');\n}\n\nreturn results;"
+      },
+      "id": "4c17a53a-5c38-4764-934e-cfe9be9bf005",
+      "name": "Parse Batch Ideas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "id": "a9b16cc0-99e4-44f7-8120-6d42de8b3f06",
+      "name": "Process Each Idea",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1180,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "done-1",
+              "name": "batch_complete",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c3e01d70-f1f4-416e-b38e-6be6c122ef07",
+      "name": "Batch Complete",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1180,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.GOOGLE_SHEETS_DOCUMENT_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "History"
+        },
+        "options": {}
+      },
+      "id": "49df54c6-a385-4442-8460-dc9000dcb006",
+      "name": "Read History",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        420
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const current = $('Process Each Idea').first().json;\nconst rows = $input.all().map(i => i.json);\nconst now = Date.now();\nconst THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;\nconst normalize = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\nconst currentSubject = normalize(current.videoSubject);\nconst currentHash = current.content_hash;\nlet isDuplicate = false;\nlet duplicateReason = '';\nfor (const row of rows) {\n  const status = String(row.status || '').toLowerCase();\n  const createdAt = row.created_at ? Date.parse(row.created_at) : null;\n  if (createdAt && (now - createdAt) > THIRTY_DAYS_MS) continue;\n  if (row.content_hash && row.content_hash === currentHash && ['pending','published','completed'].includes(status)) {\n    isDuplicate = true;\n    duplicateReason = 'matching content hash in recent history';\n    break;\n  }\n  const rowSubject = normalize(row.videoSubject);\n  if (rowSubject && currentSubject && rowSubject === currentSubject && ['pending','published','completed'].includes(status)) {\n    isDuplicate = true;\n    duplicateReason = 'matching videoSubject in recent history';\n    break;\n  }\n}\nreturn [{ json: { ...current, isDuplicate, duplicateReason } }];"
+      },
+      "id": "0df1e6c2-39fd-460a-bf48-cf77d3af3007",
+      "name": "Check History Duplicates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1660,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.isDuplicate }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "false"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0c994636-f0dd-47ea-ae81-53e9f8ee7008",
+      "name": "Is Unique?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1900,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.GOOGLE_SHEETS_DOCUMENT_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "History"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "created_at": "={{ $json.created_at }}",
+            "job_id": "",
+            "content_hash": "={{ $json.content_hash }}",
+            "videoSubject": "={{ $json.videoSubject }}",
+            "best_title": "={{ $json.best_title }}",
+            "channel": "={{ $json.channel }}",
+            "status": "duplicate_blocked",
+            "youtube_video_id": "",
+            "error_reason": "={{ $json.duplicateReason }}"
+          },
+          "matchingColumns": [
+            "content_hash"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "0f9a0dc9-f9f4-4383-9110-f72d579a3009",
+      "name": "Record Duplicate",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2140,
+        620
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.moneyprinter_base_url + '/api/v1/jobs' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $json.moneyprinter_api_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"videoSubject\": $json.videoSubject, \"customPrompt\": $json.customPrompt, \"script\": $json.script, \"voice\": $json.voice, \"threads\": $json.threads, \"subtitle_style\": $json.subtitle_style, \"stock_provider\": $json.stock_provider, \"min_duration_seconds\": $json.min_duration_seconds, \"webhook_url\": $json.completion_webhook_url, \"category\": $json.category, \"title\": $json.best_title, \"best_title\": $json.best_title, \"title_variants\": $json.title_variants, \"description\": $json.description, \"cta\": $json.cta, \"hashtags\": $json.hashtags, \"tags\": $json.tags, \"tags_csv\": $json.tags_csv, \"content_hash\": $json.content_hash, \"channel\": $json.channel } }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "b85a98d2-e6b4-4256-bdbc-9700f7fc5010",
+      "name": "Submit to MoneyPrinter SaaS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2140,
+        320
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 300000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.job_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "exists"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d819b8f3-c180-4a40-ae78-639c00128011",
+      "name": "Job Submitted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2380,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.GOOGLE_SHEETS_DOCUMENT_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "History"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "created_at": "={{ $('Check History Duplicates').first().json.created_at }}",
+            "job_id": "={{ $json.job_id }}",
+            "content_hash": "={{ $('Check History Duplicates').first().json.content_hash }}",
+            "videoSubject": "={{ $('Check History Duplicates').first().json.videoSubject }}",
+            "best_title": "={{ $('Check History Duplicates').first().json.best_title }}",
+            "channel": "={{ $('Check History Duplicates').first().json.channel }}",
+            "status": "pending",
+            "youtube_video_id": "",
+            "error_reason": ""
+          },
+          "matchingColumns": [
+            "job_id"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "be3263ff-df16-4f24-a7a5-6dbc2b8eb012",
+      "name": "Record Pending Job",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2620,
+        220
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.GOOGLE_SHEETS_DOCUMENT_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "History"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "created_at": "={{ $('Check History Duplicates').first().json.created_at }}",
+            "job_id": "",
+            "content_hash": "={{ $('Check History Duplicates').first().json.content_hash }}",
+            "videoSubject": "={{ $('Check History Duplicates').first().json.videoSubject }}",
+            "best_title": "={{ $('Check History Duplicates').first().json.best_title }}",
+            "channel": "={{ $('Check History Duplicates').first().json.channel }}",
+            "status": "submit_failed",
+            "youtube_video_id": "",
+            "error_reason": "={{ $json.message || $json.error || 'MoneyPrinter submit did not return job_id' }}"
+          },
+          "matchingColumns": [
+            "content_hash"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "057d5e40-cab3-40af-8d8a-2f344c33a013",
+      "name": "Record Submit Failure",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2620,
+        420
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://discord.com/api/v10/channels/' + $('Init Config').first().json.discord_channel_id + '/messages' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bot ' + $('Init Config').first().json.discord_bot_token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ embeds: [{ title: $json.job_id ? '✅ Job Enviado' : '❌ Submit Falló', color: $json.job_id ? 5763719 : 15548997, fields: [ { name: 'Título', value: $('Check History Duplicates').first().json.best_title || 'n/a', inline: false }, { name: 'Job ID', value: $json.job_id || 'N/A', inline: true }, { name: 'Canal', value: $('Check History Duplicates').first().json.channel || 'n/a', inline: true }, { name: 'Error', value: $json.job_id ? 'Ninguno' : ($json.message || $json.error || 'unknown'), inline: false } ], timestamp: new Date().toISOString(), footer: { text: 'MoneyPrinter · Submit Scheduler' } }] }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "19417f72-f359-40e8-a49c-cbf7176be014",
+      "name": "Discord Submit Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2860,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 45
+      },
+      "id": "e8c8b0a0-1234-4567-8901-abcdef123456",
+      "name": "Wait Between Submits",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2860,
+        220
+      ],
+      "webhookId": "wait-between-submits-001"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://discord.com/api/v10/channels/' + $json.discord_channel_id + '/messages' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bot ' + $json.discord_bot_token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ embeds: [{ title: '🔁 Duplicado Bloqueado', color: 16776960, fields: [ { name: 'Título', value: $json.best_title || 'n/a', inline: false }, { name: 'Razón', value: $json.duplicateReason || 'unknown', inline: false }, { name: 'Hash', value: ($json.content_hash || '').substring(0, 16) + '...', inline: true }, { name: 'Canal', value: $json.channel || 'n/a', inline: true } ], timestamp: new Date().toISOString(), footer: { text: 'MoneyPrinter · Anti-Duplicados' } }] }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "f1a2b3c4-d5e6-7890-abcd-ef1234567890",
+      "name": "Discord Duplicate Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2380,
+        620
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Init Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cron": {
+      "main": [
+        [
+          {
+            "node": "Init Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Init Config": {
+      "main": [
+        [
+          {
+            "node": "Generate SEO Content Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate SEO Content Batch": {
+      "main": [
+        [
+          {
+            "node": "Parse Batch Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Batch Ideas": {
+      "main": [
+        [
+          {
+            "node": "Process Each Idea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Each Idea": {
+      "main": [
+        [
+          {
+            "node": "Batch Complete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read History": {
+      "main": [
+        [
+          {
+            "node": "Check History Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check History Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Is Unique?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Unique?": {
+      "main": [
+        [
+          {
+            "node": "Submit to MoneyPrinter SaaS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Duplicate": {
+      "main": [
+        [
+          {
+            "node": "Discord Duplicate Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discord Duplicate Alert": {
+      "main": [
+        [
+          {
+            "node": "Process Each Idea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit to MoneyPrinter SaaS": {
+      "main": [
+        [
+          {
+            "node": "Job Submitted?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job Submitted?": {
+      "main": [
+        [
+          {
+            "node": "Record Pending Job",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Submit Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Pending Job": {
+      "main": [
+        [
+          {
+            "node": "Discord Submit Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Submit Failure": {
+      "main": [
+        [
+          {
+            "node": "Discord Submit Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discord Submit Alert": {
+      "main": [
+        [
+          {
+            "node": "Wait Between Submits",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Between Submits": {
+      "main": [
+        [
+          {
+            "node": "Process Each Idea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "binaryMode": "separate"
+  },
+  "versionId": "v3-batch-discord-2026",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "ytSubmitSchedulerV3",
+  "tags": []
+}

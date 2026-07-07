@@ -1,0 +1,7 @@
+project	source	branch	latest_commit	dirty_entries	remote	bundle_ok
+agencia_viatges	/home/myzzw/git/agencia_viatges	deploy	2477483 2026-05-06 23:25:16 +0200 fix: canvi de port a 8081 per evitar conflicte al servidor	5	https://github.com/mbenseghir/agencia_viatges.git	yes
+apuesta	/home/myzzw/git/apuesta	main	0bd1276 2026-04-30 19:44:03 +0200 Fix web CI test drift	69	git@github.com:c0ncerta/apuesta.git	yes
+discord-iptv	/home/myzzw/git/discord-iptv	main	e842037 2026-04-21 19:24:44 +0200 Refine accepted SofaScore broadcasters	1	git@github.com:c0ncerta/discord-iptv.git	yes
+moneyprinter	/home/myzzw/git/moneyprinter	main	b3455af 2026-04-11 17:12:35 +0200 Clear stale runner result before retry attempts	0	git@github.com:c0ncerta/moneyprinter.git	yes
+pkgvault	/home/myzzw/git/pkgvault	main	5e45cd9 2026-06-04 15:28:51 +0200 qBittorrent-first download UX + how-to-download guide	24	git@github.com:c0ncerta/pkgvault.git	yes
+traffic-panel	/home/myzzw/git/traffic-panel	main	5752190 2026-03-17 16:54:09 +0100 initial traffic panel	0	git@github.com:c0ncerta/traffic-panel.git	yes

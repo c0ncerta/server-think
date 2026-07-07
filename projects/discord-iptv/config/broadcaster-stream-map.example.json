@@ -1,0 +1,33 @@
+{
+  "broadcasters": [
+    {
+      "name": "DAZN LaLiga",
+      "selectionPriority": 1,
+      "streams": [
+        { "streamId": "12345", "label": "DAZN LaLiga HEVC", "quality": "hevc", "priority": 1 },
+        { "streamId": "12346", "label": "DAZN LaLiga HD", "quality": "hd", "priority": 2 }
+      ],
+      "aliases": ["DAZN La Liga", "Dazn LaLiga"]
+    },
+    {
+      "name": "Movistar Liga de Campeones",
+      "selectionPriority": 1,
+      "streams": [
+        { "streamId": "67890", "label": "M+ Liga de Campeones 1 HEVC", "quality": "hevc", "priority": 1 },
+        { "streamId": "67891", "label": "M+ Liga de Campeones 1 HD", "quality": "backup", "priority": 2 }
+      ],
+      "secondaryStreams": [
+        { "streamId": "67892", "label": "M+ Liga de Campeones 2", "quality": "main", "priority": 1 }
+      ],
+      "aliases": ["M+ Liga de Campeones", "M+ Liga de Capeones", "M+ Liga de Campeones 1", "Liga de Campeones por M+", "M.LALIGA DE CAMPEONES 1"]
+    },
+    {
+      "name": "Prime Video",
+      "selectionPriority": 50,
+      "streams": [
+        { "streamId": "99999", "label": "Prime Video HD", "quality": "hd", "priority": 1 }
+      ],
+      "aliases": ["Amazon Prime Video", "PrimeVideo"]
+    }
+  ]
+}

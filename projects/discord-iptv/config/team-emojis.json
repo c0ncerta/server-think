@@ -1,0 +1,127 @@
+[
+   {
+    "team": "movistar",
+    "emoji": "<:movistar:1491405350220333136>"
+  },
+  {
+    "team": "Athletic Club",
+    "emoji": "<:atletic:1491392699067273316>",
+    "aliases": ["Athletic Bilbao"]
+  },
+  {
+    "team": "Atlético Madrid",
+    "emoji": "<:atletico:1491392778364784641>",
+    "aliases": ["Atletico Madrid"]
+  },
+  {
+    "team": "CA Osasuna",
+    "emoji": "<:osasuna:1491393698921975939>",
+    "aliases": ["Osasuna"]
+  },
+  {
+    "team": "Celta de Vigo",
+    "emoji": "<:vigo:1491392959361585313>",
+    "aliases": ["RC Celta", "RC Celta de Vigo"]
+  },
+  {
+    "team": "Deportivo Alavés",
+    "emoji": "<:alaves:1491393061828169980>",
+    "aliases": ["Alaves"]
+  },
+  {
+    "team": "Elche CF",
+    "emoji": "<:elche:1491393140622360678>",
+    "aliases": ["Elche"]
+  },
+  {
+    "team": "Espanyol",
+    "emoji": "<:espanyol:1491393237905178744>",
+    "aliases": ["RCD Espanyol"]
+  },
+  {
+    "team": "FC Barcelona",
+    "emoji": "<:barca:1491392891703001219>",
+    "aliases": ["Barcelona"]
+  },
+  {
+    "team": "Getafe CF",
+    "emoji": "<:getafe:1491393314803552397>",
+    "aliases": ["Getafe"]
+  },
+  {
+    "team": "Girona FC",
+    "emoji": "<:girona:1491393458949328946>",
+    "aliases": ["Girona"]
+  },
+  {
+    "team": "Levante UD",
+    "emoji": "<:levante:1491393544877768734>",
+    "aliases": ["Levante"]
+  },
+  {
+    "team": "RCD Mallorca",
+    "emoji": "<:mallorca:1491393622459945150>",
+    "aliases": ["Mallorca"]
+  },
+  {
+    "team": "Paris Saint-Germain",
+    "emoji": "<:paris:1491393800260554854>",
+    "aliases": ["PSG"]
+  },
+  {
+    "team": "Rayo Vallecano",
+    "emoji": "<:vallecano:1491393920158924910>"
+  },
+  {
+    "team": "Real Betis",
+    "emoji": "<:betis:1491394166905770004>",
+    "aliases": ["Betis"]
+  },
+  {
+    "team": "Real Madrid",
+    "emoji": "<:rmadird:1491394232051695636>"
+  },
+  {
+    "team": "Real Oviedo",
+    "emoji": "<:oviedo:1491394077030088744",
+    "aliases": ["Oviedo"]
+  },
+  {
+    "team": "Real Sociedad",
+    "emoji": "<:rsociedad:1491394576940924979>",
+    "aliases": ["RSF"]
+  },
+  {
+    "team": "Sevilla FC",
+    "emoji": "<:sevilla:1491394661628117162>",
+    "aliases": ["Sevilla"]
+  },
+  {
+    "team": "Valencia CF",
+    "emoji": "<:valencia:1491394724207136919>",
+    "aliases": ["Valencia"]
+  },
+  {
+    "team": "Villarreal CF",
+    "emoji": "<:villarreal:1491394787759095860>",
+    "aliases": ["Villarreal"]
+  },
+  {
+    "team": "Liverpool",
+    "emoji": "<:liverpool:1491394872349954138>"
+  },
+  {
+    "team": "FC Bayern München",
+    "emoji": "<:bayern:1491394961520984185>",
+    "aliases": ["Bayern Munich", "Bayern Munchen"]
+  },
+  {
+    "team": "Arsenal",
+    "emoji": "<:arsenal:1491395044383395911>"
+  },
+  {
+    "team": "Sporting CP",
+    "emoji": "<:sportingcp:1491395447821176934>",
+    "aliases": ["Sporting"]
+  }
+]

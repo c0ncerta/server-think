@@ -1,0 +1,224 @@
+{
+  "matchDayMessageId": "1491103273107849349",
+  "quickAccessMessageId": "1492514456654184490",
+  "notificationMessagesByMatchId": {
+    "14083113": "1492561262402600990",
+    "14083132": "1492527177928020031",
+    "14083161": "1492599058836226148",
+    "14083258": "1496192553240756406",
+    "14083270": "1496192568499896390",
+    "14083295": "1496230382603997344",
+    "15632084": "1491149325676318763",
+    "15632086": "1491149329535078441"
+  },
+  "automaticStream": null,
+  "automaticStream2": null,
+  "activeTemporaryChannel": null,
+  "activeTemporaryChannel2": null,
+  "blacklistedStreamIds": {},
+  "sentNotificationKeys": {},
+  "quickAccessSelection": {
+    "groupId": "deporte",
+    "categoryId": "552",
+    "page": 0
+  },
+  "missingConfiguredStreamIds": [
+    "DAZN LaLiga [principal] -> 1887858",
+    "Teledeporte [principal] -> 839925",
+    "Movistar Liga de Campeones [principal] -> 1302881",
+    "Movistar Liga de Campeones [principal] -> 1302305",
+    "Movistar Liga de Campeones [secundario] -> 1302266",
+    "M+ LaLiga TV [principal] -> 840010",
+    "La Isla de las Tentaciones [fijo] -> 840232"
+  ],
+  "scheduler": {
+    "lastSuccessfulMatchesRefreshAt": "2026-04-21T17:25:59.309Z",
+    "lastSuccessfulMatches": [
+      {
+        "id": "14083258",
+        "homeTeam": "Athletic Club",
+        "homeTeamId": 2825,
+        "awayTeam": "Osasuna",
+        "awayTeamId": 2820,
+        "utcDate": "2026-04-21T17:00:00Z",
+        "competition": "La Liga",
+        "status": "LIVE",
+        "broadcasters": [
+          {
+            "name": "Movistar+",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          },
+          {
+            "name": "DAZN",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          },
+          {
+            "name": "RTVE Play",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          },
+          {
+            "name": "Teledeporte",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          },
+          {
+            "name": "M+ LaLiga TV 2",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          },
+          {
+            "name": "LaLiga TV (Bar)",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          }
+        ],
+        "resolvedBroadcaster": null
+      },
+      {
+        "id": "14083270",
+        "homeTeam": "Mallorca",
+        "homeTeamId": 2826,
+        "awayTeam": "Valencia",
+        "awayTeamId": 2828,
+        "utcDate": "2026-04-21T17:00:00Z",
+        "competition": "La Liga",
+        "status": "LIVE",
+        "broadcasters": [
+          {
+            "name": "LaLiga TV (Bar)",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          },
+          {
+            "name": "M+ LaLiga TV",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          },
+          {
+            "name": "Movistar+",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          }
+        ],
+        "resolvedBroadcaster": null
+      },
+      {
+        "id": "14083318",
+        "homeTeam": "Girona FC",
+        "homeTeamId": 24264,
+        "awayTeam": "Real Betis",
+        "awayTeamId": 2816,
+        "utcDate": "2026-04-21T19:30:00Z",
+        "competition": "La Liga",
+        "status": "SCHEDULED",
+        "broadcasters": [
+          {
+            "name": "LaLiga TV (Bar)",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          },
+          {
+            "name": "M+ LaLiga TV",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          },
+          {
+            "name": "Movistar+",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          }
+        ],
+        "resolvedBroadcaster": null
+      },
+      {
+        "id": "14083295",
+        "homeTeam": "Real Madrid",
+        "homeTeamId": 2829,
+        "awayTeam": "Deportivo Alavés",
+        "awayTeamId": 2885,
+        "utcDate": "2026-04-21T19:30:00Z",
+        "competition": "La Liga",
+        "status": "SCHEDULED",
+        "broadcasters": [
+          {
+            "name": "DAZN LaLiga",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          },
+          {
+            "name": "DAZN LaLiga 2",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          },
+          {
+            "name": "LaLiga TV (Bar)",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          },
+          {
+            "name": "Movistar+",
+            "countryCode": "ES",
+            "countryName": "Spain"
+          }
+        ],
+        "resolvedBroadcaster": null
+      }
+    ],
+    "lastPlannedEvents": [],
+    "consecutiveSuspiciousEmptyRefreshes": 0,
+    "nextRefreshAt": "2026-07-07T22:05:16.749Z",
+    "nextPreflightByMatchId": {},
+    "nextDueByMatchId": {},
+    "slotAssignmentsByEventId": {
+      "14083258": {
+        "slot": "primary",
+        "promotedStreamId": "839925",
+        "promotedReason": "primary_candidate",
+        "preferredBroadcaster": "Teledeporte",
+        "updatedAt": "2026-04-21T16:57:38.772Z"
+      },
+      "14083270": {
+        "slot": "primary",
+        "promotedStreamId": "840010",
+        "promotedReason": "preflight_ok",
+        "preferredBroadcaster": "M+ LaLiga TV",
+        "updatedAt": "2026-04-21T16:54:35.256Z"
+      },
+      "14083295": {
+        "slot": "primary",
+        "promotedStreamId": "1881122",
+        "promotedReason": "preflight_ok",
+        "preferredBroadcaster": "DAZN LaLiga",
+        "updatedAt": "2026-04-21T19:23:23.191Z"
+      },
+      "14083318": {
+        "slot": "primary",
+        "promotedStreamId": null,
+        "promotedReason": "preflight_failed",
+        "preferredBroadcaster": "M+ LaLiga TV",
+        "updatedAt": "2026-04-21T19:23:29.024Z"
+      }
+    },
+    "lastReconciledAt": "2026-07-07T20:07:16.749Z",
+    "missedDueRecoveries": 1,
+    "lastKnownGoodScheduleHash": "14083258|2026-04-21T17:00:00Z|LIVE;14083270|2026-04-21T17:00:00Z|LIVE;14083295|2026-04-21T19:30:00Z|SCHEDULED;14083318|2026-04-21T19:30:00Z|SCHEDULED",
+    "providerHealthy": false,
+    "usingMatchesCache": false,
+    "degraded": true,
+    "configuredStreamsHealthy": false,
+    "lastProviderError": "Command failed: /opt/match-provider-venv/bin/python /app/scripts/fetch_sofascore_matches.py 2026-07-04\n",
+    "lastSuccessfulSource": "provider",
+    "lastSuspiciousEmptyAt": null,
+    "lastReliableEmptyAt": null,
+    "lastWatchdogAt": "2026-07-07T20:07:16.749Z",
+    "lastFailure": {
+      "type": "on_matches_refreshed_failed",
+      "message": "Connect Timeout Error (attempted address: discord.com:443, timeout: 10000ms)",
+      "matchId": null,
+      "at": "2026-07-04T09:01:13.535Z"
+    }
+  }
+}

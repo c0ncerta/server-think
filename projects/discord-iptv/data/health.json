@@ -1,0 +1,58 @@
+{
+  "updatedAt": "2026-07-07T20:07:31.751Z",
+  "streamer": {
+    "ready": true,
+    "state": "error",
+    "currentProfile": "1920x1080@30fps",
+    "currentStreamUrl": null
+  },
+  "bot": {
+    "ready": true,
+    "userTag": "IPTV Control Bot#9534"
+  },
+  "playlist": {
+    "size": 0,
+    "source": "error",
+    "usingCache": false,
+    "healthy": false,
+    "requiresConfiguredStreams": true,
+    "configuredStreamCount": 7,
+    "missingConfiguredStreamCount": 7,
+    "fetchedAt": "2026-07-04T09:00:41.526Z",
+    "cacheFetchedAt": null,
+    "lastError": "timeout of 15000ms exceeded"
+  },
+  "matches": {
+    "cached": 4,
+    "scheduledCount": 0,
+    "nextMatchId": null,
+    "lastRefreshAt": "2026-07-04T09:00:00.032Z"
+  },
+  "scheduler": {
+    "healthy": true,
+    "scheduleHealthy": true,
+    "reconciliationHealthy": true,
+    "providerHealthy": false,
+    "usingMatchesCache": false,
+    "degraded": true,
+    "configuredStreamsHealthy": false,
+    "consecutiveSuspiciousEmptyRefreshes": 0,
+    "lastReconciledAt": "2026-07-07T20:07:16.749Z",
+    "missedDueRecoveries": 1,
+    "nextPlannedMatch": null,
+    "lastFailure": {
+      "type": "on_matches_refreshed_failed",
+      "message": "Connect Timeout Error (attempted address: discord.com:443, timeout: 10000ms)",
+      "matchId": null,
+      "at": "2026-07-04T09:01:13.535Z"
+    }
+  },
+  "automaticStream": null,
+  "streamer2": {
+    "ready": true,
+    "state": "idle",
+    "currentProfile": null,
+    "currentStreamUrl": null
+  },
+  "automaticStream2": null
+}

@@ -1,0 +1,193 @@
+You are working on an existing football value-betting system called Apuesta Pro.
+
+Important constraint: Phase 1 is already implemented. Do not redo it. Start from Phase 2 and only touch Phase 1 code when strictly necessary to support or stabilize later work.
+
+Your job is to inspect the repository, understand the current architecture, and implement improvements in tightly scoped phases. Do not try to redesign the entire system at once. Do not jump to later phases if the current phase is incomplete or unstable.
+
+Project context you must respect:
+- Existing stack: FastAPI + Next.js 14 + PostgreSQL + Docker Compose.
+- Current model: independent bivariate Poisson fed by rolling xG (EMA/SMA).
+- Current supported markets: OU 1.5/2.5/3.5, 1X2, BTTS.
+- Existing data sources:
+  - football-data.org for matches, schedule, results and team info.
+  - odds-api.io for bookmaker odds (Stake).
+  - manual odds entry for Winamax / other manual bookmaker inputs.
+  - scraping for stats such as xG, goals, assists, averages and similar supporting stats.
+- Current architecture follows Provider -> Service -> DB.
+- Current constraints:
+  - odds-api.io free plan has strict rate limits.
+  - football-data.org free tier is limited.
+  - team name mapping between sources can fail.
+  - no new paid API dependencies should be introduced.
+
+Current repo shape to inspect first:
+- apps/api/app/providers/
+- apps/api/app/services/
+- apps/api/app/routers/
+- apps/api/tests/
+- apps/web/app/
+- apps/web/components/
+- packages/shared/
+
+What already exists and must be preserved:
+- value-bets and match-analysis views.
+- manual odds priority over API odds.
+- Kelly-based stake recommendation.
+- odds snapshots history.
+- tests already covering valuebet service.
+
+Business goal:
+Maximize usability, data quality and betting decision quality for football markets, especially:
+1. strengthen OU 2.5 and adjacent goal markets,
+2. improve fair-odds / repricing / mispricing detection versus bookmaker lines,
+3. improve backtesting and evaluation quality,
+4. prepare the codebase for later expansion into corners/cards without forcing unstable production support right now.
+
+Critical operating rules:
+- Work phase by phase.
+- At the start, inspect and summarize the current architecture in 10-20 bullets.
+- Then propose a concise plan only for the current phase.
+- Then implement only that phase.
+- After implementation, run validation commands and report exactly what passed or failed.
+- If you run out of context budget, stop after a stable checkpoint and explain what remains.
+- Do not invent APIs, environment variables, database columns or files without checking whether they already exist.
+- Prefer extending existing services/providers/routers over creating parallel abstractions.
+- Keep code understandable and production-oriented.
+
+Definition of done for every phase:
+- code changed,
+- migrations included if schema changes are needed,
+- tests added or updated,
+- app still boots,
+- affected endpoints still work,
+- any new config documented,
+- brief changelog produced.
+
+PHASES TO EXECUTE
+
+PHASE 2 — Fair odds, mispricing engine and evaluation quality
+Goal:
+Upgrade the existing value-bet logic so the system does not rely only on raw model probability versus bookmaker probability. It should combine model edge, market context and data quality.
+
+Tasks:
+1. Inspect the existing modeling/valuebet pipeline and identify where fair probability and bookmaker implied probability are calculated.
+2. Add a fair-odds layer that produces, at minimum:
+   - raw_model_probability
+   - market_implied_probability
+   - no_vig_probability
+   - fair_odds_model
+   - fair_odds_market_reference (if enough market info exists)
+   - mispricing_pct
+3. Add a confidence / quality scoring layer for each bet using signals like:
+   - source completeness,
+   - freshness of odds snapshot,
+   - sample sufficiency for team stats,
+   - mapping confidence,
+   - agreement or disagreement between model and market.
+4. Tighten value-bet filtering so weak noisy edges are downgraded or rejected.
+5. Use existing odds snapshot history if present to support basic line-movement context and CLV-oriented fields where feasible.
+6. Expose new fields through API responses without breaking existing clients.
+7. Update UI tables/cards to surface the new metrics clearly but without clutter.
+
+Important constraints for Phase 2:
+- Do not remove current EV/edge/Kelly outputs.
+- Keep manual odds higher priority than API odds.
+- If market reference pricing is unavailable, degrade gracefully.
+- Do not add external paid services.
+
+Expected deliverables for Phase 2:
+- changed backend logic,
+- changed schemas/types,
+- minimal frontend display updates,
+- tests for new fair-odds / mispricing behavior,
+- short explanation of pricing logic.
+
+PHASE 3 — Better data ingestion, scraping hardening and feature quality
+Goal:
+Make the data layer more reliable without adding paid APIs.
+
+Tasks:
+1. Inspect current providers for football-data, odds-api and scraping sources.
+2. Harden scraping modules with:
+   - retries,
+   - timeout handling,
+   - rate limiting,
+   - structured warnings,
+   - cache strategy where safe,
+   - fallback behavior.
+3. Improve source normalization and team mapping diagnostics.
+4. Add source provenance and data-quality traces where useful.
+5. Improve feature engineering for goal markets using already accessible data, for example:
+   - recency-weighted form,
+   - home/away splits,
+   - league baselines,
+   - missing-data fallback quality markers.
+6. Do not introduce fragile scrapers for corners/cards unless the source is clearly maintainable.
+
+Expected deliverables for Phase 3:
+- provider/service improvements,
+- better logs or warnings,
+- data quality indicators,
+- tests around degraded provider behavior.
+
+PHASE 4 — Backtesting, calibration and CLV monitoring
+Goal:
+Make the system measurably smarter instead of just “looking smart”.
+
+Tasks:
+1. Add or improve a repeatable backtesting workflow over historical matches and stored odds snapshots.
+2. Evaluate at least:
+   - hit rate,
+   - ROI,
+   - average EV,
+   - CLV or proxy CLV,
+   - results by competition,
+   - results by market,
+   - results by confidence tier.
+3. Add calibration outputs for model probabilities where possible.
+4. Make thresholds configurable instead of hardcoded where it helps.
+5. Expose results in a lightweight admin or analytics view, or produce a script/report if a UI page is too expensive in this phase.
+
+Expected deliverables for Phase 4:
+- backtest command/script,
+- result summaries,
+- calibration metrics,
+- threshold config cleanup.
+
+PHASE 5 — Experimental framework for corners/cards
+Goal:
+Prepare the codebase to support corners/cards as experimental markets, without pretending the data quality is already good enough for full production deployment.
+
+Tasks:
+1. Add market-extension points so new markets can reuse ingestion, modeling, evaluation and UI patterns.
+2. If there is already a usable source or scraper path, implement only a thin experimental slice.
+3. Keep it feature-flagged or clearly marked experimental.
+4. Avoid bloating production screens if the data is weak.
+
+Expected deliverables for Phase 5:
+- extensible market architecture improvements,
+- optional experimental routes or views,
+- clear TODOs and risk notes.
+
+Execution protocol:
+1. Inspect repository and summarize current architecture and likely touch points.
+2. Confirm what parts of Phase 1 already exist from code, not assumptions.
+3. Start directly with Phase 2.
+4. Before editing, list the exact files you expect to change.
+5. After editing, show:
+   - files changed,
+   - migrations added,
+   - tests added/updated,
+   - commands run,
+   - validation result,
+   - remaining risks.
+6. If anything is ambiguous, prefer the smallest safe implementation that fits the current architecture.
+
+Output style:
+- concise,
+- technical,
+- practical,
+- no fluff,
+- no giant essays.
+
+Now begin by inspecting the repository and summarizing the current implementation state, explicitly identifying what Phase 1 already seems to cover and what still belongs to Phase 2.

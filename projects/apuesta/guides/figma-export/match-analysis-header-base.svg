@@ -1,0 +1,66 @@
+<svg width="1600" height="320" viewBox="0 0 1600 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="320" fill="#050505"/>
+
+  <g id="title" transform="translate(36 34)">
+    <text x="0" y="42" fill="#04C40A" font-size="56" font-weight="700" font-family="Space Grotesk, Inter, sans-serif">Analisis</text>
+    <text x="265" y="42" fill="#F5F5F5" font-size="56" font-weight="700" font-family="Space Grotesk, Inter, sans-serif">Multi-Mercado</text>
+    <text x="0" y="86" fill="#7C879E" font-size="22" font-weight="500" font-family="Space Grotesk, Inter, sans-serif">Fair odds · Repricing · Filtro compuesto · Riesgo ajustado</text>
+  </g>
+
+  <g id="controls" transform="translate(540 34)">
+    <g id="from">
+      <text x="0" y="18" fill="#65708A" font-size="16" font-weight="600" font-family="Space Grotesk, Inter, sans-serif">Desde</text>
+      <rect x="0" y="28" width="170" height="56" rx="14" fill="#090909" stroke="#323232" stroke-width="2"/>
+      <text x="20" y="63" fill="#E7E7E7" font-size="30" font-weight="500" font-family="Space Grotesk, Inter, sans-serif">12/03/2026</text>
+    </g>
+
+    <g id="to" transform="translate(186 0)">
+      <text x="0" y="18" fill="#65708A" font-size="16" font-weight="600" font-family="Space Grotesk, Inter, sans-serif">Hasta</text>
+      <rect x="0" y="28" width="170" height="56" rx="14" fill="#090909" stroke="#323232" stroke-width="2"/>
+      <text x="20" y="63" fill="#E7E7E7" font-size="30" font-weight="500" font-family="Space Grotesk, Inter, sans-serif">19/03/2026</text>
+    </g>
+
+    <g id="competition" transform="translate(372 0)">
+      <rect x="0" y="28" width="220" height="56" rx="14" fill="#090909" stroke="#323232" stroke-width="2"/>
+      <text x="20" y="63" fill="#E7E7E7" font-size="34" font-weight="500" font-family="Space Grotesk, Inter, sans-serif">LaLiga</text>
+      <path d="M195 50L205 62L215 50" stroke="#667188" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g id="bookmaker" transform="translate(608 0)">
+      <rect x="0" y="28" width="220" height="56" rx="14" fill="#090909" stroke="#323232" stroke-width="2"/>
+      <text x="20" y="63" fill="#E7E7E7" font-size="34" font-weight="500" font-family="Space Grotesk, Inter, sans-serif">Stake</text>
+      <path d="M195 50L205 62L215 50" stroke="#667188" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <g id="show-all" transform="translate(844 0)">
+      <rect x="0" y="28" width="198" height="56" rx="14" fill="#090909" stroke="#323232" stroke-width="2"/>
+      <circle cx="24" cy="56" r="8" stroke="#73809A" stroke-width="2"/>
+      <circle cx="24" cy="56" r="3" fill="#73809A"/>
+      <text x="42" y="63" fill="#A6B1C8" font-size="30" font-weight="600" font-family="Space Grotesk, Inter, sans-serif">Mostrar todas</text>
+    </g>
+
+    <g id="filters" transform="translate(1058 0)">
+      <rect x="0" y="28" width="154" height="56" rx="14" fill="#090909" stroke="#323232" stroke-width="2"/>
+      <circle cx="24" cy="56" r="8" stroke="#73809A" stroke-width="2"/>
+      <text x="42" y="63" fill="#A6B1C8" font-size="30" font-weight="600" font-family="Space Grotesk, Inter, sans-serif">Filtros</text>
+    </g>
+  </g>
+
+  <g id="stats" transform="translate(36 150)">
+    <rect x="0" y="0" width="88" height="34" rx="10" fill="#101010" stroke="#2E2E2E"/>
+    <text x="14" y="23" fill="#C6C6C6" font-size="22" font-weight="500" font-family="Space Grotesk, Inter, sans-serif">poisson</text>
+
+    <text x="102" y="23" fill="#69758D" font-size="22" font-weight="500" font-family="Space Grotesk, Inter, sans-serif">10 partidos</text>
+
+    <rect x="214" y="0" width="132" height="34" rx="17" fill="#071507" stroke="#1F5A22"/>
+    <circle cx="230" cy="17" r="4" fill="#04C40A"/>
+    <text x="242" y="23" fill="#04C40A" font-size="22" font-weight="600" font-family="Space Grotesk, Inter, sans-serif">0 value bets</text>
+
+    <rect x="356" y="0" width="134" height="34" rx="17" fill="#171007" stroke="#6A4D1D"/>
+    <circle cx="372" cy="17" r="4" fill="#FF9100"/>
+    <text x="384" y="23" fill="#FF9100" font-size="22" font-weight="600" font-family="Space Grotesk, Inter, sans-serif">0 descartados</text>
+
+    <text x="500" y="23" fill="#69758D" font-size="22" font-weight="500" font-family="Space Grotesk, Inter, sans-serif">0 selecciones analizadas</text>
+    <text x="722" y="23" fill="#69758D" font-size="22" font-weight="500" font-family="Space Grotesk, Inter, sans-serif">0 sin datos (LEAGUE_AVG)</text>
+  </g>
+</svg>

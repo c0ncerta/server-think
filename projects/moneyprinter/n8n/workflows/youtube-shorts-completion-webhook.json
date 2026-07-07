@@ -1,0 +1,817 @@
+{
+  "name": "YouTube Shorts Completion Webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "moneyprinter-short-finish",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "c49755f0-d6d4-4810-b48a-c0f172170101",
+      "name": "Completion Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        360
+      ],
+      "webhookId": "moneyprinter-short-finish"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nconst root = item.json || {};\nconst payload = root.body && typeof root.body === 'object' && !Array.isArray(root.body) ? root.body : root;\nconst headers = root.headers && typeof root.headers === 'object' ? root.headers : {};\nconst getHeader = (name) => {\n  const target = String(name || '').toLowerCase();\n  for (const [key, value] of Object.entries(headers)) {\n    if (String(key).toLowerCase() === target) {\n      return Array.isArray(value) ? value[0] : value;\n    }\n  }\n  return undefined;\n};\nconst expectedSecret = String($env.N8N_MONEYPRINTER_WEBHOOK_SECRET || '').trim();\nconst receivedSecret = String(getHeader('x-moneyprinter-webhook-secret') || '').trim();\nconst secretValid = expectedSecret ? receivedSecret === expectedSecret : true;\nconst hasJobId = Boolean(payload.job_id);\nconst hasStatus = Boolean(payload.status);\nlet validationError = '';\nif (!secretValid) {\n  validationError = 'Invalid or missing X-MoneyPrinter-Webhook-Secret header';\n} else if (!hasJobId || !hasStatus) {\n  validationError = 'Missing job_id or status in webhook payload';\n}\nconst normalized = {\n  ...payload,\n  payload_valid: !validationError,\n  validation_error: validationError,\n  webhook_secret_valid: secretValid,\n  discord_bot_token: $env.DISCORD_BOT_TOKEN || '',\n  discord_channel_id: $env.DISCORD_CHANNEL_ID || '',\n  channel: payload.channel || $env.DEFAULT_CHANNEL || $env.YOUTUBE_CHANNEL_LABEL || 'smoker-shorts'\n};\nreturn [{ json: normalized }];"
+      },
+      "id": "5a6d36cf-3eff-4207-92d7-0eab743b9102",
+      "name": "Validate Webhook Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.payload_valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bda29537-2a04-4326-884c-903503881103",
+      "name": "Payload Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        680,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.status }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "completed"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6d4a6807-09ee-44a2-aa52-c14f13c14104",
+      "name": "Render Completed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        920,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.GOOGLE_SHEETS_DOCUMENT_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "History"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "created_at": "={{ $now.toISO() }}",
+            "job_id": "={{ $json.job_id }}",
+            "content_hash": "={{ $json.content_hash || '' }}",
+            "videoSubject": "={{ $json.videoSubject || '' }}",
+            "best_title": "={{ $json.best_title || $json.title || '' }}",
+            "channel": "={{ $json.channel }}",
+            "status": "failed",
+            "youtube_video_id": "",
+            "error_reason": "={{ $json.error_message || $json.validation_error || 'Render failed' }}"
+          },
+          "matchingColumns": [
+            "job_id"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "6cd635c4-7c07-4938-9ad3-9f6be9254105",
+      "name": "Record Render Failure",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1160,
+        500
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://discord.com/api/v10/channels/' + $json.discord_channel_id + '/messages' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bot ' + $json.discord_bot_token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ embeds: [{ title: '❌ Render Falló', color: 15548997, fields: [ { name: 'Título', value: $json.best_title || $json.title || 'n/a', inline: false }, { name: 'Job ID', value: $json.job_id || '?', inline: true }, { name: 'Intentos', value: String($json.attempt_count || '?'), inline: true }, { name: 'Error', value: ($json.error_message || $json.validation_error || '?').substring(0, 200), inline: false } ], timestamp: new Date().toISOString(), footer: { text: 'MoneyPrinter · Render' } }] }) }}",
+        "options": { "response": { "response": { "neverError": true } } }
+      },
+      "id": "3101471c-ce42-4e4f-a03c-92c18faae106",
+      "name": "Discord Render Failed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1400,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.download_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $env.N8N_MONEYPRINTER_API_KEY }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "f3fd0fc8-c25f-413d-a707-360ef8baf107",
+      "name": "Download Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1160,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 300000
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nconst binary = item.binary || {};\nconst firstKey = Object.keys(binary)[0];\nconst file = firstKey ? binary[firstKey] : null;\nconst fileSize = Number(file?.fileSize || file?.fileSizeBytes || 0);\nconst MIN_FILE_SIZE = 50000;\nconst minDuration = Number(item.json.min_duration_seconds || 15);\nconst reportedDuration = Number(item.json.video_duration_seconds || item.json.audio_duration_seconds || item.json.duration_seconds || 0);\nconst hasDurationMetric = Number.isFinite(reportedDuration) && reportedDuration > 0;\nconst isDurationValid = hasDurationMetric ? reportedDuration >= minDuration : fileSize > MIN_FILE_SIZE;\nconst downloadUrlExists = Boolean(item.json.download_url);\nconst isValid = downloadUrlExists && fileSize > MIN_FILE_SIZE && isDurationValid;\nconst reasons = [];\nif (!downloadUrlExists) reasons.push('missing download_url');\nif (!(fileSize > MIN_FILE_SIZE)) reasons.push(`file_size=${fileSize} < min ${MIN_FILE_SIZE}`);\nif (hasDurationMetric && !isDurationValid) reasons.push(`reported_duration=${reportedDuration} < min_duration=${minDuration}`);\nreturn [{ json: { ...item.json, file_size: fileSize, duration_seconds: hasDurationMetric ? reportedDuration : null, validation_status: isValid ? 'passed' : 'failed_validation', validation_reason: isValid ? '' : reasons.join('; ') || 'download validation failed' }, binary: item.binary }];"
+      },
+      "id": "50cf4d41-8a7f-4381-bd4f-a61dd7c6d108",
+      "name": "Validate Downloaded Video",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.validation_status }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "passed"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "12e0e349-cd41-43d8-8090-d8a0b4068109",
+      "name": "Video Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1640,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.GOOGLE_SHEETS_DOCUMENT_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "History"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "created_at": "={{ $now.toISO() }}",
+            "job_id": "={{ $json.job_id }}",
+            "content_hash": "={{ $json.content_hash || '' }}",
+            "videoSubject": "={{ $json.videoSubject || '' }}",
+            "best_title": "={{ $json.best_title || $json.title || '' }}",
+            "channel": "={{ $json.channel }}",
+            "status": "failed_validation",
+            "youtube_video_id": "",
+            "error_reason": "={{ $json.validation_reason }}"
+          },
+          "matchingColumns": [
+            "job_id"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "c0bcb0d6-a9ba-4dd9-9391-baa4170b4110",
+      "name": "Record Validation Failure",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1880,
+        380
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://discord.com/api/v10/channels/' + $json.discord_channel_id + '/messages' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bot ' + $json.discord_bot_token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ embeds: [{ title: '⚠️ Vídeo No Válido', color: 16744256, fields: [ { name: 'Título', value: $json.best_title || $json.title || 'n/a', inline: false }, { name: 'Job ID', value: $json.job_id || '?', inline: true }, { name: 'Tamaño', value: Math.round(($json.file_size || 0) / 1024) + ' KB', inline: true }, { name: 'Razón', value: ($json.validation_reason || '?').substring(0, 200), inline: false } ], timestamp: new Date().toISOString(), footer: { text: 'MoneyPrinter · Validación' } }] }) }}",
+        "options": { "response": { "response": { "neverError": true } } }
+      },
+      "id": "6bc02159-1824-437e-ac04-192246a9f111",
+      "name": "Discord Validation Failed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2120,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "yt-1",
+              "name": "finalDescription",
+              "value": "={{ [$json.description || '', $json.cta || '', Array.isArray($json.hashtags) ? $json.hashtags.join(' ') : ($json.hashtags || '')].filter(Boolean).join('\\n\\n') }}",
+              "type": "string"
+            },
+            {
+              "id": "yt-2",
+              "name": "best_title",
+              "value": "={{ $json.best_title || $json.title || 'Untitled Short' }}",
+              "type": "string"
+            },
+            {
+              "id": "yt-3",
+              "name": "tags_csv",
+              "value": "={{ $json.tags_csv || (Array.isArray($json.tags) ? $json.tags.join(',') : '') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "7be37364-c067-48d6-88a5-a0e734922112",
+      "name": "Prepare YouTube Metadata",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1880,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $json.best_title }}",
+        "regionCode": "US",
+        "categoryId": "={{ $json.category || '23' }}",
+        "options": {
+          "description": "={{ $json.finalDescription }}",
+          "privacyStatus": "private",
+          "tags": "={{ $json.tags_csv }}"
+        }
+      },
+      "id": "1e9643df-e608-45ea-a4a3-feeff785e113",
+      "name": "Upload to YouTube",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        2120,
+        120
+      ],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "YouTube account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 300000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const upload = $input.first();\nconst original = $('Prepare YouTube Metadata').first().json;\nreturn [{ json: { ...original, ...upload.json, upload_response: upload.json } }];"
+      },
+      "id": "725792de-3a0e-43e7-b6be-21c6d968cb57",
+      "name": "Rehydrate Upload Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2360,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "exists"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "88c24411-2549-4e20-bd8d-8894ea1fe114",
+      "name": "Upload Successful?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2600,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.GOOGLE_SHEETS_DOCUMENT_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "History"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "created_at": "={{ $now.toISO() }}",
+            "job_id": "={{ $json.job_id }}",
+            "content_hash": "={{ $json.content_hash || '' }}",
+            "videoSubject": "={{ $json.videoSubject || '' }}",
+            "best_title": "={{ $json.best_title || $json.title || '' }}",
+            "channel": "={{ $json.channel }}",
+            "status": "published",
+            "youtube_video_id": "={{ $json.id }}",
+            "error_reason": ""
+          },
+          "matchingColumns": [
+            "job_id"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "a85d409e-8715-47c2-a728-a49f6e01f115",
+      "name": "Record Published",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2840,
+        40
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://discord.com/api/v10/channels/' + $json.discord_channel_id + '/messages' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bot ' + $json.discord_bot_token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ embeds: [{ title: '🎬 ¡Short Publicado!', color: 5763719, url: 'https://youtube.com/shorts/' + $json.id, fields: [ { name: 'Título', value: $json.best_title || 'n/a', inline: false }, { name: 'YouTube ID', value: $json.id || '?', inline: true }, { name: 'Job ID', value: $json.job_id || '?', inline: true }, { name: 'Duración', value: $json.duration_seconds ? $json.duration_seconds + 's' : 'n/a', inline: true }, { name: 'Link', value: '[Ver en YouTube](https://youtube.com/shorts/' + $json.id + ')', inline: false } ], timestamp: new Date().toISOString(), footer: { text: 'MoneyPrinter · YouTube' } }] }) }}",
+        "options": { "response": { "response": { "neverError": true } } }
+      },
+      "id": "308f6d3f-1fcd-4fda-8cfc-6f8b77441116",
+      "name": "Discord Upload Success",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3080,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $env.GOOGLE_SHEETS_DOCUMENT_ID }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "History"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "created_at": "={{ $now.toISO() }}",
+            "job_id": "={{ $json.job_id }}",
+            "content_hash": "={{ $json.content_hash || '' }}",
+            "videoSubject": "={{ $json.videoSubject || '' }}",
+            "best_title": "={{ $json.best_title || $json.title || '' }}",
+            "channel": "={{ $json.channel }}",
+            "status": "youtube_upload_failed",
+            "youtube_video_id": "",
+            "error_reason": "={{ $json.message || $json.error || 'YouTube node did not return a video id' }}"
+          },
+          "matchingColumns": [
+            "job_id"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "5cac5465-4af7-4bd2-b10f-0a165b999117",
+      "name": "Record Upload Failure",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2840,
+        220
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://discord.com/api/v10/channels/' + $json.discord_channel_id + '/messages' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bot ' + $json.discord_bot_token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ embeds: [{ title: '❌ YouTube Upload Falló', color: 15548997, fields: [ { name: 'Título', value: $json.best_title || 'n/a', inline: false }, { name: 'Job ID', value: $json.job_id || '?', inline: true }, { name: 'Error', value: ($json.message || $json.error || '?').substring(0, 200), inline: false } ], timestamp: new Date().toISOString(), footer: { text: 'MoneyPrinter · YouTube' } }] }) }}",
+        "options": { "response": { "response": { "neverError": true } } }
+      },
+      "id": "925ec62a-3ec5-46fd-9bd0-7cd563581118",
+      "name": "Discord Upload Failed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3080,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://discord.com/api/v10/channels/' + $json.discord_channel_id + '/messages' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bot ' + $json.discord_bot_token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ embeds: [{ title: '🚫 Webhook Inválido', color: 10038562, fields: [ { name: 'Error', value: $json.validation_error || 'unknown', inline: false } ], timestamp: new Date().toISOString(), footer: { text: 'MoneyPrinter · Security' } }] }) }}",
+        "options": { "response": { "response": { "neverError": true } } }
+      },
+      "id": "3e3f58f9-40bd-458f-b240-8dbb5e87a119",
+      "name": "Discord Invalid Payload",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        920,
+        520
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Completion Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Webhook Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Webhook Payload": {
+      "main": [
+        [
+          {
+            "node": "Payload Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Payload Valid?": {
+      "main": [
+        [
+          {
+            "node": "Render Completed?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Discord Invalid Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Completed?": {
+      "main": [
+        [
+          {
+            "node": "Download Video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Render Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Render Failure": {
+      "main": [
+        [
+          {
+            "node": "Discord Render Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video": {
+      "main": [
+        [
+          {
+            "node": "Validate Downloaded Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Downloaded Video": {
+      "main": [
+        [
+          {
+            "node": "Video Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video Valid?": {
+      "main": [
+        [
+          {
+            "node": "Prepare YouTube Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Validation Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Validation Failure": {
+      "main": [
+        [
+          {
+            "node": "Discord Validation Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare YouTube Metadata": {
+      "main": [
+        [
+          {
+            "node": "Upload to YouTube",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to YouTube": {
+      "main": [
+        [
+          {
+            "node": "Rehydrate Upload Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rehydrate Upload Result": {
+      "main": [
+        [
+          {
+            "node": "Upload Successful?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Successful?": {
+      "main": [
+        [
+          {
+            "node": "Record Published",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Upload Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Published": {
+      "main": [
+        [
+          {
+            "node": "Discord Upload Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Upload Failure": {
+      "main": [
+        [
+          {
+            "node": "Discord Upload Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "binaryMode": "separate"
+  },
+  "versionId": "v3-completion-discord-2026",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "ytCompletionWebhookV3",
+  "tags": []
+}

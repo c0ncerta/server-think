@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8081:80"
+    volumes:
+      - .:/var/www/html
+      - ./database:/var/www/html/database
+    environment:
+      - APP_ENV=production
+    restart: always
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=eyJhIjoiZDBhYWVhYWVlY2IzOGJkODRlMzlmNWMyYzA5OWU2ZTAiLCJ0IjoiYzI5ODYwMTctN2RjYy00YzYyLTgwNjQtMTBkNjVjZjhiNThhIiwicyI6Ik4ySTNOMkl3TTJZdE9EWmlNaTAwWW1JMExXRTRORFV0T0RjM1pUY3lNVGMyTXpreiJ9
+    restart: always
+

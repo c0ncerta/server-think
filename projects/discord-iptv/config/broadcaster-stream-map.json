@@ -1,0 +1,38 @@
+{
+  "broadcasters": [
+    {
+      "name": "DAZN LaLiga",
+      "selectionPriority": 1,
+      "streams": [
+        { "streamId": "1887858", "label": "DAZN LaLiga", "quality": "main", "priority": 1 }
+      ],
+      "aliases": ["DAZN La Liga", "ES: DAZN LALIGA HD", "DAZN LALIGA"]
+    },
+    {
+      "name": "Teledeporte",
+      "selectionPriority": 5,
+      "streams": [
+        { "streamId": "839925", "label": "Teledeporte", "quality": "main", "priority": 1 }
+      ],
+      "aliases": ["ES: TELEDEPORTE HD", "Teledeporte HD"]
+    },
+    {
+      "name": "Movistar Liga de Campeones",
+      "selectionPriority": 1,
+      "streams": [
+        { "streamId": "1302881", "label": "M+ Liga de Campeones 1 HEVC", "quality": "hevc", "priority": 1 },
+        { "streamId": "1302305", "label": "M+ Liga de Campeones 1 HD", "quality": "backup", "priority": 2 }
+      ],
+      "secondaryStreams": [
+        { "streamId": "1302266", "label": "M+ Liga de Campeones 2", "quality": "main", "priority": 1 }
+      ],
+      "aliases": [
+        "M+ Liga de Campeones",
+        "M+ Liga de Capeones",
+        "M+ Liga de Campeones 1",
+        "M.LALIGA DE CAMPEONES 1",
+        "Liga de Campeones por M+"
+      ]
+    }
+  ]
+}

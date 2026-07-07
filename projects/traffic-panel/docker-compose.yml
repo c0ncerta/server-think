@@ -1,0 +1,40 @@
+services:
+  traffic-panel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APUESTA_API_INTERNAL_BASE_URL: ${APUESTA_API_INTERNAL_BASE_URL:-http://apuesta-api:8000}
+        INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-}
+        TRAFFIC_PANEL_SITES: ${TRAFFIC_PANEL_SITES:-apuesta:Apuesta}
+        TRAFFIC_PANEL_BASIC_AUTH_USERNAME: ${TRAFFIC_PANEL_BASIC_AUTH_USERNAME:-}
+        TRAFFIC_PANEL_BASIC_AUTH_PASSWORD: ${TRAFFIC_PANEL_BASIC_AUTH_PASSWORD:-}
+    container_name: traffic-panel
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_BASE_URL: ${APUESTA_API_INTERNAL_BASE_URL:-http://apuesta-api:8000}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-}
+      TRAFFIC_PANEL_SITES: ${TRAFFIC_PANEL_SITES:-apuesta:Apuesta}
+      TRAFFIC_PANEL_BASIC_AUTH_USERNAME: ${TRAFFIC_PANEL_BASIC_AUTH_USERNAME:-}
+      TRAFFIC_PANEL_BASIC_AUTH_PASSWORD: ${TRAFFIC_PANEL_BASIC_AUTH_PASSWORD:-}
+    ports:
+      - "127.0.0.1:${TRAFFIC_PANEL_PORT:-3100}:3000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    networks:
+      - apuesta-internal
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then((res) => process.exit(res.status < 500 ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  apuesta-internal:
+    external: true

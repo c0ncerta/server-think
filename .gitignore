@@ -1,0 +1,26 @@
+# Real secrets stay on the ThinkPad, not in GitHub backup.
+.env
+.env.*
+!.env.example
+!*.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.*
+
+# Generated dependencies and build output.
+node_modules/
+.next/
+dist/
+build/
+coverage/
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# OS/editor metadata.
+.DS_Store
+._*

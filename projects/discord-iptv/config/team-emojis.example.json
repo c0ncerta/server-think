@@ -1,0 +1,49 @@
+[
+  {
+    "team": "FC Barcelona",
+    "emoji": "<:barca:123456789012345678>",
+    "aliases": ["Barcelona"]
+  },
+  {
+    "team": "Atlético Madrid",
+    "emoji": "<:atleti:234567890123456789>",
+    "aliases": ["Atletico Madrid"]
+  },
+  {
+    "team": "Real Madrid",
+    "emoji": "<:realmadrid:345678901234567890>"
+  },
+  {
+    "team": "Girona FC",
+    "emoji": "<:girona:456789012345678901>",
+    "aliases": ["Girona"]
+  },
+  {
+    "team": "Villarreal CF",
+    "emoji": "<:villarreal:567890123456789012>",
+    "aliases": ["Villarreal"]
+  },
+  {
+    "team": "Paris Saint-Germain",
+    "emoji": "<:psg:678901234567890123>",
+    "aliases": ["PSG"]
+  },
+  {
+    "team": "Liverpool",
+    "emoji": "<:liverpool:789012345678901234>"
+  },
+  {
+    "team": "FC Bayern München",
+    "emoji": "<:bayern:890123456789012345>",
+    "aliases": ["Bayern Munich", "Bayern Munchen"]
+  },
+  {
+    "team": "Arsenal",
+    "emoji": "<:arsenal:901234567890123456>"
+  },
+  {
+    "team": "Sporting CP",
+    "emoji": "<:sporting:123456789098765432>",
+    "aliases": ["Sporting"]
+  }
+]

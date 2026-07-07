@@ -1,0 +1,18 @@
+{
+  "events": [
+    {
+      "id": "la-isla-de-las-tentaciones",
+      "title": "La Isla de las Tentaciones",
+      "displayTitle": "La Isla de las Tentaciones",
+      "dayOfWeek": "lunes",
+      "time": "21:45",
+      "timeZone": "Europe/Madrid",
+      "streamIds": ["840232"],
+      "preferredSlot": "primary",
+      "enabled": true,
+      "category": "Programas",
+      "channelName": "La Isla de las Tentaciones",
+      "broadcasterName": "Telecinco"
+    }
+  ]
+}

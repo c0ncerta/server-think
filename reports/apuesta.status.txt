@@ -1,0 +1,69 @@
+ M apps/api/app/core/scheduler.py
+ M apps/api/app/core/settings.py
+ M apps/api/app/dependencies.py
+ M apps/api/app/main.py
+ M apps/api/app/providers/football_data_provider.py
+ M apps/api/app/providers/oddspapi_provider.py
+ M apps/api/app/providers/sportmonks_provider.py
+ M apps/api/app/providers/the_odds_api_provider.py
+ M apps/api/app/routers/admin.py
+ M apps/api/app/schemas/__init__.py
+ M apps/api/app/schemas/common.py
+ M apps/api/app/schemas/ingest.py
+ M apps/api/app/services/ingest_service.py
+ M apps/api/app/services/odds_mapping_debug_service.py
+ M apps/api/app/services/scheduler_runtime.py
+ M apps/api/app/worker.py
+ M apps/api/scripts/run_refresh_job.py
+ M apps/api/scripts/seed_demo.py
+ M apps/api/tests/test_ingest_service_diagnostics.py
+ M apps/api/tests/test_oddspapi_provider.py
+ M apps/api/tests/test_scheduler_defaults.py
+ M apps/api/tests/test_the_odds_api_provider.py
+ M apps/web/app/bet-slip/page.tsx
+ M apps/web/app/calendar/page.tsx
+ M apps/web/app/dashboard/page.tsx
+ M apps/web/app/evaluation-reports/page.tsx
+ M apps/web/app/globals.css
+ M apps/web/app/match-analysis/page.tsx
+ M apps/web/app/odds-manual/page.tsx
+ M apps/web/components/AppShell.tsx
+ M apps/web/components/calendar/DayModal.tsx
+ M apps/web/components/calendar/MatchDetailModal.tsx
+ M apps/web/components/icons.tsx
+ M apps/web/components/mobile/ContextualAccessories.tsx
+ M apps/web/lib/api.ts
+ M apps/web/lib/constants.test.ts
+ M apps/web/lib/constants.ts
+ M apps/web/lib/format.ts
+ M packages/shared/types.ts
+?? .env.backup.20260430-195451
+?? .env.backup.worldcup-20260602-183328
+?? .env.bak
+?? .env.bak.20260319_011351
+?? .env.bak.20260319_011605
+?? .env.save
+?? apps/api/app/routers/tournaments.py
+?? apps/api/app/schemas/tournaments.py
+?? apps/web/app/._globals.css
+?? apps/web/app/bet-slip/._page.tsx
+?? apps/web/app/calendar/._page.tsx
+?? apps/web/app/evaluation-reports/._page.tsx
+?? apps/web/app/match-analysis/._page.tsx
+?? apps/web/app/odds-manual/._page.tsx
+?? apps/web/app/tournaments/
+?? apps/web/components/calendar/._DayModal.tsx
+?? apps/web/components/calendar/._MatchDetailModal.tsx
+?? apps/web/components/mobile/._ContextualAccessories.tsx
+?? apps/web/components/ui/._LiquidActivePill.tsx
+?? apps/web/components/ui/._LiquidContentTransition.tsx
+?? apps/web/components/ui/LiquidActivePill.tsx
+?? apps/web/components/ui/LiquidContentTransition.tsx
+?? apps/web/lib/._team-logos.test.ts
+?? apps/web/lib/._team-logos.ts
+?? apps/web/lib/team-logos.test.ts
+?? apps/web/lib/team-logos.ts
+?? apps/web/public/logos/._fifa-world-cup-2026.svg
+?? apps/web/public/logos/fifa-world-cup-2026.svg
+?? apps/web/public/logos/teams/
+?? apps/web/public/logos/world-cup.svg

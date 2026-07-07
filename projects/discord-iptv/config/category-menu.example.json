@@ -1,0 +1,24 @@
+{
+  "groups": [
+    {
+      "groupId": "deportes",
+      "label": "Deportes",
+      "enabled": true,
+      "order": 1,
+      "categories": [
+        {
+          "categoryId": "870",
+          "label": "M+ LaLiga VIP",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "categoryId": "553",
+          "label": "M+ Liga de Campeones VIP",
+          "enabled": true,
+          "order": 2
+        }
+      ]
+    }
+  ]
+}

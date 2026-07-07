@@ -1,0 +1,2 @@
+143144904	git/pkgvault/web/node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node
+142999600	git/pkgvault/web/node_modules/@next/swc-linux-x64-musl/next-swc.linux-x64-musl.node

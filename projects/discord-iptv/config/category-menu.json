@@ -1,0 +1,106 @@
+{
+  "groups": [
+    {
+      "groupId": "deporte",
+      "label": "Deporte",
+      "enabled": true,
+      "order": 1,
+      "categories": [
+        { "categoryId": "870", "label": "ES| M+ LALIGA VIP", "enabled": true, "order": 1 },
+        { "categoryId": "553", "label": "ES| M+ LIGA DE CAMPEONES VIP", "enabled": true, "order": 2 },
+        { "categoryId": "1738", "label": "ES| M+ LIGA DE CAMPEONES (BK)", "enabled": true, "order": 3 },
+        { "categoryId": "552", "label": "ES| DAZN LALIGA VIP", "enabled": true, "order": 4 },
+        { "categoryId": "1286", "label": "ES| DAZN ESPANA VIP", "enabled": true, "order": 5 },
+        { "categoryId": "1958", "label": "ES| DAZN EXCLUSIVE HD/RAW", "enabled": true, "order": 6 },
+        { "categoryId": "2054", "label": "ES| DAZN ACB PPV", "enabled": true, "order": 7 },
+        { "categoryId": "1601", "label": "ES| COPA DEL REY VIP", "enabled": true, "order": 8 },
+        { "categoryId": "1232", "label": "ES| LALIGA REPLAY VIP", "enabled": true, "order": 9 },
+        { "categoryId": "1616", "label": "ES| LALIGA+ PPV VIP", "enabled": true, "order": 10 },
+        { "categoryId": "2045", "label": "ES| LALIGA+ PPV", "enabled": true, "order": 11 },
+        { "categoryId": "1490", "label": "ES| TV FOOTBALL PPV", "enabled": true, "order": 12 },
+        { "categoryId": "2044", "label": "ES| RFEF PPV", "enabled": true, "order": 13 },
+        { "categoryId": "2266", "label": "ES| MLS PPV", "enabled": true, "order": 14 },
+        { "categoryId": "1287", "label": "ES| MOVISTAR DEPORTES VIP", "enabled": true, "order": 15 },
+        { "categoryId": "1291", "label": "ES| OTROS DEPORTES VIP", "enabled": true, "order": 16 },
+        { "categoryId": "1290", "label": "ES| M+ VAMOS VIP", "enabled": true, "order": 17 }
+      ]
+    },
+    {
+      "groupId": "operadoras",
+      "label": "Operadoras",
+      "enabled": true,
+      "order": 2,
+      "categories": [
+        { "categoryId": "1311", "label": "ES| PRIME RAW 60FPS", "enabled": true, "order": 1 },
+        { "categoryId": "2050", "label": "ES| ATRES PLAYER RAW", "enabled": true, "order": 2 },
+        { "categoryId": "2128", "label": "ES| TELEFONICA RAW", "enabled": true, "order": 3 },
+        { "categoryId": "2108", "label": "ES| ORANGE RAW", "enabled": true, "order": 4 },
+        { "categoryId": "2107", "label": "ES| ORANGE SPORTS RAW", "enabled": true, "order": 5 },
+        { "categoryId": "2110", "label": "ES| VODAFONE RAW", "enabled": true, "order": 6 },
+        { "categoryId": "2109", "label": "ES| VODAFONE SPORTS RAW", "enabled": true, "order": 7 },
+        { "categoryId": "2112", "label": "ES| MOVISTAR RAW", "enabled": true, "order": 8 },
+        { "categoryId": "2113", "label": "ES| MOVISTAR SPORT RAW", "enabled": true, "order": 9 },
+        { "categoryId": "1781", "label": "ES| TIVIFY HD", "enabled": true, "order": 10 },
+        { "categoryId": "1336", "label": "ES| TIVIFY GOLD", "enabled": true, "order": 11 },
+        { "categoryId": "2126", "label": "ES| RAKUTEN TV RAW", "enabled": true, "order": 12 }
+      ]
+    },
+    {
+      "groupId": "tv-espana",
+      "label": "TV Espana",
+      "enabled": true,
+      "order": 3,
+      "categories": [
+        { "categoryId": "608", "label": "ES| TDT ESPANA VIP", "enabled": true, "order": 1 },
+        { "categoryId": "549", "label": "ES| TDT PREMIUM VIP", "enabled": true, "order": 2 },
+        { "categoryId": "42", "label": "ES| INFANTIL VIP", "enabled": true, "order": 3 },
+        { "categoryId": "2025", "label": "ES| 24/7 ESPANA VIP", "enabled": true, "order": 4 }
+      ]
+    },
+    {
+      "groupId": "cine-series",
+      "label": "Cine y Series",
+      "enabled": true,
+      "order": 4,
+      "categories": [
+        { "categoryId": "550", "label": "ES| M+ CINE VIP", "enabled": true, "order": 1 },
+        { "categoryId": "2027", "label": "ES| NETFLIX ORIGINALS RAW", "enabled": true, "order": 2 },
+        { "categoryId": "2028", "label": "ES| MOVISTAR+ ESTRENOS RAW", "enabled": true, "order": 3 },
+        { "categoryId": "2029", "label": "ES| MOVISTAR+ SERIES RAW", "enabled": true, "order": 4 },
+        { "categoryId": "1355", "label": "ES| MAX PPV", "enabled": true, "order": 5 },
+        { "categoryId": "2219", "label": "ES| MAX PPV VIP", "enabled": true, "order": 6 }
+      ]
+    },
+    {
+      "groupId": "uhd-extra",
+      "label": "UHD y Extra",
+      "enabled": true,
+      "order": 5,
+      "categories": [
+        { "categoryId": "662", "label": "4K| UHD 3840P", "enabled": true, "order": 1 },
+        { "categoryId": "1210", "label": "4K| RELAX UHD 3840P", "enabled": true, "order": 2 },
+        { "categoryId": "2032", "label": "8K| SPORT ON AIR", "enabled": true, "order": 3 },
+        { "categoryId": "2099", "label": "ES| VIX PPV 8K", "enabled": true, "order": 4 },
+        { "categoryId": "1982", "label": "ES| VIX PPV", "enabled": true, "order": 5 }
+      ]
+    },
+    {
+      "groupId": "internacional",
+      "label": "Internacional",
+      "enabled": true,
+      "order": 6,
+      "categories": [
+        { "categoryId": "1989", "label": "IT| PRIME RAW 60FPS", "enabled": true, "order": 1 },
+        { "categoryId": "412", "label": "AR| BEIN OD PLATINUM 4K", "enabled": true, "order": 2 },
+        { "categoryId": "1655", "label": "AR| BEIN ENTERTAINMENT NM", "enabled": true, "order": 3 },
+        { "categoryId": "1126", "label": "AR| BEIN ENTERTAINMENT SS", "enabled": true, "order": 4 },
+        { "categoryId": "411", "label": "AR| BEIN ENTERTAINMENT 4K", "enabled": true, "order": 5 },
+        { "categoryId": "1750", "label": "AR| BEIN ENTERTAINMENT F", "enabled": true, "order": 6 },
+        { "categoryId": "2004", "label": "AR| BEIN ENTERTAINMENT BE", "enabled": true, "order": 7 },
+        { "categoryId": "395", "label": "AR| NETFLIX MOVIES 4K", "enabled": true, "order": 8 },
+        { "categoryId": "556", "label": "AR| NETFLIX SERIES 4K", "enabled": true, "order": 9 },
+        { "categoryId": "336", "label": "AR| BOX OFFICE 4K", "enabled": true, "order": 10 }
+      ]
+    }
+  ]
+}

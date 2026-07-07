@@ -1,0 +1,66 @@
+{$CADDY_SITE_ADDRESSES::80} {
+  encode zstd gzip
+
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Permissions-Policy "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+    Cross-Origin-Opener-Policy "same-origin"
+    Cross-Origin-Resource-Policy "same-site"
+    -Server
+  }
+
+  @static_assets {
+    path *.css *.js *.mjs *.png *.jpg *.jpeg *.gif *.svg *.ico *.webp *.woff *.woff2
+  }
+  header @static_assets Cache-Control "public, max-age=31536000, immutable"
+
+  @admin_gate {
+    path /admin-gate /admin-gate/*
+  }
+
+  @admin_perimeter {
+    path /acceso /acceso/* /ajustes /ajustes/* /evaluation-reports /evaluation-reports/* /ingest-observability /ingest-observability/* /odds-manual /odds-manual/* /odds-mapping-debug /odds-mapping-debug/* /pipeline-verification /pipeline-verification/* /api/auth/admin-token /api/auth/admin-token/* /api/v1/auth /api/v1/auth/*
+  }
+
+  # The browser can only send one Authorization header. Keep Basic Auth on the
+  # perimeter pages and the admin-token minting endpoint, but let the signed
+  # Bearer token reach the backend on protected API routes.
+  @admin_bearer_api {
+    path /api/v1/admin /api/v1/admin/* /api/v1/manual-odds /api/v1/manual-odds/* /api/v1/team-map /api/v1/team-map/*
+  }
+
+  handle @admin_gate {
+    basic_auth {
+      {$ADMIN_GATE_USERNAME} {$ADMIN_GATE_BCRYPT_HASH}
+    }
+    rewrite * /acceso
+    reverse_proxy web:3000 {
+      header_up X-Admin-Gate perimeter
+      header_up X-Forwarded-For {http.request.remote.host}
+    }
+  }
+
+  handle @admin_perimeter {
+    basic_auth {
+      {$ADMIN_GATE_USERNAME} {$ADMIN_GATE_BCRYPT_HASH}
+    }
+    reverse_proxy web:3000 {
+      header_up X-Admin-Gate perimeter
+      header_up X-Forwarded-For {http.request.remote.host}
+    }
+  }
+
+  handle @admin_bearer_api {
+    reverse_proxy web:3000 {
+      header_up X-Admin-Gate perimeter
+      header_up X-Forwarded-For {http.request.remote.host}
+    }
+  }
+
+  handle {
+    reverse_proxy web:3000
+  }
+}

@@ -1,0 +1,24 @@
+services:
+  postgres:
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+
+  api:
+    environment:
+      API_DOCS_ENABLED: ${API_DOCS_ENABLED:-true}
+      AUTO_REFRESH_ON_START: "false"
+      SCHEDULER_ENABLED: "false"
+    ports:
+      - "8000:8000"
+    read_only: false
+    tmpfs: !reset []
+
+  web:
+    ports:
+      - "3000:3000"
+    read_only: false
+    tmpfs: !reset []
+
+  caddy:
+    profiles:
+      - prod-only

@@ -1,0 +1,633 @@
+================================================================================
+             APUESTA PRO — DOCUMENTACIÓN TÉCNICA COMPLETA
+                   Sistema de Value Betting para Fútbol
+================================================================================
+
+Fecha: Marzo 2026
+Stack: Python (FastAPI) + Next.js (React) + PostgreSQL + Docker
+
+
+================================================================================
+ 1. VISIÓN GENERAL DEL PROYECTO
+================================================================================
+
+Apuesta Pro es un sistema operacional de value betting para fútbol que:
+
+  • Ingesta datos de partidos reales (resultados, calendarios, jornadas) desde
+    la API de football-data.org (LaLiga, Champions League, Europa League).
+
+  • Ingesta cuotas de casas de apuestas (Stake, Winamax) desde odds-api.io
+    y permite la entrada manual de cuotas.
+
+  • Ingesta datos de Expected Goals (xG) desde Understat.com para alimentar
+    los modelos predictivos.
+
+  • Modela probabilidades de cada partido mediante distribución de Poisson
+    bivariada independiente, calibrada con xG rolling (EMA o SMA) de los
+    últimos N partidos de cada equipo.
+
+  • Evalúa oportunidades de value bet en 5 mercados diferentes:
+    Over/Under 1.5, 2.5 y 3.5 goles, Resultado 1X2, y Ambos Marcan (BTTS).
+
+  • Calcula stakes recomendados mediante Kelly Criterion fraccional,
+    con tope (cap) configurable, aplicado sobre un bankroll definido.
+
+  • Muestra todo en un dashboard web moderno con calendario mensual (con
+    escudos de equipos), página de value bets y análisis multi-mercado.
+
+
+================================================================================
+ 2. ARQUITECTURA Y JERARQUÍA DE CARPETAS
+================================================================================
+
+apuesta/
+├── docker-compose.yml            # Orquestación de los 3 contenedores
+├── .env                          # Variables de entorno (API keys, DB, etc.)
+│
+├── apps/
+│   ├── api/                      # BACKEND — Python/FastAPI
+│   │   ├── Dockerfile            # Imagen Python 3.12 slim
+│   │   ├── requirements.txt      # Dependencias pip
+│   │   ├── alembic.ini           # Configuración Alembic (migraciones)
+│   │   ├── alembic/
+│   │   │   ├── env.py            # Entorno de migraciones
+│   │   │   └── versions/
+│   │   │       └── 0001_initial.py  # Migración: crea todas las tablas
+│   │   ├── app/
+│   │   │   ├── main.py           # Punto de entrada FastAPI
+│   │   │   ├── database.py       # Motor SQLAlchemy + SessionLocal
+│   │   │   ├── dependencies.py   # Inyección de dependencias (singletons)
+│   │   │   ├── models.py         # 8 modelos ORM (Team, Match, Odds, etc.)
+│   │   │   ├── schemas.py        # Schemas Pydantic para la API REST
+│   │   │   ├── utils.py          # Utilidades (conversión UTC, etc.)
+│   │   │   ├── core/
+│   │   │   │   ├── settings.py   # Configuración centralizada (Pydantic)
+│   │   │   │   └── rate_limiter.py # Rate limiter thread-safe
+│   │   │   ├── providers/
+│   │   │   │   ├── football_data_provider.py  # football-data.org API
+│   │   │   │   ├── odds_api_io_provider.py    # odds-api.io API
+│   │   │   │   └── understat_provider.py      # Understat xG scraper
+│   │   │   ├── services/
+│   │   │   │   ├── ingest_service.py    # Orquesta toda la ingesta
+│   │   │   │   ├── mapping_service.py   # Resolución de nombres de equipos
+│   │   │   │   ├── modeling_service.py  # Modelo Poisson + probabilidades
+│   │   │   │   └── valuebet_service.py  # Cálculo de value bets + Kelly
+│   │   │   └── routers/
+│   │   │       ├── health.py          # GET /health
+│   │   │       ├── calendar.py        # GET /api/v1/calendar
+│   │   │       ├── value_bets.py      # GET /api/v1/value-bets
+│   │   │       ├── match_analysis.py  # GET /api/v1/match-analysis
+│   │   │       ├── admin.py          # POST /api/v1/admin/refresh + /status
+│   │   │       ├── manual_odds.py    # POST /api/v1/manual-odds
+│   │   │       └── team_map.py       # CRUD de team mappings
+│   │   ├── scripts/
+│   │   │   └── seed_demo.py     # Seed de datos demo (bankroll, etc.)
+│   │   └── tests/
+│   │       └── test_valuebet_service.py  # 17 tests unitarios
+│   │
+│   └── web/                      # FRONTEND — Next.js 14 (App Router)
+│       ├── Dockerfile            # Imagen Node 20 Alpine
+│       ├── package.json          # Dependencias npm
+│       ├── next.config.js        # Config Next.js (imágenes remotas, etc.)
+│       ├── tailwind.config.ts    # Tema oscuro personalizado
+│       ├── app/
+│       │   ├── layout.tsx        # Layout raíz (RootLayout + AppShell)
+│       │   ├── globals.css       # Estilos globales (gradientes, fuente)
+│       │   ├── providers.tsx     # QueryClientProvider (TanStack Query)
+│       │   ├── page.tsx          # Redirect → /calendar
+│       │   ├── calendar/page.tsx     # Calendario mensual grid + escudos
+│       │   ├── value-bets/page.tsx   # Tabla de value bets por mercado
+│       │   ├── match-analysis/page.tsx # Análisis multi-mercado comparado
+│       │   └── odds-manual/page.tsx  # Formulario de entrada manual
+│       ├── components/
+│       │   ├── AppShell.tsx      # Sidebar + header + botón Refresh
+│       │   ├── BetCard.tsx       # Tarjeta reutilizable de apuesta
+│       │   └── ErrorBoundary.tsx # Captura de errores React
+│       └── lib/
+│           ├── api.ts            # Funciones fetch tipadas
+│           └── constants.ts      # Competiciones, bookmakers, mercados
+│
+├── packages/
+│   └── shared/
+│       └── types.ts              # Tipos TypeScript compartidos (API contract)
+│
+└── guides/                       # Documentación Spline 3D (referencia)
+
+
+================================================================================
+ 3. STACK TECNOLÓGICO
+================================================================================
+
+BACKEND:
+  • Python 3.12 con FastAPI 0.116 (framework async/sync REST)
+  • SQLAlchemy 2.0 con declarative mapping (ORM moderno, Mapped types)
+  • Alembic 1.16 para migraciones de base de datos
+  • PostgreSQL 16 Alpine como base de datos relacional
+  • Pydantic 2.11 + pydantic-settings para validación y configuración
+  • httpx 0.28 como cliente HTTP async/sync
+  • understatapi 0.7 para scraping de xG
+  • pytest 8.4 para testing
+
+FRONTEND:
+  • Next.js 14.2 con App Router (RSC + Client Components)
+  • React 18.3
+  • TanStack Query 5.66 (react-query) para fetching y cache
+  • Tailwind CSS 3.4 con tema oscuro personalizado
+  • TypeScript 5.8 con tipos compartidos
+
+INFRAESTRUCTURA:
+  • Docker Compose con 3 servicios: postgres, api, web
+  • Volumen persistente pgdata para la base de datos
+  • CORS configurado para comunicación frontend↔backend
+  • Variables de entorno centralizadas en .env
+
+
+================================================================================
+ 4. MODELO DE DATOS (BASE DE DATOS)
+================================================================================
+
+El esquema relacional está compuesto por 8 tablas:
+
+┌─────────────────────────────────────────────────────────────┐
+│ teams                                                       │
+│──────────────────────────────────────────────────────────────
+│ id (PK), official_name (UNIQUE), aliases (JSONB),           │
+│ crest_url (TEXT nullable), created_at (TIMESTAMPTZ)         │
+│                                                             │
+│ Almacena equipos con nombre oficial, aliases alternativos   │
+│ (usado para fuzzy matching), y URL del escudo.              │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│ team_map                                                    │
+│──────────────────────────────────────────────────────────────
+│ id (PK), source (TEXT), source_name (TEXT), team_id (FK)    │
+│ UNIQUE(source, source_name)                                 │
+│                                                             │
+│ Mapea nombres de equipos por fuente. Ej: "Real Madrid" en   │
+│ odds-api.io → team_id de "Real Madrid CF" en football-data. │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│ competitions                                                │
+│──────────────────────────────────────────────────────────────
+│ id (PK), code (TEXT UNIQUE), name (TEXT)                     │
+│                                                             │
+│ PD = LaLiga, CL = Champions League, EL = Europa League.     │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│ seasons                                                     │
+│──────────────────────────────────────────────────────────────
+│ id (PK), competition_id (FK), year_start, year_end          │
+│ UNIQUE(competition_id, year_start)                          │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│ matches                                                     │
+│──────────────────────────────────────────────────────────────
+│ id (PK), external_id (UNIQUE), competition_id (FK),         │
+│ season_id (FK), kickoff_utc, status (ENUM), matchday,       │
+│ home_team_id (FK), away_team_id (FK),                       │
+│ home_goals, away_goals, home_xg, away_xg,                   │
+│ source, last_synced_at                                      │
+│                                                             │
+│ INDEX(competition_id, kickoff_utc) para consultas rápidas.  │
+│ UNIQUE(home_team_id, away_team_id, kickoff_utc).            │
+│ Almacena xG por equipo para alimentar el modelo Poisson.    │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│ odds_snapshots                                              │
+│──────────────────────────────────────────────────────────────
+│ id (PK), match_id (FK), bookmaker, market_key, selection,   │
+│ line, odds_decimal, captured_at, source                     │
+│                                                             │
+│ Cuotas obtenidas de APIs externas. Se mantienen históricos  │
+│ (snapshots) para análisis de evolución de cuotas.           │
+│ INDEX compuesto para lookups rápidos.                       │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│ odds_manual                                                 │
+│──────────────────────────────────────────────────────────────
+│ Misma estructura que odds_snapshots pero para cuotas        │
+│ introducidas manualmente por el usuario. Prioridad sobre    │
+│ las de API.                                                 │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│ bankroll                                                    │
+│──────────────────────────────────────────────────────────────
+│ id (PK), currency (TEXT), units (FLOAT)                     │
+│                                                             │
+│ Capital disponible para calcular stakes recomendados.       │
+│ Ejemplo: 1000 EUR = 1000 unidades.                          │
+└─────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+ 5. FLUJO DE DATOS — PIPELINE DE INGESTA
+================================================================================
+
+El flujo de datos sigue un patrón Provider → Service → DB:
+
+    ┌──────────────────────┐
+    │   football-data.org  │  ← Partidos, resultados, jornadas, escudos
+    └──────────┬───────────┘
+               │
+    ┌──────────────────────┐
+    │     Understat.com    │  ← Expected Goals (xG) por partido
+    └──────────┬───────────┘
+               │
+    ┌──────────────────────┐
+    │     odds-api.io      │  ← Cuotas de Stake (OU, 1X2, BTTS)
+    └──────────┬───────────┘
+               │
+               ▼
+    ┌──────────────────────┐
+    │   IngestService      │  ← Orquesta todo el pipeline
+    │  (ingest_service.py) │
+    └──────────┬───────────┘
+               │
+               ▼
+    ┌──────────────────────┐
+    │   MappingService     │  ← Resuelve/crea equipos, normaliza nombres
+    │  (mapping_service.py)│
+    └──────────┬───────────┘
+               │
+               ▼
+    ┌──────────────────────┐
+    │   PostgreSQL 16      │  ← Almacena todo persistentemente
+    └──────────────────────┘
+
+Flujo detallado:
+
+1. REFRESH MATCHES (football-data.org):
+   • Se llama a FootballDataProvider.fetch_matches(competition, season)
+   • La API devuelve todos los partidos de la temporada
+   • Para cada partido:
+     - resolve_or_create_team() busca/crea el equipo en la DB
+     - Se almacena el crest_url del equipo si viene de la API
+     - Se crea/actualiza el Match con external_id, equipos, goles, status
+   • Si es LaLiga: se ejecuta refresh de xG desde Understat
+
+2. REFRESH xG (Understat):
+   • UnderstatProvider.fetch_match_xg() scrapea datos de xG
+   • Los xG se emparejan con los Matches existentes por equipo + fecha
+   • Se actualiza match.home_xg y match.away_xg
+
+3. REFRESH ODDS (odds-api.io):
+   • Se obtienen los eventos (matches) disponibles en odds-api
+   • Para cada evento, se busca el Match correspondiente en la DB
+   • Se llama a fetch_all_odds_for_event() que consulta:
+     - Totals (OU 1.5, 2.5, 3.5)
+     - H2H (1X2 resultado)
+     - BTTS (Ambos marcan)
+   • Cada cuota se almacena como OddsSnapshot
+   • Si se recibe HTTP 429 (rate limit): se para inmediatamente
+
+4. TEAM MAPPING:
+   • Cada fuente (football-data, odds-api, understat) usa nombres distintos
+   • mapping_service.py normaliza nombres eliminando:
+     - Caracteres especiales, diacríticos
+     - Tokens de ruido: "FC", "CF", "Club", "de", etc.
+   • Busca match exacto, luego por alias, luego fuzzy match
+   • Almacena el mapping en team_map para futuras resoluciones
+
+
+================================================================================
+ 6. MODELO PREDICTIVO — POISSON BIVARIADO
+================================================================================
+
+El corazón del sistema es un modelo estadístico basado en la distribución de
+Poisson para predecir los resultados de partidos de fútbol.
+
+FUNDAMENTO TEÓRICO:
+  Los goles en fútbol se modelan bien con una distribución de Poisson porque:
+  • Son eventos discretos (0, 1, 2, 3...)
+  • Son relativamente raros en un intervalo de tiempo fijo (90 min)
+  • Son aproximadamente independientes entre sí
+
+MODELO IMPLEMENTADO:
+  P(Home = i goles, Away = j goles) = Poisson(λH, i) × Poisson(λA, j)
+
+  Donde:
+  • λH = Expected goals del equipo local
+  • λA = Expected goals del equipo visitante
+
+CÁLCULO DE λ (lambdas):
+  En modeling_service.py (líneas 131-141):
+
+  λH = max(0.1, (xGF_home_rolling + xGA_away_rolling) / 2) × HOME_ADV
+  λA = max(0.1, (xGF_away_rolling + xGA_home_rolling) / 2) / HOME_ADV
+
+  Donde:
+  • xGF_home_rolling = xG a favor del local (media móvil últimos N partidos)
+  • xGA_away_rolling = xG en contra del visitante (media móvil)
+  • HOME_ADV = factor de ventaja local (default 1.05 = +5%)
+
+MEDIA MÓVIL EXPONENCIAL (EMA):
+  Se usa EMA en vez de SMA para dar más peso a los partidos recientes:
+  
+  EMA_t = α × valor_t + (1 - α) × EMA_{t-1}
+  α = 2 / (periodo + 1)
+
+  Con ventana=8 partidos y α=0.222, los 3 últimos partidos representan
+  ~50% del peso total. Esto captura la forma reciente del equipo.
+
+MATRIZ DE SCORES:
+  Se calcula una matriz 11×11 (0-10 goles × 0-10 goles) con todas las
+  probabilidades conjuntas P(i, j). De esta matriz se derivan TODOS los
+  mercados:
+
+  • 1X2:  P(Home) = Σ P(i,j) para i > j
+          P(Draw) = Σ P(i,i)
+          P(Away) = 1 - P(Home) - P(Draw)
+
+  • O/U L: P(Over L) = Σ P(i,j) para (i+j) > L
+           P(Under L) = 1 - P(Over L)
+
+  • BTTS:  P(Yes) = Σ P(i,j) para i≥1 y j≥1
+           P(No)  = 1 - P(Yes)
+
+FALLBACK:
+  • Si un equipo no tiene suficientes datos de xG, se puede usar la media
+    de xG de la liga como fallback (configurable con XG_FALLBACK_MODE).
+
+
+================================================================================
+ 7. EVALUACIÓN DE VALUE BETS
+================================================================================
+
+Un "value bet" es una apuesta donde la probabilidad real (estimada por el
+modelo) es mayor que la probabilidad implícita en las cuotas del mercado.
+
+En valuebet_service.py:
+
+PASO 1 — EXPECTED VALUE (EV):
+  EV = P_modelo × Cuota_decimal - 1
+
+  • Si EV > 0: la apuesta tiene valor esperado positivo
+  • Ejemplo: P_modelo=0.62, Cuota=1.77 → EV = 0.62 × 1.77 - 1 = +0.0974
+
+PASO 2 — EDGE (Margen):
+  edge = P_modelo - P_implícita
+  P_implícita = 1 / Cuota_decimal
+
+  • Con eliminación del vig: se usa no_vig_from_two_sides() que normaliza
+    las probabilidades implícitas para que sumen 1.0
+
+PASO 3 — FILTRO:
+  Una oportunidad se considera value bet si:
+  • EV > 0 (valor esperado positivo)
+  • Edge ≥ 3% (margen mínimo de seguridad)
+
+PASO 4 — KELLY CRITERION (Dimensionamiento de apuesta):
+  Kelly_full = (b × p - q) / b
+  Donde: b = cuota - 1, p = P_modelo, q = 1 - p
+
+  Kelly_fraccional = min(cap, max(0, frac × Kelly_full))
+  Donde: frac = 0.25 (25% del Kelly), cap = 0.02 (máximo 2% del bankroll)
+
+  Stake_unidades = bankroll × Kelly_fraccional
+  Ejemplo: bankroll=1000€, Kelly=0.02 → stake=20€
+
+PASO 5 — CONFIANZA:
+  • HIGH:   edge ≥ 8% y P_modelo ≥ 55%
+  • MEDIUM: edge ≥ 5% o P_modelo ≥ 60%
+  • LOW:    cualquier otro caso con EV > 0
+
+MULTI-MERCADO:
+  evaluate_all_markets() evalúa TODAS las selecciones posibles:
+  • OU 1.5/2.5/3.5 Over + Under (6 selecciones)
+  • Home / Draw / Away (3 selecciones)
+  • BTTS Yes / No (2 selecciones)
+  = 11 selecciones evaluadas por partido
+
+  Solo se devuelven las que pasan filtro (EV > 0, edge ≥ 3%).
+
+
+================================================================================
+ 8. API REST — ENDPOINTS
+================================================================================
+
+Base URL: http://localhost:8000/api/v1
+
+GET /health
+  → {"status": "ok"}
+
+GET /calendar?competition=PD&from=...&to=...
+  → Lista de partidos con equipos, goles, escudos, estado.
+
+GET /value-bets?competition=PD&bookmaker=stake&market=OU_2_5
+  → Value bets filtrados para un mercado específico.
+  → Incluye: probabilidades del modelo, cuotas, EV, edge, stake recomendado.
+
+GET /match-analysis?competition=PD&bookmaker=stake
+  → Análisis multi-mercado: evalúa los 11 mercados por partido.
+  → Incluye: lambdas del modelo, oportunidades ordenadas por EV, best_bet.
+
+POST /admin/refresh
+  Body: {competitions, season, markets, refresh_matches, refresh_odds}
+  → Dispara la ingesta. Devuelve contadores + warnings de rate limit.
+
+GET /admin/status
+  → Estado de sincronización por competición.
+
+POST /manual-odds
+  → Introducción manual de cuotas (prioridad sobre API).
+
+
+================================================================================
+ 9. FRONTEND — ARQUITECTURA Y PÁGINAS
+================================================================================
+
+El frontend usa el patrón App Router de Next.js 14:
+
+COMPONENTES PRINCIPALES:
+
+  AppShell (components/AppShell.tsx):
+    • Layout con sidebar de navegación
+    • Header con fuentes de datos y botón "Refresh Data"
+    • El refresh envía los 5 mercados + 3 competiciones
+
+  Providers (app/providers.tsx):
+    • QueryClientProvider de TanStack Query
+    • Cache automático + refetch en 5 minutos
+
+PÁGINAS:
+
+  /calendar (app/calendar/page.tsx):
+    • Calendario mensual tipo grid (LUN-DOM)
+    • Escudos de equipos desde football-data.org CDN
+    • Navegación mes anterior/siguiente
+    • Resultados de partidos acabados
+    • Horarios de partidos programados
+    • Tooltips con nombres completos al hover
+    • Badges de competición coloreados (PD verde, CL azul, EL naranja)
+
+  /value-bets (app/value-bets/page.tsx):
+    • Filtros: competición, casa de apuestas, mercado
+    • Tabla con: equipos, cuotas O/U, probabilidades modelo, EV, edge, stake
+    • Estadísticas: partidos considerados, sin datos, sin cuotas
+
+  /match-analysis (app/match-analysis/page.tsx):
+    • Análisis comparativo multi-mercado por partido
+    • Muestra: lambdas del modelo, todas las oportunidades, best bet
+    • Kelly units con bankroll real
+
+  /odds-manual (app/odds-manual/page.tsx):
+    • Formulario para introducir cuotas de Winamax manualmente
+    • Las cuotas manuales tienen prioridad sobre las de API
+
+DISEÑO:
+  • Tema oscuro premium (surface #0a111f, panel #121a2b)
+  • Gradientes radiales sutiles en el fondo
+  • Fuente: Space Grotesk (Google Fonts)
+  • Tailwind CSS con colores personalizados
+  • Micro-animaciones y transiciones en hover
+
+
+================================================================================
+ 10. CONFIGURACIÓN Y VARIABLES DE ENTORNO
+================================================================================
+
+Archivo .env en la raíz del proyecto:
+
+  DATABASE_URL           = postgresql+psycopg://postgres:postgres@postgres:5432/apuesta
+  FOOTBALL_DATA_TOKEN    = (tu token de football-data.org)
+  ODDS_API_IO_KEY        = (tu API key de odds-api.io)
+
+  AUTO_REFRESH_ON_START  = false    # Auto-refresh al arrancar el API
+  DEFAULT_COMPETITIONS   = PD,CL,EL
+  DEFAULT_MARKETS        = OU_1_5,OU_2_5,OU_3_5,MATCH_RESULT,BTTS
+
+  MODEL_METHOD           = EMA      # SMA o EMA
+  MODEL_WINDOW           = 8        # Partidos para rolling xG
+  HOME_ADV               = 1.05     # Factor ventaja local (+5%)
+  LEAGUE_AVG_TOTAL_XG    = 2.6      # xG promedio liga (fallback)
+
+  KELLY_FRACTION         = 0.25     # 25% del Kelly
+  KELLY_CAP              = 0.02     # Máximo 2% del bankroll
+
+  CORS_ORIGINS           = ["http://localhost:3000"]
+  PROVIDER_RATE_LIMIT_SECONDS = 1.0  # Pausa entre llamadas API
+
+
+================================================================================
+ 11. DESPLIEGUE CON DOCKER
+================================================================================
+
+El proyecto se despliega con un solo comando:
+
+  docker compose up -d --build
+
+Esto levanta 3 contenedores:
+
+  1. apuesta-postgres (PostgreSQL 16 Alpine)
+     • Healthcheck automático (pg_isready)
+     • Volumen persistente pgdata
+
+  2. apuesta-api (Python 3.12 slim + uvicorn)
+     • Depende de postgres healthy
+     • Puerto 8000
+     • Ejecuta migraciones al arrancar
+
+  3. apuesta-web (Node 20 Alpine + Next.js)
+     • Depende de api
+     • Puerto 3000
+     • Build estático de producción
+
+
+================================================================================
+ 12. PATRONES DE DISEÑO UTILIZADOS
+================================================================================
+
+1. PATRÓN REPOSITORY/SERVICE:
+   Los providers son la capa de acceso a APIs externas (Repository).
+   Los services orquestan la lógica de negocio.
+
+2. INYECCIÓN DE DEPENDENCIAS:
+   dependencies.py usa @lru_cache para singletons.
+   FastAPI Depends() inyecta db sessions y services en routers.
+
+3. RATE LIMITING:
+   RateLimiter thread-safe con Lock para proteger APIs externas.
+   Flag rate_limited en OddsApiIOProvider para parada temprana.
+
+4. GRACEFUL DEGRADATION:
+   Si una API falla o devuelve 429:
+   • Se devuelve data parcial con warnings
+   • No se crash la aplicación
+
+5. PRIORITY CHAIN (Cuotas):
+   Manual (Winamax) > API (Stake) > Sin datos
+   valuebet_service.py primero busca manual, luego API.
+
+6. CACHE POR LOTES:
+   team_form_cache y league_avg_cache en compute_full_probabilities_batch()
+   evitan recalcular xG rolling para equipos repetidos.
+
+7. BATCH QUERIES:
+   En vez de N queries por partido, get_odds_pairs_batch() hace 2 queries
+   totales para N partidos (IN clause).
+
+
+================================================================================
+ 13. TESTS
+================================================================================
+
+17 tests unitarios en test_valuebet_service.py:
+
+  • test_poisson_formula         — Verifica P(X=k) de Poisson
+  • test_poisson_zero_lambda     — Lambda=0 → P(0)=1
+  • test_poisson_high_lambda     — Lambda alto → distribución correcta
+  • test_compute_lambda_total_*  — Cálculo de lambdas con/sin home advantage
+  • test_ema_*                   — Media móvil exponencial
+  • test_no_vig_*                — Eliminación de vig (margen casa)
+  • test_compute_ev              — Expected Value
+  • test_fractional_kelly_*      — Kelly con cap y casos edge
+  • test_choose_side_*           — Selección de side (OVER/UNDER/NO_BET)
+  • test_evaluate_market_*       — Evaluación completa de un mercado
+
+Ejecución: cd apps/api && python -m pytest tests/ -v
+
+
+================================================================================
+ 14. LIMITACIONES CONOCIDAS
+================================================================================
+
+  • Team Name Matching: El fuzzy matching entre fuentes (football-data vs
+    odds-api) a veces falla, creando mappings incorrectos.
+
+  • Rate Limiting: odds-api.io tiene límite de 100 requests/hora en el
+    plan gratuito. Se implementó parada temprana y warnings.
+
+  • Europa League: El token gratuito de football-data.org no incluye
+    acceso a Europa League (HTTP 403).
+
+  • Modelo simplificado: Asume independencia entre goles de ambos equipos
+    (Poisson bivariado independiente). No captura correlaciones.
+
+
+================================================================================
+ 15. FLUJO DE USO TÍPICO
+================================================================================
+
+  1. El usuario abre http://localhost:3000 → redirige a /calendar
+  2. Pulsa "Refresh Data" → dispara ingesta de partidos + odds
+  3. Espera ~30 segundos → los datos se cargan
+  4. Navega a "Value Bets" → ve oportunidades filtradas por mercado
+  5. Navega a "Análisis Multi-Mercado" → ve todos los mercados comparados
+  6. Opcionalmente, introduce cuotas manuales en "Odds Manual"
+  7. Decide sus apuestas basándose en EV positivo + Kelly recomendado
+
+
+================================================================================
+
+Este documento refleja el estado del proyecto a marzo 2026.
+Stack: FastAPI + Next.js 14 + PostgreSQL 16 + Docker Compose.
+Modelo: Poisson bivariado con xG rolling (EMA).
+Mercados: OU 1.5/2.5/3.5, 1X2, BTTS.
+66 archivos fuente, 17 tests unitarios.

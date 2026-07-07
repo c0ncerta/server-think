@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wc -l /Users/mzzo/git/apuesta/apps/api/app/services/*.py)",
+      "Bash(find /Users/mzzo/git/apuesta/apps/api/app/services -type f -name \"*.py\" -exec wc -l {} +)",
+      "Bash(xargs ls -lh)"
+    ]
+  }
+}

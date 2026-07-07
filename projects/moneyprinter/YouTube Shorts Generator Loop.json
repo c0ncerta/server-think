@@ -1,0 +1,1662 @@
+{
+  "name": "YouTube Shorts Generator Loop",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d55ccd93-1aba-4f80-9b66-3afccf9dac78",
+      "name": "Start Loop",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        1344
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "message",
+              "value": "All iterations complete",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1ede808f-97a8-41dd-8a0f-758f6492229d",
+      "name": "Loop Complete",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        912,
+        816
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.stop }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "false"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "84576d69-bf4b-4778-854b-535357c4e0d7",
+      "name": "Should Continue?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1136,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are a creative content generator for a smoker humor YouTube Shorts channel. Generate funny, relatable, meme-worthy content that is casual, absurd but realistic, and clean enough for YouTube. No health warnings or lecturing. Return ONLY valid JSON with no additional text or markdown formatting."
+            },
+            {
+              "content": "Generate a funny YouTube Shorts content package for smokers. Return ONLY valid JSON (no markdown, no code blocks) with this exact structure:\n{\n  \"videoSubject\": \"short catchy smoker-related topic\",\n  \"title\": \"funny clickable YouTube Shorts title\",\n  \"description\": \"short funny YouTube description in English with 5 hashtags\",\n  \"customPrompt\": \"prompt for MoneyPrinter to generate the script in the same style\",\n  \"script\": \"final English voiceover script, minimum 20 seconds spoken length\",\n  \"duration\": 30,\n  \"tags\": [\"tag1\", \"tag2\", \"tag3\", \"tag4\", \"tag5\"],\n  \"hashtags\": [\"#shorts\", \"#smoker\", \"#funny\"],\n  \"category\": \"23\"\n}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "maxTokens": 1000,
+          "textFormat": {
+            "textOptions": {
+              "type": "json_object"
+            }
+          },
+          "temperature": 0.9
+        }
+      },
+      "id": "5111c759-dc4c-4447-8883-22843f131dc1",
+      "name": "Generate YouTube Content",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        1584,
+        480
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "10NANQetdDScmvwV",
+          "name": "OpenAI account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  try {\n    let content;\n    \n    // Try to parse the message field\n    if (item.json.message) {\n      content = JSON.parse(item.json.message);\n    } else if (item.json.text) {\n      content = JSON.parse(item.json.text);\n    } else if (typeof item.json === 'string') {\n      content = JSON.parse(item.json);\n    } else {\n      content = item.json;\n    }\n    \n    // Validate required fields (title, description, script, duration)\n    if (!content.title || !content.description || !content.script || !content.duration) {\n      throw new Error('Missing required fields: title, description, script, or duration');\n    }\n    \n    // Generate unique content hash for anti-duplication\n    const contentString = content.title + content.script;\n    const contentHash = crypto.createHash('sha256').update(contentString).digest('hex');\n    \n    // Add hash and defaults\n    content.contentHash = contentHash;\n    content.tags = content.tags || [];\n    content.hashtags = content.hashtags || [];\n    content.category = content.category || '23';\n    content.videoSubject = content.videoSubject || content.title;\n    content.customPrompt = content.customPrompt || content.script;\n    \n    results.push({ json: content });\n  } catch (error) {\n    // If parsing fails, return error and stop\n    results.push({ \n      json: { \n        parseError: true, \n        errorMessage: 'Failed to parse ChatGPT response: ' + error.message,\n        rawResponse: item.json \n      } \n    });\n  }\n}\n\nreturn results;"
+      },
+      "id": "f29fa065-03df-436d-a20a-ed9601ab1526",
+      "name": "Parse JSON Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1936,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.parseError }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "notExists"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f13aba5e-6160-47ae-a7b3-09df63abb664",
+      "name": "Parse Successful?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2160,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"videoSubject\": $json.videoSubject, \"customPrompt\": $json.customPrompt, \"title\": $json.title, \"description\": $json.description, \"script\": $json.script, \"tags\": $json.tags, \"ollamaModel\": \"llama3.1:8b\", \"voice\": \"Male 3\", \"subtitlesPosition\": \"Center · Top\", \"subtitleColor\": \"Yellow\", \"threads\": 2, \"paragraphNumber\": 1, \"useMusic\": false, \"uploadToYouTube\": false, \"reuseChoices\": true, \"outputDir\": \"./output\" } }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "21af19e0-9292-4e02-afe2-16eb72df570a",
+      "name": "Send to MoneyPrinter",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2832,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.job_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "exists"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0fb2b848-cde1-49ee-9ca8-c7736298305a",
+      "name": "Job Submitted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3280,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 15
+      },
+      "id": "4bca62e3-082e-4eb5-9ac4-f0da048a5b83",
+      "name": "Wait 15 Seconds",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3504,
+        96
+      ],
+      "webhookId": "47d5f663-7109-469a-aac3-5f5022fa70ec"
+    },
+    {
+      "parameters": {
+        "url": "={{ \"http://localhost:8080/api/jobs/\" + $json.job_id }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "e65921d1-3b57-424f-8a6c-653fa5d043c2",
+      "name": "Poll Job Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3952,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.status }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "completed"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b7c922d1-c89b-4281-bc0b-fd3f65fdd744",
+      "name": "Job Completed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4624,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "continue",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "2",
+              "name": "videoId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "contentHash",
+              "value": "={{ $(\"Prepare Job Data\").item.json.contentHash }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "iteration",
+              "value": "={{ $(\"Prepare Iteration\").item.json.iteration }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b13f76a3-b3df-4d82-9dd6-b9c7ffa7f5ed",
+      "name": "Continue Loop",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5968,
+        -224
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "id": "7eb27ab8-1599-4e36-8379-26b2cf661b94",
+      "name": "Loop Control",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        688,
+        1344
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "message",
+              "value": "={{ \"Job \" + $json.job_id + \" still processing (attempt \" + $json.pollAttempts + \")\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "fc06c522-ecdf-418f-a3f2-a7bc3a7fe090",
+      "name": "Job Still Processing",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4848,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "error_type",
+              "value": "job_submission_error",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "response",
+              "value": "={{ $json }}",
+              "type": "object"
+            },
+            {
+              "id": "3",
+              "name": "continue",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fd8bd0e6-d07d-4226-a844-40da2613572c",
+      "name": "Log Job Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3504,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "error_type",
+              "value": "parse_error",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "error_message",
+              "value": "={{ $json.errorMessage }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "continue",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "588e3b38-7e78-44c8-9005-4fd6785ba074",
+      "name": "Log Parse Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2384,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "message",
+              "value": "Workflow stopped by user",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "stopped_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8a945b77-bde0-4900-a31b-265315e6ff12",
+      "name": "Workflow Stopped",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1360,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "iteration",
+              "value": 1,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ee6988db-ea15-4852-801a-853188c3f135",
+      "name": "Initialize Loop Items",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        464,
+        1344
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "stop",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "2",
+              "name": "iteration",
+              "value": "={{ $json.iteration }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "90daceb5-f04c-4bfa-b081-5697e95a6a65",
+      "name": "Prepare Iteration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        912,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "id": "a67b672a-320d-4f8b-8c74-12067ccca7b6",
+      "name": "Wait Before Generation",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1360,
+        480
+      ],
+      "webhookId": "8b9d6915-bf05-4ad5-b1b8-c32c431f2f1a"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "error_type",
+              "value": "openai_error",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "error_message",
+              "value": "={{ $json.error }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "retry_after",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "4",
+              "name": "continue",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f8039971-b5ac-462a-8614-a180272f1189",
+      "name": "Handle Generation Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1936,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 60
+      },
+      "id": "426a8ebc-c682-41ab-990b-49d9fd6e4706",
+      "name": "Wait For Retry",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2160,
+        624
+      ],
+      "webhookId": "0730d0e5-5d7f-49d1-bd63-7a5c9d35b040"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst results = [];\n\n// Get execution context to track processed hashes\nconst executionId = $execution.id;\nconst processedKey = \"processed_hashes_\" + executionId;\n\n// Initialize or retrieve processed hashes from workflow static data\nif (typeof global[processedKey] === 'undefined') {\n  global[processedKey] = new Set();\n}\n\nfor (const item of items) {\n  const contentHash = item.json.contentHash;\n  \n  if (global[processedKey].has(contentHash)) {\n    // Duplicate detected\n    results.push({ \n      json: { \n        isDuplicate: true, \n        contentHash: contentHash,\n        message: 'Content already processed in this execution'\n      } \n    });\n  } else {\n    // Mark as processed\n    global[processedKey].add(contentHash);\n    results.push({ \n      json: { \n        isDuplicate: false,\n        ...item.json\n      } \n    });\n  }\n}\n\nreturn results;"
+      },
+      "id": "832d7125-aadb-4a37-a04e-a64d7dee43f2",
+      "name": "Check Duplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2384,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.isDuplicate }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "false"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d09caa2e-e7f4-4d36-b9a2-da94ab010ae0",
+      "name": "Is Not Duplicate?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2608,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "job_id",
+              "value": "={{ $json.job_id }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "title",
+              "value": "={{ $json.title ?? $(\"Parse JSON Response\").item.json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "description",
+              "value": "={{ $json.description ?? $(\"Parse JSON Response\").item.json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "tags",
+              "value": "={{ $json.tags ?? $(\"Parse JSON Response\").item.json.tags }}",
+              "type": "object"
+            },
+            {
+              "id": "5",
+              "name": "contentHash",
+              "value": "={{ $json.contentHash ?? $(\"Parse JSON Response\").item.json.contentHash }}",
+              "type": "string"
+            },
+            {
+              "id": "6",
+              "name": "pollAttempts",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "7",
+              "name": "hashtags",
+              "value": "={{ $json.hashtags ?? $(\"Parse JSON Response\").item.json.hashtags }}",
+              "type": "object"
+            },
+            {
+              "id": "8",
+              "name": "category",
+              "value": "={{ $json.category ?? $(\"Parse JSON Response\").item.json.category }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0d2ede4c-20ee-41e7-84cd-bef276a12ce4",
+      "name": "Prepare Job Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3056,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "pollAttempts",
+              "value": "={{ $json.pollAttempts + 1 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "c79363c5-6290-4b2c-80ce-0b2d78c9e5f7",
+      "name": "Increment Poll Attempts",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3728,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.pollAttempts }}",
+              "operator": {
+                "type": "number",
+                "operation": "smaller"
+              },
+              "rightValue": 20
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "09cfb96b-ff1d-4a37-a0b5-34967c347057",
+      "name": "Check Poll Limit",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4400,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.video_url }}",
+              "operator": {
+                "type": "string",
+                "operation": "exists"
+              }
+            },
+            {
+              "leftValue": "={{ $json.video_url }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5dd57723-d12f-44a5-8a58-51724657d084",
+      "name": "Validate Video File",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4848,
+        -128
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "uploadAttempts",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "2",
+              "name": "finalDescription",
+              "value": "={{ $json.description + (($json.hashtags && $json.hashtags.length > 0) ? \"\\n\\n\" + $json.hashtags.join(\" \") : \"\") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "8f1dd475-4324-4586-b33b-72a6334d5ba1",
+      "name": "Prepare YouTube Upload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5072,
+        -224
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.video_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "fc25497f-f9d7-406d-b461-3ff1e4f9295d",
+      "name": "Download Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        5296,
+        -224
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $json.title }}",
+        "regionCode": "US",
+        "categoryId": "={{ $json.category ?? \"23\" }}",
+        "options": {
+          "description": "={{ $json.finalDescription }}",
+          "privacyStatus": "private",
+          "tags": "={{ $json.tags.join(\",\") }}"
+        }
+      },
+      "id": "a2fe4691-ed3d-40ce-aeab-28874b647d69",
+      "name": "Upload to YouTube",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        5520,
+        -320
+      ],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "PoQYzORYmFJG5E4u",
+          "name": "YouTube account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.id }}",
+              "operator": {
+                "type": "string",
+                "operation": "exists"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "eee4fec0-82a1-436d-93bf-e254031b5821",
+      "name": "Upload Successful?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        5744,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "uploadAttempts",
+              "value": "={{ $json.uploadAttempts + 1 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "143e05d1-4ac6-45a9-bd86-cc4e557f8626",
+      "name": "Increment Upload Attempts",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5968,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.uploadAttempts }}",
+              "operator": {
+                "type": "number",
+                "operation": "smaller"
+              },
+              "rightValue": 3
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "76dffc8a-bb1e-42e7-8606-3e8a5c28b571",
+      "name": "Check Upload Retry Limit",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        6192,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 60
+      },
+      "id": "e1008c73-4862-40f0-97cf-069b4e6db062",
+      "name": "Wait Before Upload Retry",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        6416,
+        -160
+      ],
+      "webhookId": "7beb1048-1eef-4fdb-b287-94d03fd3b983"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "error_type",
+              "value": "youtube_upload_failed",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "job_id",
+              "value": "={{ $json.job_id }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "uploadAttempts",
+              "value": "={{ $json.uploadAttempts }}",
+              "type": "number"
+            },
+            {
+              "id": "4",
+              "name": "error_details",
+              "value": "={{ $json.error ?? $json }}",
+              "type": "object"
+            },
+            {
+              "id": "5",
+              "name": "continue",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "62c7fd07-6a21-4447-b919-a8f213b41e2e",
+      "name": "Log Upload Failed",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        6416,
+        960
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "error_type",
+              "value": "video_file_missing",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "job_id",
+              "value": "={{ $json.job_id }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "video_url",
+              "value": "={{ $json.video_url }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "raw_response",
+              "value": "={{ $json.raw_response }}",
+              "type": "object"
+            },
+            {
+              "id": "6",
+              "name": "debug_message",
+              "value": "={{ \"MoneyPrinter returned status=\" + $json.status + \" but no video file path. Check MoneyPrinter API response format.\" }}",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "continue",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bbccdf15-e2d1-46d8-8349-71075f4f635c",
+      "name": "Log Video Missing",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5072,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "error_type",
+              "value": "poll_timeout",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "job_id",
+              "value": "={{ $json.job_id }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "pollAttempts",
+              "value": "={{ $json.pollAttempts }}",
+              "type": "number"
+            },
+            {
+              "id": "4",
+              "name": "continue",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "51287757-dcb6-4227-aa90-45e2ea0067a5",
+      "name": "Log Poll Timeout",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4624,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "error_type",
+              "value": "duplicate_content",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "contentHash",
+              "value": "={{ $json.contentHash }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "continue",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7d789178-a2bb-4d83-a609-f8189aa19983",
+      "name": "Log Duplicate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2832,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "error_type",
+              "value": "video_download_failed",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "video_url",
+              "value": "={{ $json.video_url }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "error_details",
+              "value": "={{ $json.error ?? $json }}",
+              "type": "object"
+            },
+            {
+              "id": "4",
+              "name": "continue",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "17556b36-e326-4460-86de-4bd47037a38d",
+      "name": "Log Download Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5520,
+        -128
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  const jobData = item.json;\n  \n  // Extract video file path from various possible fields\n  let videoPath = jobData.video_url || jobData.output_file || jobData.video_path || jobData.outputFile || jobData.videoPath || jobData.file || jobData.path || \"\";\n  \n  // If path is relative, construct full URL\n  if (videoPath && !videoPath.startsWith(\"http\")) {\n    // Assume MoneyPrinter serves files from /output endpoint\n    videoPath = \"http://localhost:8080/output/\" + videoPath.replace(\"./output/\", \"\").replace(\"output/\", \"\");\n  }\n  \n  results.push({\n    json: {\n      status: jobData.status || \"unknown\",\n      video_url: videoPath,\n      raw_response: jobData,\n      ...item.json\n    }\n  });\n}\n\nreturn results;"
+      },
+      "id": "8b42eabc-38d4-407d-aa1c-c82c646ea599",
+      "name": "Merge Job Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4176,
+        16
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Start Loop": {
+      "main": [
+        [
+          {
+            "node": "Initialize Loop Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Should Continue?": {
+      "main": [
+        [
+          {
+            "node": "Wait Before Generation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Workflow Stopped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate YouTube Content": {
+      "main": [
+        [
+          {
+            "node": "Parse JSON Response",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Handle Generation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse JSON Response": {
+      "main": [
+        [
+          {
+            "node": "Parse Successful?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Successful?": {
+      "main": [
+        [
+          {
+            "node": "Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Parse Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to MoneyPrinter": {
+      "main": [
+        [
+          {
+            "node": "Prepare Job Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job Submitted?": {
+      "main": [
+        [
+          {
+            "node": "Wait 15 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Job Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 15 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Increment Poll Attempts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Job Status": {
+      "main": [
+        [
+          {
+            "node": "Merge Job Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job Completed?": {
+      "main": [
+        [
+          {
+            "node": "Validate Video File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Job Still Processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Continue Loop": {
+      "main": [
+        [
+          {
+            "node": "Loop Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Control": {
+      "main": [
+        [
+          {
+            "node": "Loop Complete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Iteration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job Still Processing": {
+      "main": [
+        [
+          {
+            "node": "Wait 15 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Job Error": {
+      "main": [
+        [
+          {
+            "node": "Loop Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Parse Error": {
+      "main": [
+        [
+          {
+            "node": "Loop Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initialize Loop Items": {
+      "main": [
+        [
+          {
+            "node": "Loop Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Iteration": {
+      "main": [
+        [
+          {
+            "node": "Should Continue?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Before Generation": {
+      "main": [
+        [
+          {
+            "node": "Generate YouTube Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle Generation Error": {
+      "main": [
+        [
+          {
+            "node": "Wait For Retry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait For Retry": {
+      "main": [
+        [
+          {
+            "node": "Loop Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "Is Not Duplicate?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Not Duplicate?": {
+      "main": [
+        [
+          {
+            "node": "Send to MoneyPrinter",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Job Data": {
+      "main": [
+        [
+          {
+            "node": "Job Submitted?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Increment Poll Attempts": {
+      "main": [
+        [
+          {
+            "node": "Poll Job Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Poll Limit": {
+      "main": [
+        [
+          {
+            "node": "Job Completed?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Poll Timeout",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Video File": {
+      "main": [
+        [
+          {
+            "node": "Prepare YouTube Upload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Video Missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare YouTube Upload": {
+      "main": [
+        [
+          {
+            "node": "Download Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video": {
+      "main": [
+        [
+          {
+            "node": "Upload to YouTube",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log Download Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to YouTube": {
+      "main": [
+        [
+          {
+            "node": "Upload Successful?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Successful?": {
+      "main": [
+        [
+          {
+            "node": "Continue Loop",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Increment Upload Attempts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Increment Upload Attempts": {
+      "main": [
+        [
+          {
+            "node": "Check Upload Retry Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Upload Retry Limit": {
+      "main": [
+        [
+          {
+            "node": "Wait Before Upload Retry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Upload Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Before Upload Retry": {
+      "main": [
+        [
+          {
+            "node": "Download Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Upload Failed": {
+      "main": [
+        [
+          {
+            "node": "Loop Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Video Missing": {
+      "main": [
+        [
+          {
+            "node": "Loop Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Poll Timeout": {
+      "main": [
+        [
+          {
+            "node": "Loop Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Duplicate": {
+      "main": [
+        [
+          {
+            "node": "Loop Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Download Error": {
+      "main": [
+        [
+          {
+            "node": "Loop Control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Job Status": {
+      "main": [
+        [
+          {
+            "node": "Check Poll Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "18a00f2a-3fd2-49c4-b105-e26dce3f1099",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "572fd3dee6a3806ef83c2682bbdd00e85a370576d8947e17552e30813bc574ce"
+  },
+  "id": "S4N6toSKn5qrGlHG",
+  "tags": []
+}
